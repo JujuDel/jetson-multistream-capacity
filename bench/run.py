@@ -1,0 +1,151 @@
+"""Host-side benchmark orchestrator (stdlib only; run with the host python3 from the repo root).
+
+One invocation = one (engine, kind) configuration, N repetitions. Each repetition:
+  1. host metadata snapshot (bench/sysinfo.py), nvpmodel mode asserted (never changed here)
+  2. tegrastats sampler started (host)
+  3. IDLE window: nothing launched, --idle-s seconds
+  4. worker launched in the container (docker/run.sh): bench/worker_trtexec.py or bench/worker_e2e.py; it warms up,
+     then measures >= --duration-s s and >= --min-iters images, and reports its steady-state window in unix time
+  5. tegrastats stopped; power over the idle and steady-state windows, mJ/image total and incremental vs idle
+Outputs: results/bench/<run_id>/rep<k>.{json,power.csv.gz} (+ the worker's own files) and run.json.
+
+Changing power mode is NOT automated: `sudo nvpmodel -m <id>` may require a reboot and needs the user's OK.
+
+Example:
+  python3 -m bench.run --kind e2e --engine data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine --expect-mode 25W
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+from bench import sysinfo, tegrastats  # noqa: E402
+
+IMAGE = "jmc:r39.2-trt10.16-torch2.14.1"
+PRECISION_LABEL = {"fp32": "FP32 (TF32)", "fp16": "FP16", "int8": "INT8 (Q/DQ, rest FP16)"}
+WORKER = {"trtexec": "bench/worker_trtexec.py", "e2e": "bench/worker_e2e.py"}
+
+
+def engine_record(engine: Path) -> dict:
+    rec_path = REPO / "results/engines" / f"{engine.stem}.json"
+    rec = json.loads(rec_path.read_text())
+    sha = hashlib.sha256((REPO / engine).read_bytes()).hexdigest()
+    if sha != rec["engine_sha256"]:
+        raise SystemExit(f"{engine}: sha256 {sha[:12]} != build record {rec['engine_sha256'][:12]} ({rec_path})")
+    return {"record": str(rec_path.relative_to(REPO)), "precision": rec["precision"],
+            "label": PRECISION_LABEL[rec["precision"]], "engine_sha256": sha, "onnx": rec["onnx"],
+            "trtexec_version": rec["trtexec_version"]}
+
+
+def wait_cool(max_tj: float | None, timeout_s: float) -> dict:
+    t0 = time.time()
+    tj = sysinfo.temperatures_c().get("tj-thermal")
+    while max_tj is not None and tj is not None and tj > max_tj and time.time() - t0 < timeout_s:
+        time.sleep(5)
+        tj = sysinfo.temperatures_c().get("tj-thermal")
+    return {"max_tj_C": max_tj, "waited_s": round(time.time() - t0, 1), "tj_C": tj}
+
+
+def run_rep(args, run_dir: Path, k: int, worker_extra: list[str]) -> dict:
+    cool = wait_cool(args.cooldown_max_tj, args.cooldown_timeout_s)
+    meta0 = sysinfo.host_metadata(REPO, IMAGE)
+    if meta0["nvpmodel"]["mode"] != args.expect_mode:
+        raise SystemExit(f"power mode is {meta0['nvpmodel']['mode']}, expected {args.expect_mode}: not changing it")
+    prefix = run_dir / f"rep{k}"
+    ts = tegrastats.TegraStats(args.tegrastats_ms, raw_log=Path(f"{prefix}.tegrastats.log.gz")).start()
+    try:
+        idle_a = time.time()
+        time.sleep(args.idle_s)
+        idle_b = time.time()
+        cmd = [str(REPO / "docker/run.sh"), "python3", WORKER[args.kind], "--engine", args.engine,
+               "--warmup-s", str(args.warmup_s), "--duration-s", str(args.duration_s),
+               "--min-iters", str(args.min_iters), "--out", str(prefix.relative_to(REPO)), *worker_extra]
+        t_launch = time.time()
+        p = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
+        t_exit = time.time()
+        Path(f"{prefix}.worker.log").write_text(p.stdout + p.stderr)
+        if p.returncode != 0:
+            raise SystemExit(f"worker failed rc={p.returncode}, see {prefix}.worker.log")
+        time.sleep(1.0)
+    finally:
+        samples = ts.stop()
+    tegrastats.write_csv_gz(samples, Path(f"{prefix}.power.csv.gz"))
+    w = json.loads(Path(f"{prefix}.json").read_text())
+    win = (w["window_start_unix"], w["window_end_unix"])
+    power = tegrastats.power_report(samples, (idle_a, idle_b), win, w["n_images"])
+    meta1 = {"time_unix": time.time(), "temperatures_c": sysinfo.temperatures_c(), **sysinfo.clocks_snapshot(),
+             "nvpmodel": sysinfo.nvpmodel()}
+    checks = {
+        "steady_window_s": w["window_s"],
+        "steady_window_ge_required": w["window_s"] >= args.duration_s,
+        "n_images_ge_min_iters": w["n_images"] >= args.min_iters,
+        "power_mode_unchanged": meta1["nvpmodel"]["mode"] == args.expect_mode,
+        "no_oc_events_in_window": not any(power["run_stats"].get("oc_event_cnt_delta", {}).values()),
+        "gpu_freq_constant_in_window": (power["run_stats"]["gpu_hz"]["min"] == power["run_stats"]["gpu_hz"]["max"]),
+        "tegrastats_max_gap_s": power["run_stats"]["sample_period_s"]["max"],
+    }
+    rep = {
+        "rep": k,
+        "cooldown": cool,
+        "host_metadata_start": meta0,
+        "host_metadata_end": meta1,
+        "timeline_unix": {"idle_start": idle_a, "idle_end": idle_b, "worker_launch": t_launch,
+                          "steady_start": win[0], "steady_end": win[1], "worker_exit": t_exit},
+        "worker_cmd": " ".join(cmd),
+        "worker": w,
+        "power": power,
+        "checks": checks,
+    }
+    Path(f"{prefix}.json").write_text(json.dumps(rep, indent=2))
+    return rep
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--kind", required=True, choices=WORKER)
+    ap.add_argument("--engine", required=True, help="repo-relative path to a data/engines/*.engine")
+    ap.add_argument("--expect-mode", required=True, help="nvpmodel mode name that must be active, e.g. 25W")
+    ap.add_argument("--reps", type=int, default=3)
+    ap.add_argument("--idle-s", type=float, default=30)
+    ap.add_argument("--warmup-s", type=float, default=10)
+    ap.add_argument("--duration-s", type=float, default=60, help="minimum steady-state measurement window")
+    ap.add_argument("--min-iters", type=int, default=1000)
+    ap.add_argument("--tegrastats-ms", type=int, default=100)
+    ap.add_argument("--cooldown-max-tj", type=float, default=None, help="wait until tj <= this before each rep")
+    ap.add_argument("--cooldown-timeout-s", type=float, default=600)
+    ap.add_argument("--tag", default="", help="free suffix for the run id")
+    ap.add_argument("--out-root", default="results/bench")
+    args, worker_extra = ap.parse_known_args()
+
+    eng = engine_record(Path(args.engine))
+    run_id = "_".join(x for x in (time.strftime("%Y%m%d-%H%M%S"), args.expect_mode, eng["precision"], args.kind,
+                                  args.tag) if x)
+    run_dir = REPO / args.out_root / run_id
+    run_dir.mkdir(parents=True, exist_ok=False)
+    print(f"[bench] {run_id}: {eng['label']} {args.kind}, {args.reps} reps -> {run_dir.relative_to(REPO)}", flush=True)
+    reps = []
+    for k in range(args.reps):
+        r = run_rep(args, run_dir, k, worker_extra)
+        lat = r["worker"].get("latency_ms", {}).get("total") or r["worker"]["gpu_compute_ms"]
+        vin = r["power"]["rails"]["VDD_IN"]
+        print(f"[bench] rep{k}: n={r['worker']['n_images']} window={r['worker']['window_s']:.1f}s "
+              f"p50={lat['p50']:.3f} p99={lat['p99']:.3f} ms  VDD_IN {vin['run_mean_mW']:.0f} mW "
+              f"(idle {vin['idle_mean_mW']:.0f})  {vin['mJ_per_image_total']:.1f} mJ/img total, "
+              f"{vin['mJ_per_image_incremental']:.1f} incremental  checks={r['checks']}", flush=True)
+        reps.append(f"rep{k}.json")
+    run = {"run_id": run_id, "kind": args.kind, "engine": args.engine, "engine_info": eng,
+           "power_mode": args.expect_mode, "args": vars(args), "worker_extra_args": worker_extra, "reps": reps}
+    (run_dir / "run.json").write_text(json.dumps(run, indent=2))
+    print(f"[bench] done: {run_dir.relative_to(REPO)}", flush=True)
+
+
+if __name__ == "__main__":
+    main()
