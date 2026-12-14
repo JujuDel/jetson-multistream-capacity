@@ -1,0 +1,44 @@
+{
+  "run_id": "20261214-143526_25W_jc_fp32_e2e",
+  "kind": "e2e",
+  "engine": "data/engines/rfdetr-nano_b1_op17_fp32_trt10.16.engine",
+  "engine_info": {
+    "record": "results/engines/rfdetr-nano_b1_op17_fp32_trt10.16.json",
+    "precision": "fp32",
+    "label": "FP32 (TF32)",
+    "engine_sha256": "31f63891f3c108a338460df6ce190b4c54488976327385df187b2ce939a1339f",
+    "onnx": "data/models/rfdetr-nano_b1_op17.onnx",
+    "trtexec_version": "101601"
+  },
+  "power_mode": "25W",
+  "clocks": "jc",
+  "args": {
+    "kind": "e2e",
+    "engine": "data/engines/rfdetr-nano_b1_op17_fp32_trt10.16.engine",
+    "expect_mode": "25W",
+    "expect_clocks": "on",
+    "reps": 3,
+    "idle_s": 30,
+    "warmup_s": 10,
+    "duration_s": 60,
+    "min_iters": 1000,
+    "tegrastats_ms": 100,
+    "cooldown_max_tj": null,
+    "cooldown_timeout_s": 600,
+    "tag": "",
+    "out_root": "results/bench"
+  },
+  "worker_extra_args": [
+    "--input-hw",
+    "1080x1920",
+    "--images",
+    "data/coco/val2017_dl/val2017/*.jpg",
+    "--limit",
+    "16"
+  ],
+  "reps": [
+    "rep0.json",
+    "rep1.json",
+    "rep2.json"
+  ]
+}

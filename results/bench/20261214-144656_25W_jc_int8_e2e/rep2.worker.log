@@ -1,0 +1,11 @@
+{
+ "n_images": 4782,
+ "window_s": 60.01013994216919,
+ "throughput_img_s": 79.68653305271971,
+ "preprocess_check_max_abs_diff_vs_rfdetr": null
+}
+{"total": {"p50": 12.5, "p90": 12.625, "p99": 12.732}, "copy": {"p50": 0.728, "p90": 0.764, "p99": 0.788}, "pre": {"p50": 2.431, "p90": 2.47, "p99": 2.512}, "infer": {"p50": 7.961, "p90": 7.982, "p99": 8.0}, "d2h": {"p50": 0.015, "p90": 0.017, "p99": 0.018}, "post": {"p50": 1.229, "p90": 1.328, "p99": 1.358}, "launch_to_sync": {"p50": 10.55, "p90": 10.6, "p99": 10.651}}
+/opt/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(

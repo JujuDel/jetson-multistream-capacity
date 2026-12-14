@@ -1,0 +1,12 @@
+{
+  "result": "results/map/rfdetr-nano_fp32_trt10.16_eval.json",
+  "measured_AP_pct": 48.42,
+  "label": "FP32 (TF32)",
+  "preprocess": "eval",
+  "n_images": 5000,
+  "reference": "results/map/reference_roboflow.json",
+  "reference_AP_pct": 48.4,
+  "gap_pts": 0.02,
+  "max_gap_pts": 0.5,
+  "pass": true
+}

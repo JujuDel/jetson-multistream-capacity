@@ -68,7 +68,7 @@ def load_images(pattern: str, limit: int, input_hw: tuple[int, int] | None) -> t
 
 
 class Pipeline:
-    def __init__(self, engine_path: str, max_hw: tuple[int, int], threshold: float, num_select: int):
+    def __init__(self, engine_path: str, max_hw: tuple[int, int], threshold: float | None, num_select: int):
         self.threshold, self.num_select = threshold, num_select
         logger = trt.Logger(trt.Logger.WARNING)
         with open(engine_path, "rb") as f:
@@ -132,6 +132,19 @@ class Pipeline:
               "d2h": self.ev[2].elapsed_time(self.ev[3]), "post": (t3 - t2) * 1e3,
               "launch_to_sync": (t2 - t1) * 1e3}
         return dets, st
+
+
+    def run_tensor(self, x: torch.Tensor, orig_hw: tuple[int, int]) -> dict:
+        """Inference + post-processing on an already preprocessed [3,H,W] float tensor (used by eval/coco_map.py)."""
+        with torch.cuda.stream(self.stream):
+            self.d_in[0].copy_(x, non_blocking=False)
+            if not self.ctx.execute_async_v3(self.stream.cuda_stream):
+                raise RuntimeError("execute_async_v3 failed")
+            for k, d in self.d_out.items():
+                self.h_out[k].copy_(d, non_blocking=True)
+        self.stream.synchronize()
+        return postprocess(self.h_out["dets"][0].float().numpy(), self.h_out["labels"][0].float().numpy(),
+                           orig_hw, num_select=self.num_select, threshold=self.threshold)
 
 
 def check_preprocess(pipe: Pipeline, path: str, img: np.ndarray) -> float:

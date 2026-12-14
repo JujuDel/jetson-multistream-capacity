@@ -13,21 +13,14 @@ import json
 import statistics
 from pathlib import Path
 
-REP_COLS = ["run_id", "rep", "power_mode", "precision", "kind", "n_images", "window_s", "throughput_img_s",
-            "lat_p50_ms", "lat_p90_ms", "lat_p99_ms", "lat_mean_ms", "lat_max_ms",
-            "VDD_IN_idle_mW", "VDD_IN_run_mW", "VDD_IN_mJ_per_img_total", "VDD_IN_mJ_per_img_incr",
-            "VDD_CPU_GPU_CV_run_mW", "VDD_CPU_GPU_CV_mJ_per_img_total", "VDD_CPU_GPU_CV_mJ_per_img_incr",
-            "VDD_SOC_run_mW", "gpu_mhz_min", "gpu_mhz_max", "gr3d_pct_mean", "emc_mhz_mean", "cpu_load_pct_mean",
-            "tj_start_C", "tj_end_C", "tj_max_C", "checks_ok", "jetson_clocks_inferred_active"]
-
-
 def rep_row(run: dict, rep: dict) -> dict:
     w, p, c = rep["worker"], rep["power"], rep["checks"]
     lat = w["latency_ms"]["total"] if run["kind"] == "e2e" else w["gpu_compute_ms"]
     vin, cg, soc = (p["rails"][k] for k in ("VDD_IN", "VDD_CPU_GPU_CV", "VDD_SOC"))
     rs = p["run_stats"]
     return {
-        "run_id": run["run_id"], "rep": rep["rep"], "power_mode": run["power_mode"],
+        "run_id": run["run_id"], "rep": rep["rep"], "power_mode": run["power_mode"], "clocks": run.get("clocks"),
+        "input_hw": ",".join(w.get("inputs", {}).get("shapes_hw", [])) or "n/a (no data transfers)",
         "precision": run["engine_info"]["label"], "kind": run["kind"],
         "n_images": w["n_images"], "window_s": round(w["window_s"], 2),
         "throughput_img_s": round(w["throughput_img_s"], 2),
@@ -68,7 +61,7 @@ def main() -> None:
             continue
         rows = [rep_row(run, json.loads((run_json.parent / r).read_text())) for r in run["reps"]]
         rep_rows += rows
-        agg = {k: rows[0][k] for k in ("run_id", "power_mode", "precision", "kind")}
+        agg = {k: rows[0][k] for k in ("run_id", "power_mode", "clocks", "precision", "kind", "input_hw")}
         agg["n_reps"] = len(rows)
         agg["min_window_s"] = min(r["window_s"] for r in rows)
         agg.update({f"{k}_median": round(statistics.median(r[k] for r in rows), 3) for k in AGG})

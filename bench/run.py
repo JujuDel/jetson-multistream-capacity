@@ -12,7 +12,8 @@ Outputs: results/bench/<run_id>/rep<k>.{json,power.csv.gz} (+ the worker's own f
 Changing power mode is NOT automated: `sudo nvpmodel -m <id>` may require a reboot and needs the user's OK.
 
 Example:
-  python3 -m bench.run --kind e2e --engine data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine --expect-mode 25W
+  python3 -m bench.run --kind e2e --engine data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine --expect-mode 25W \
+    --expect-clocks on --input-hw 1080x1920
 """
 
 from __future__ import annotations
@@ -54,11 +55,23 @@ def wait_cool(max_tj: float | None, timeout_s: float) -> dict:
     return {"max_tj_C": max_tj, "waited_s": round(time.time() - t0, 1), "tj_C": tj}
 
 
+def check_clocks(expect: str, state: dict, when: str) -> None:
+    """--expect-clocks on|off: fail the run if the jetson_clocks state (bench/sysinfo.py) does not match."""
+    if expect == "any":
+        return
+    active = state.get("inferred_active")
+    if active is None and "raw" in state:  # root: jetson_clocks --show available, not parsed -> refuse to guess
+        raise SystemExit("jetson_clocks state not inferable; run without root or use --expect-clocks any")
+    if active != (expect == "on"):
+        raise SystemExit(f"jetson_clocks expected {expect} but inferred_active={active} at rep {when}: {state}")
+
+
 def run_rep(args, run_dir: Path, k: int, worker_extra: list[str]) -> dict:
     cool = wait_cool(args.cooldown_max_tj, args.cooldown_timeout_s)
     meta0 = sysinfo.host_metadata(REPO, IMAGE)
     if meta0["nvpmodel"]["mode"] != args.expect_mode:
         raise SystemExit(f"power mode is {meta0['nvpmodel']['mode']}, expected {args.expect_mode}: not changing it")
+    check_clocks(args.expect_clocks, meta0["jetson_clocks"], "start")
     prefix = run_dir / f"rep{k}"
     ts = tegrastats.TegraStats(args.tegrastats_ms, raw_log=Path(f"{prefix}.tegrastats.log.gz")).start()
     try:
@@ -83,7 +96,11 @@ def run_rep(args, run_dir: Path, k: int, worker_extra: list[str]) -> dict:
     power = tegrastats.power_report(samples, (idle_a, idle_b), win, w["n_images"])
     meta1 = {"time_unix": time.time(), "temperatures_c": sysinfo.temperatures_c(), **sysinfo.clocks_snapshot(),
              "nvpmodel": sysinfo.nvpmodel()}
+    check_clocks(args.expect_clocks, meta1["jetson_clocks"], "end")
     checks = {
+        "expect_clocks": args.expect_clocks,
+        "jetson_clocks_inferred_active_start_end": [meta0["jetson_clocks"].get("inferred_active"),
+                                                    meta1["jetson_clocks"].get("inferred_active")],
         "steady_window_s": w["window_s"],
         "steady_window_ge_required": w["window_s"] >= args.duration_s,
         "n_images_ge_min_iters": w["n_images"] >= args.min_iters,
@@ -113,6 +130,8 @@ def main() -> None:
     ap.add_argument("--kind", required=True, choices=WORKER)
     ap.add_argument("--engine", required=True, help="repo-relative path to a data/engines/*.engine")
     ap.add_argument("--expect-mode", required=True, help="nvpmodel mode name that must be active, e.g. 25W")
+    ap.add_argument("--expect-clocks", required=True, choices=["on", "off", "any"],
+                    help="required jetson_clocks state (checked at the start and end of every rep)")
     ap.add_argument("--reps", type=int, default=3)
     ap.add_argument("--idle-s", type=float, default=30)
     ap.add_argument("--warmup-s", type=float, default=10)
@@ -126,8 +145,13 @@ def main() -> None:
     args, worker_extra = ap.parse_known_args()
 
     eng = engine_record(Path(args.engine))
-    run_id = "_".join(x for x in (time.strftime("%Y%m%d-%H%M%S"), args.expect_mode, eng["precision"], args.kind,
-                                  args.tag) if x)
+    mode = sysinfo.nvpmodel()["mode"]
+    if mode != args.expect_mode:
+        raise SystemExit(f"power mode is {mode}, expected {args.expect_mode}: not changing it")
+    check_clocks(args.expect_clocks, sysinfo.clocks_snapshot()["jetson_clocks"], "launch")
+    clk = {"on": "jc", "off": "dvfs", "any": "anyclk"}[args.expect_clocks]
+    run_id = "_".join(x for x in (time.strftime("%Y%m%d-%H%M%S"), args.expect_mode, clk, eng["precision"],
+                                  args.kind, args.tag) if x)
     run_dir = REPO / args.out_root / run_id
     run_dir.mkdir(parents=True, exist_ok=False)
     print(f"[bench] {run_id}: {eng['label']} {args.kind}, {args.reps} reps -> {run_dir.relative_to(REPO)}", flush=True)
@@ -142,7 +166,7 @@ def main() -> None:
               f"{vin['mJ_per_image_incremental']:.1f} incremental  checks={r['checks']}", flush=True)
         reps.append(f"rep{k}.json")
     run = {"run_id": run_id, "kind": args.kind, "engine": args.engine, "engine_info": eng,
-           "power_mode": args.expect_mode, "args": vars(args), "worker_extra_args": worker_extra, "reps": reps}
+           "power_mode": args.expect_mode, "clocks": clk, "args": vars(args), "worker_extra_args": worker_extra, "reps": reps}
     (run_dir / "run.json").write_text(json.dumps(run, indent=2))
     print(f"[bench] done: {run_dir.relative_to(REPO)}", flush=True)
 

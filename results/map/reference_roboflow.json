@@ -1,0 +1,15 @@
+{
+  "model": "RF-DETR Nano (rfdetr-nano, 384x384)",
+  "AP50_95_pct": 48.4,
+  "AP50_pct": 67.6,
+  "dataset": "COCO val2017",
+  "nature": "EXTERNAL published figure (not measured in this repo), entered by hand from the sources below",
+  "sources": [
+    "https://github.com/roboflow/rf-detr (README benchmark table: RF-DETR-N, COCO AP50 67.6, AP50:95 48.4, 384x384)",
+    "https://rfdetr.roboflow.com/1.4.0/learn/benchmarks/ (COCO AP50:95 48.4, pycocotools)",
+    "https://blog.roboflow.com/rf-detr-nano-small-medium/ (48.4 COCO mAP50:95)"
+  ],
+  "discrepancy_noted": "arXiv 2511.09554 text reports 48.0 AP for RF-DETR (nano); the README/docs/blog figure 48.4 is used",
+  "assumption": "the published figure was obtained with the same rf-detr-nano.pth weights as rfdetr 1.13.2 downloads",
+  "retrieved": "2026-12-14"
+}
