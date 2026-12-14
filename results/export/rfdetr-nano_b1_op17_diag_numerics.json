@@ -1,0 +1,71 @@
+{
+  "torch_cpu_vs_ort_cpu_opt_all": {
+    "queries_gt_1e-3_same_index": 290,
+    "permuted": 4,
+    "matched_max_abs_err_boxes": 0.3187220096588135,
+    "matched_mean_abs_err_boxes": 0.001752051874063909,
+    "matched_max_abs_err_logits": 1.0546011924743652,
+    "matched_mean_abs_err_logits": 0.004884582478553057,
+    "matched_p99_abs_err_logits": 0.08803999423980713
+  },
+  "torch_cpu_vs_ort_cpu_opt_disabled": {
+    "queries_gt_1e-3_same_index": 260,
+    "permuted": 2,
+    "matched_max_abs_err_boxes": 0.3192408084869385,
+    "matched_mean_abs_err_boxes": 0.0012106536887586117,
+    "matched_max_abs_err_logits": 1.0554442405700684,
+    "matched_mean_abs_err_logits": 0.003165365196764469,
+    "matched_p99_abs_err_logits": 0.020497160032391548
+  },
+  "torch_cpu_vs_torch_cuda_fp32_notf32": {
+    "queries_gt_1e-3_same_index": 0,
+    "permuted": 0,
+    "matched_max_abs_err_boxes": 6.452202796936035e-05,
+    "matched_mean_abs_err_boxes": 2.670204366950202e-06,
+    "matched_max_abs_err_logits": 0.000179290771484375,
+    "matched_mean_abs_err_logits": 1.1095779882452916e-05,
+    "matched_p99_abs_err_logits": 7.009506225585938e-05
+  },
+  "backbone_only_torch_cpu_vs_ort_cpu_opt_disabled": [
+    {
+      "shape": [
+        1,
+        256,
+        24,
+        24
+      ],
+      "max_abs_err": 4.220008850097656e-05,
+      "mean_abs_err": 3.670667183541809e-07,
+      "ref_abs_mean": 0.17322850227355957
+    }
+  ],
+  "topk_query_selection": {
+    "n_torch_topk_calls": 1,
+    "nodes": [
+      {
+        "onnx_node": "/transformer/TopK",
+        "onnx_shape": [
+          1,
+          300
+        ],
+        "torch_shape": [
+          1,
+          300
+        ],
+        "same_order": false,
+        "set_difference_size": 0,
+        "positions_with_different_index": 2,
+        "first_differing_rank": 268,
+        "min_gap_between_consecutive_topk_values_torch": 1.1920928955078125e-06,
+        "kth_value_torch": -4.6404876708984375,
+        "kth_value_onnx": -4.640484809875488,
+        "max_abs_err_topk_values": 6.67572021484375e-05
+      }
+    ]
+  },
+  "torch_cpu_with_onnx_topk_order_vs_ort_cpu_opt_disabled": {
+    "same_index_max_abs_err_boxes": 6.821751594543457e-05,
+    "same_index_max_abs_err_logits": 0.0003962516784667969,
+    "same_index_mean_abs_err_logits": 1.1198931133549195e-05
+  }
+}

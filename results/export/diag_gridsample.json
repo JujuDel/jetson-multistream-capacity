@@ -1,0 +1,22 @@
+{
+  "onnxruntime": "1.24.4",
+  "torch": "2.14.1+cu132",
+  "cases": {
+    "inside_[-0.95,0.95]_align_corners=False": {
+      "max_abs_err": 4.76837158203125e-07,
+      "mean_abs_err": 2.4332306836072348e-08
+    },
+    "inside_[-0.95,0.95]_align_corners=True": {
+      "max_abs_err": 4.76837158203125e-07,
+      "mean_abs_err": 2.4368075557390512e-08
+    },
+    "incl_border_[-1.1,1.1]_align_corners=False": {
+      "max_abs_err": 4.76837158203125e-07,
+      "mean_abs_err": 2.023135436957091e-08
+    },
+    "incl_border_[-1.1,1.1]_align_corners=True": {
+      "max_abs_err": 4.76837158203125e-07,
+      "mean_abs_err": 2.1835466768038714e-08
+    }
+  }
+}

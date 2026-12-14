@@ -1,0 +1,11 @@
+# Top-level deps. torch/torchvision come from download.pytorch.org/whl/cu132 (see Dockerfile).
+# torch 2.15.0 exists for cu132 but torchvision 0.30 (its ABI match) is not published yet -> 2.14.1/0.29.1.
+rfdetr==1.13.2
+onnx  # version chosen by nvidia-modelopt (onnx~=1.21)
+onnxruntime
+onnxslim
+nvidia-modelopt[onnx]==0.49.0
+pycocotools==2.0.11
+polygraphy
+pandas
+pyyaml

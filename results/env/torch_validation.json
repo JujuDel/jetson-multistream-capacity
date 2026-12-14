@@ -1,0 +1,123 @@
+{
+  "python": "3.12.16",
+  "torch": "2.14.1+cu132",
+  "torchvision": "0.29.1+cu132",
+  "rfdetr": "see lock file",
+  "cuda_available": true,
+  "device_name": "Orin",
+  "device_capability": [
+    8,
+    7
+  ],
+  "arch_list": [
+    "sm_80",
+    "sm_90",
+    "sm_100",
+    "sm_110",
+    "sm_120"
+  ],
+  "model_param_device": "cuda:0",
+  "image": "data/samples/000000039769.jpg",
+  "detections": {
+    "n": 4,
+    "class_id": [
+      17,
+      75,
+      75,
+      17
+    ],
+    "confidence": [
+      0.9616,
+      0.9127,
+      0.9104,
+      0.8882
+    ],
+    "xyxy": [
+      [
+        14.1,
+        54.1,
+        316.5,
+        473.5
+      ],
+      [
+        40.0,
+        73.5,
+        176.1,
+        117.8
+      ],
+      [
+        334.1,
+        77.0,
+        370.9,
+        188.1
+      ],
+      [
+        347.7,
+        25.7,
+        639.3,
+        374.6
+      ]
+    ]
+  },
+  "predict_ms_note": "rfdetr.predict() wall time incl. PIL->tensor preprocessing; informal, NOT the benchmark",
+  "predict_ms_p50": 57.06,
+  "predict_ms_min": 56.53,
+  "memory": [
+    {
+      "tag": "start",
+      "proc_meminfo_mib": {
+        "MemTotal": 7482,
+        "MemFree": 92,
+        "MemAvailable": 5546,
+        "Cached": 5012
+      },
+      "cuda_mem_get_info_free_mib": 5533,
+      "cuda_mem_get_info_total_mib": 7482,
+      "torch_allocated_mib": 0,
+      "torch_reserved_mib": 0,
+      "torch_max_allocated_mib": 0
+    },
+    {
+      "tag": "model_loaded",
+      "proc_meminfo_mib": {
+        "MemTotal": 7482,
+        "MemFree": 49,
+        "MemAvailable": 5145,
+        "Cached": 4584
+      },
+      "cuda_mem_get_info_free_mib": 5139,
+      "cuda_mem_get_info_total_mib": 7482,
+      "torch_allocated_mib": 0,
+      "torch_reserved_mib": 0,
+      "torch_max_allocated_mib": 0
+    },
+    {
+      "tag": "first_predict",
+      "proc_meminfo_mib": {
+        "MemTotal": 7482,
+        "MemFree": 83,
+        "MemAvailable": 4709,
+        "Cached": 4199
+      },
+      "cuda_mem_get_info_free_mib": 4701,
+      "cuda_mem_get_info_total_mib": 7482,
+      "torch_allocated_mib": 125,
+      "torch_reserved_mib": 172,
+      "torch_max_allocated_mib": 147
+    },
+    {
+      "tag": "after_50_predicts",
+      "proc_meminfo_mib": {
+        "MemTotal": 7482,
+        "MemFree": 75,
+        "MemAvailable": 4699,
+        "Cached": 4199
+      },
+      "cuda_mem_get_info_free_mib": 4694,
+      "cuda_mem_get_info_total_mib": 7482,
+      "torch_allocated_mib": 125,
+      "torch_reserved_mib": 172,
+      "torch_max_allocated_mib": 148
+    }
+  ]
+}
