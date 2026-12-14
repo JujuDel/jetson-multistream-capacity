@@ -1,0 +1,23 @@
+{
+  "tag": "calib_train2017_n500_seed0_r384",
+  "source": "COCO train2017",
+  "n": 500,
+  "seed": 0,
+  "sampling": "np.random.default_rng(seed).choice(len(images sorted by id), n, replace=False)",
+  "n_train2017_images": 118287,
+  "list": "results/calib/calib_train2017_n500_seed0_r384.csv",
+  "npy": "data/calib/calib_train2017_n500_seed0_r384.npy",
+  "npy_shape": [
+    500,
+    3,
+    384,
+    384
+  ],
+  "preprocess": "rfdetr make_infer_image: ToImage, ToDtype(float32, scale), Resize(antialias=False), Normalize",
+  "npy_stats": {
+    "mean": -0.057809993624687195,
+    "std": 1.216904640197754,
+    "min": -2.1179039478302,
+    "max": 2.640000104904175
+  }
+}

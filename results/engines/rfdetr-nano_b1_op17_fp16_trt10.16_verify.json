@@ -1,0 +1,58 @@
+{
+  "engine": "data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine",
+  "reference": "data/models/rfdetr-nano_b1_op17.onnx on ORT 1.24.4 CPU (FP32)",
+  "tensorrt": "10.16.1.11",
+  "engine_io_dtypes": {
+    "input": "DataType.FLOAT",
+    "dets": "DataType.FLOAT",
+    "labels": "DataType.FLOAT"
+  },
+  "image": "data/samples/000000039769.jpg",
+  "threshold": 0.5,
+  "n_ref": 4,
+  "n_trt": 4,
+  "matches": [
+    {
+      "class_ref": 17,
+      "class_trt": 17,
+      "iou": 0.9994,
+      "score_ref": 0.9618,
+      "score_trt": 0.9627
+    },
+    {
+      "class_ref": 75,
+      "class_trt": 75,
+      "iou": 0.99686,
+      "score_ref": 0.9126,
+      "score_trt": 0.9124
+    },
+    {
+      "class_ref": 75,
+      "class_trt": 75,
+      "iou": 0.9979,
+      "score_ref": 0.9104,
+      "score_trt": 0.9099
+    },
+    {
+      "class_ref": 17,
+      "class_trt": 17,
+      "iou": 0.99916,
+      "score_ref": 0.8891,
+      "score_trt": 0.8888
+    }
+  ],
+  "min_iou": 0.99686,
+  "max_abs_score_delta": 0.0009000000000000119,
+  "raw_outputs": {
+    "dets": {
+      "same_index_max_abs_err": 0.9464702606201172,
+      "same_index_mean_abs_err": 0.19369477033615112
+    },
+    "labels": {
+      "same_index_max_abs_err": 5.801849365234375,
+      "same_index_mean_abs_err": 0.48337042331695557
+    }
+  },
+  "verdict": "PASS",
+  "pass_criteria": "same #dets above threshold, same classes, min IoU > 0.95 (sanity check, not accuracy)"
+}

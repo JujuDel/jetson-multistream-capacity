@@ -1,0 +1,89 @@
+{
+  "onnx": "data/models/rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16.onnx",
+  "n_QuantizeLinear": 388,
+  "n_DequantizeLinear": 388,
+  "n_Cast": 18,
+  "per_op": {
+    "Add": {
+      "total": 154,
+      "high_precision_input": 115,
+      "out_FLOAT16": 154,
+      "int8_input": 39
+    },
+    "Conv": {
+      "total": 9,
+      "int8_input": 9,
+      "out_FLOAT16": 9
+    },
+    "Erf": {
+      "total": 12,
+      "high_precision_input": 12,
+      "out_FLOAT16": 12
+    },
+    "Gemm": {
+      "total": 2,
+      "int8_input": 2,
+      "out_FLOAT16": 2
+    },
+    "GridSample": {
+      "total": 2,
+      "high_precision_input": 2,
+      "out_FLOAT16": 2
+    },
+    "LayerNormalization": {
+      "total": 46,
+      "int8_input": 33,
+      "out_FLOAT16": 46,
+      "high_precision_input": 13
+    },
+    "MatMul(act x act)": {
+      "total": 28,
+      "int8_input": 22,
+      "out_FLOAT16": 28,
+      "high_precision_input": 6
+    },
+    "MatMul(weight)": {
+      "total": 101,
+      "int8_input": 99,
+      "out_FLOAT16": 101,
+      "high_precision_input": 2
+    },
+    "Mul": {
+      "total": 108,
+      "high_precision_input": 68,
+      "out_INT64": 6,
+      "int8_input": 40,
+      "out_FLOAT16": 102
+    },
+    "Sigmoid": {
+      "total": 8,
+      "int8_input": 8,
+      "out_FLOAT16": 8
+    },
+    "Softmax": {
+      "total": 16,
+      "high_precision_input": 16,
+      "out_FLOAT16": 16
+    },
+    "TopK": {
+      "total": 1,
+      "int8_input": 1,
+      "out_FLOAT16": 1
+    }
+  },
+  "unquantized_compute_nodes": {
+    "MatMul(act x act)": [
+      "/backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/MatMul",
+      "/backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/MatMul_1",
+      "/backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/MatMul",
+      "/backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/MatMul_1",
+      "/backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/MatMul",
+      "/backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/MatMul_1"
+    ],
+    "MatMul(weight)": [
+      "/transformer/enc_out_bbox_embed.0/layers.2/MatMul",
+      "/bbox_embed/layers.2/MatMul"
+    ]
+  },
+  "definition": "int8_input = at least one non-constant input produced by DequantizeLinear"
+}

@@ -1,0 +1,29 @@
+{
+  "engine": "data/engines/rfdetr-nano_b1_op17_int8_trt10.16.engine",
+  "reference": "data/models/rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16.onnx on ORT 1.24.4 CPU (graph opts disabled)",
+  "tensorrt": "10.16.1.11",
+  "engine_io_dtypes": {
+    "input": "DataType.FLOAT",
+    "dets": "DataType.FLOAT",
+    "labels": "DataType.FLOAT"
+  },
+  "image": "data/samples/000000039769.jpg",
+  "threshold": 0.5,
+  "n_ref": 0,
+  "n_trt": 4,
+  "matches": [],
+  "min_iou": null,
+  "max_abs_score_delta": null,
+  "raw_outputs": {
+    "dets": {
+      "same_index_max_abs_err": 1.01605224609375,
+      "same_index_mean_abs_err": 0.2914678752422333
+    },
+    "labels": {
+      "same_index_max_abs_err": 10.2734375,
+      "same_index_mean_abs_err": 1.3801201581954956
+    }
+  },
+  "verdict": "CHECK",
+  "pass_criteria": "same #dets above threshold, same classes, min IoU > 0.95 (sanity check, not accuracy)"
+}

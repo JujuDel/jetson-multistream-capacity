@@ -1,0 +1,150 @@
+&&&& RUNNING TensorRT.trtexec [TensorRT v101601] [b11] # trtexec --onnx=data/models/rfdetr-nano_b1_op17.onnx --saveEngine=data/engines/rfdetr-nano_b1_op17_fp32_trt10.16.engine --skipInference --profilingVerbosity=detailed --exportLayerInfo=results/engines/rfdetr-nano_b1_op17_fp32_trt10.16.layers.json
+[12/13/2026-22:15:45] [I] TF32 is enabled by default. Add --noTF32 flag to further improve accuracy with some performance cost.
+[12/13/2026-22:15:45] [I] === Model Options ===
+[12/13/2026-22:15:45] [I] Format: ONNX
+[12/13/2026-22:15:45] [I] Model: data/models/rfdetr-nano_b1_op17.onnx
+[12/13/2026-22:15:45] [I] Output:
+[12/13/2026-22:15:45] [I] === Build Options ===
+[12/13/2026-22:15:45] [I] Memory Pools: workspace: default, dlaSRAM: default, dlaLocalDRAM: default, dlaGlobalDRAM: default, tacticSharedMem: default
+[12/13/2026-22:15:45] [I] avgTiming: 8
+[12/13/2026-22:15:45] [I] Precision: FP32
+[12/13/2026-22:15:45] [I] LayerPrecisions: 
+[12/13/2026-22:15:45] [I] Layer Device Types: 
+[12/13/2026-22:15:45] [I] Decomposable Attentions: 
+[12/13/2026-22:15:45] [I] Calibration: 
+[12/13/2026-22:15:45] [I] Refit: Disabled
+[12/13/2026-22:15:45] [I] Strip weights: Disabled
+[12/13/2026-22:15:45] [I] Version Compatible: Disabled
+[12/13/2026-22:15:45] [I] ONNX Plugin InstanceNorm: Disabled
+[12/13/2026-22:15:45] [I] ONNX kENABLE_UINT8_AND_ASYMMETRIC_QUANTIZATION_DLA flag: Disabled
+[12/13/2026-22:15:45] [I] ONNX kREPORT_CAPABILITY_DLA flag: Disabled
+[12/13/2026-22:15:45] [I] ONNX kADJUST_FOR_DLA flag: Disabled
+[12/13/2026-22:15:45] [I] ONNX kENABLE_PLUGIN_OVERRIDE flag: Disabled
+[12/13/2026-22:15:45] [I] TensorRT runtime: full
+[12/13/2026-22:15:45] [I] Lean DLL Path: 
+[12/13/2026-22:15:45] [I] Tempfile Controls: { in_memory: allow, temporary: allow }
+[12/13/2026-22:15:45] [I] Exclude Lean Runtime: Disabled
+[12/13/2026-22:15:45] [I] Sparsity: Disabled
+[12/13/2026-22:15:45] [I] Safe mode: Disabled
+[12/13/2026-22:15:45] [I] Build DLA standalone loadable: Disabled
+[12/13/2026-22:15:45] [I] Allow GPU fallback for DLA: Disabled
+[12/13/2026-22:15:45] [I] DirectIO mode: Disabled
+[12/13/2026-22:15:45] [I] Restricted mode: Disabled
+[12/13/2026-22:15:45] [I] Skip inference: Enabled
+[12/13/2026-22:15:45] [I] Save engine: data/engines/rfdetr-nano_b1_op17_fp32_trt10.16.engine
+[12/13/2026-22:15:45] [I] Load engine: 
+[12/13/2026-22:15:45] [I] Profiling verbosity: 2
+[12/13/2026-22:15:45] [I] Tactic sources: Using default tactic sources
+[12/13/2026-22:15:45] [I] timingCacheMode: local
+[12/13/2026-22:15:45] [I] timingCacheFile: 
+[12/13/2026-22:15:45] [I] Enable Compilation Cache: Enabled
+[12/13/2026-22:15:45] [I] Enable Monitor Memory: Disabled
+[12/13/2026-22:15:45] [I] CPU Only Mode: Disabled
+[12/13/2026-22:15:45] [I] errorOnTimingCacheMiss: Disabled
+[12/13/2026-22:15:45] [I] Preview Features: Use default preview flags.
+[12/13/2026-22:15:45] [I] MaxAuxStreams: -1
+[12/13/2026-22:15:45] [I] BuilderOptimizationLevel: -1
+[12/13/2026-22:15:45] [I] MaxTactics: -1
+[12/13/2026-22:15:45] [I] Calibration Profile Index: 0
+[12/13/2026-22:15:45] [I] Weight Streaming: Disabled
+[12/13/2026-22:15:45] [I] Runtime Platform: Same As Build
+[12/13/2026-22:15:45] [I] Debug Tensors: 
+[12/13/2026-22:15:45] [I] Distributive Independence: Disabled
+[12/13/2026-22:15:45] [I] Mark Unfused Tensors As Debug Tensors: Disabled
+[12/13/2026-22:15:45] [I] Input(s)s format: fp32:CHW
+[12/13/2026-22:15:45] [I] Output(s)s format: fp32:CHW
+[12/13/2026-22:15:45] [I] Input build shapes: model
+[12/13/2026-22:15:45] [I] Input calibration shapes: model
+[12/13/2026-22:15:45] [I] === System Options ===
+[12/13/2026-22:15:45] [I] Device: 0
+[12/13/2026-22:15:45] [I] DLACore: 
+[12/13/2026-22:15:45] [I] Loaded static plugins:
+[12/13/2026-22:15:45] [I] setPluginsToSerialize:
+[12/13/2026-22:15:45] [I] dynamicPlugins:
+[12/13/2026-22:15:45] [I] ignoreParsedPluginLibs: 0
+[12/13/2026-22:15:45] [I] 
+[12/13/2026-22:15:45] [I] === Inference Options ===
+[12/13/2026-22:15:45] [I] Batch: Explicit
+[12/13/2026-22:15:45] [I] Input inference shapes: model
+[12/13/2026-22:15:45] [I] Iterations: 10
+[12/13/2026-22:15:45] [I] Duration: 3s (+ 200ms warm up)
+[12/13/2026-22:15:45] [I] Sleep time: 0ms
+[12/13/2026-22:15:45] [I] Idle time: 0ms
+[12/13/2026-22:15:45] [I] Inference Streams: 1
+[12/13/2026-22:15:45] [I] ExposeDMA: Disabled
+[12/13/2026-22:15:45] [I] Data transfers: Enabled
+[12/13/2026-22:15:45] [I] Spin-wait: Disabled
+[12/13/2026-22:15:45] [I] Multithreading: Disabled
+[12/13/2026-22:15:45] [I] CUDA Graph: Disabled
+[12/13/2026-22:15:45] [I] Separate profiling: Disabled
+[12/13/2026-22:15:45] [I] Time Deserialize: Disabled
+[12/13/2026-22:15:45] [I] Time Refit: Disabled
+[12/13/2026-22:15:45] [I] NVTX verbosity: 2
+[12/13/2026-22:15:45] [I] Persistent Cache Ratio: 0
+[12/13/2026-22:15:45] [I] Optimization Profile Index: 0
+[12/13/2026-22:15:45] [I] Weight Streaming Budget: 100.000000%
+[12/13/2026-22:15:45] [I] Inputs:
+[12/13/2026-22:15:45] [I] Debug Tensor Save Destinations:
+[12/13/2026-22:15:45] [I] Dump All Debug Tensor in Formats: 
+[12/13/2026-22:15:45] [I] === Reporting Options ===
+[12/13/2026-22:15:45] [I] Verbose: Disabled
+[12/13/2026-22:15:45] [I] Averages: 10 inferences
+[12/13/2026-22:15:45] [I] Percentiles: 90,95,99
+[12/13/2026-22:15:45] [I] Dump refittable layers:Disabled
+[12/13/2026-22:15:45] [I] Dump output: Disabled
+[12/13/2026-22:15:45] [I] Profile: Disabled
+[12/13/2026-22:15:45] [I] Export timing to JSON file: 
+[12/13/2026-22:15:45] [I] Export output to JSON file: 
+[12/13/2026-22:15:45] [I] Export profile to JSON file: 
+[12/13/2026-22:15:45] [I] 
+[12/13/2026-22:15:45] [I] === Device Information ===
+[12/13/2026-22:15:45] [I] Available Devices: 
+[12/13/2026-22:15:45] [I]   Device 0: "Orin" UUID: GPU-8d26e566-d044-5b2e-92f4-62bb4171623b
+[12/13/2026-22:15:45] [I] Selected Device: Orin
+[12/13/2026-22:15:45] [I] Selected Device ID: 0
+[12/13/2026-22:15:45] [I] Selected Device UUID: GPU-8d26e566-d044-5b2e-92f4-62bb4171623b
+[12/13/2026-22:15:45] [I] Compute Capability: 8.7
+[12/13/2026-22:15:45] [I] SMs: 8
+[12/13/2026-22:15:45] [I] Device Global Memory: 7482 MiB
+[12/13/2026-22:15:45] [I] Shared Memory per SM: 164 KiB
+[12/13/2026-22:15:45] [I] Memory Bus Width: 128 bits (ECC disabled)
+[12/13/2026-22:15:45] [I] Application Compute Clock Rate: 1.02 GHz
+[12/13/2026-22:15:45] [I] Application Memory Clock Rate: 0.918 GHz
+[12/13/2026-22:15:45] [I] 
+[12/13/2026-22:15:45] [I] Note: The application clock rates do not reflect the actual clock rates that the GPU is currently running at.
+[12/13/2026-22:15:45] [I] 
+[12/13/2026-22:15:45] [I] TensorRT version: 10.16.1
+[12/13/2026-22:15:45] [I] Loading standard plugins
+[12/13/2026-22:15:45] [I] [TRT] [MemUsageChange] Init CUDA: CPU +1, GPU -7, now: CPU 24, GPU 2386 (MiB)
+[12/13/2026-22:15:45] [I] Start parsing network model.
+[12/13/2026-22:15:46] [I] [TRT] ----------------------------------------------------------------
+[12/13/2026-22:15:46] [I] [TRT] Input filename:   data/models/rfdetr-nano_b1_op17.onnx
+[12/13/2026-22:15:46] [I] [TRT] ONNX IR version:  0.0.8
+[12/13/2026-22:15:46] [I] [TRT] Opset version:    17
+[12/13/2026-22:15:46] [I] [TRT] Producer name:    pytorch
+[12/13/2026-22:15:46] [I] [TRT] Producer version: 2.14.1
+[12/13/2026-22:15:46] [I] [TRT] Domain:           
+[12/13/2026-22:15:46] [I] [TRT] Model version:    0
+[12/13/2026-22:15:46] [I] [TRT] Doc string:       
+[12/13/2026-22:15:46] [I] [TRT] ----------------------------------------------------------------
+[12/13/2026-22:15:46] [I] Finished parsing network model. Parse time: 0.323662
+[12/13/2026-22:15:47] [I] [TRT] [MemUsageChange] Init builder kernel library: CPU +198, GPU +160, now: CPU 602, GPU 2791 (MiB)
+[12/13/2026-22:15:47] [I] [TRT] Local timing cache in use. Profiling results in this builder pass will not be stored.
+[12/13/2026-22:15:48] [I] [TRT] Compiler backend is used during engine build.
+[12/13/2026-22:16:26] [I] [TRT] Detected 1 inputs and 2 output network tensors.
+[12/13/2026-22:16:27] [I] [TRT] Total Host Persistent Memory: 51760 bytes
+[12/13/2026-22:16:27] [I] [TRT] Total Device Persistent Memory: 3584 bytes
+[12/13/2026-22:16:27] [I] [TRT] Max Scratch Memory: 24172544 bytes
+[12/13/2026-22:16:27] [I] [TRT] [BlockAssignment] Started assigning block shifts. This will take 37 steps to complete.
+[12/13/2026-22:16:27] [I] [TRT] [BlockAssignment] Algorithm ShiftNTopDown took 1.55025ms to assign 10 blocks to 37 nodes requiring 29482496 bytes.
+[12/13/2026-22:16:27] [I] [TRT] Total Activation Memory: 29480960 bytes
+[12/13/2026-22:16:27] [I] [TRT] Total Weights Memory: 107469440 bytes
+[12/13/2026-22:16:27] [I] [TRT] Compiler backend is used during engine execution.
+[12/13/2026-22:16:27] [I] [TRT] Engine generation completed in 40.3554 seconds.
+[12/13/2026-22:16:27] [I] [TRT] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 1 MiB, GPU 109 MiB
+[12/13/2026-22:16:28] [I] Created engine with size: 104.229 MiB
+[12/13/2026-22:16:28] [I] Engine built in 42.0768 sec.
+[12/13/2026-22:16:28] [I] [TRT] Loaded engine size: 104 MiB
+[12/13/2026-22:16:28] [I] Engine deserialized in 0.147229 sec.
+[12/13/2026-22:16:28] [I] Skipped inference phase since --skipInference is added.
+&&&& PASSED TensorRT.trtexec [TensorRT v101601] [b11] # trtexec --onnx=data/models/rfdetr-nano_b1_op17.onnx --saveEngine=data/engines/rfdetr-nano_b1_op17_fp32_trt10.16.engine --skipInference --profilingVerbosity=detailed --exportLayerInfo=results/engines/rfdetr-nano_b1_op17_fp32_trt10.16.layers.json

@@ -1,0 +1,19 @@
+{
+  "tag": "rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16",
+  "src_onnx": "data/models/rfdetr-nano_b1_op17.onnx",
+  "qdq_onnx": "data/models/rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16.onnx",
+  "qdq_onnx_sha256": "56957a7a8c6934567439141fd3a53b6fb0ee7d913b9bfe77a8950b35bc3bd706",
+  "qdq_onnx_bytes": 55389733,
+  "calibration_data": "data/calib/calib_train2017_n500_seed0_r384.npy",
+  "calibration_images": 500,
+  "calibration_method": "entropy",
+  "calibration_eps": [
+    "cpu"
+  ],
+  "high_precision_dtype": "fp16",
+  "op_types_to_exclude": null,
+  "nodes_to_exclude": null,
+  "quantize_seconds": 1285.3,
+  "modelopt": "0.49.0",
+  "onnxruntime": "1.24.4"
+}

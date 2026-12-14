@@ -1,0 +1,12 @@
+# ModelOpt 0.49 quantize() rewrote its input ONNX in place (adds value_info). Diff pristine vs touched:
+# pristine sha256: 2b3ed812bcbf099e34367034fa642ba069fea8ddb1f03a5936d2ba20acba8791
+# touched  sha256: b2e2b1ea09c95300e12c00e3d711b3377e1166480eff1237f3078c0c63a38284
+opset [('', 17)] [('', 17)]
+nodes equal: True 1422 1422
+initializers same names: True 328 328
+initializers bitwise equal: True
+inputs equal: True
+outputs equal: True
+value_info: 0 1422
+metadata: ['rfdetr_inference'] ['rfdetr_inference']
+ir_version: 8 8 producer: pytorch pytorch

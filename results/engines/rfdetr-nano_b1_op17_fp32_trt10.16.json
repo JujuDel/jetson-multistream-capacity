@@ -1,0 +1,61 @@
+{
+  "tag": "rfdetr-nano_b1_op17_fp32_trt10.16",
+  "precision": "fp32",
+  "onnx": "data/models/rfdetr-nano_b1_op17.onnx",
+  "engine": "data/engines/rfdetr-nano_b1_op17_fp32_trt10.16.engine",
+  "engine_bytes": 109292236,
+  "engine_sha256": "31f63891f3c108a338460df6ce190b4c54488976327385df187b2ce939a1339f",
+  "trtexec_cmd": "trtexec --onnx=data/models/rfdetr-nano_b1_op17.onnx --saveEngine=data/engines/rfdetr-nano_b1_op17_fp32_trt10.16.engine --skipInference --profilingVerbosity=detailed --exportLayerInfo=results/engines/rfdetr-nano_b1_op17_fp32_trt10.16.layers.json",
+  "trtexec_version": "101601",
+  "build_seconds_trtexec": 42.0768,
+  "build_seconds_wall": 45.0,
+  "power_mode_at_build": "25W",
+  "n_warning_lines": 0,
+  "warnings_dedup_digits_as_N": {},
+  "layers": {
+    "n_layers": 267,
+    "output_dtype_totals": {
+      "FP32": 251,
+      "none": 16
+    },
+    "by_layer_type_and_output_dtype": {
+      "CaskConvolution|FP32": 9,
+      "NoOp|FP32": 4,
+      "Reformat|FP32": 6,
+      "gemm|FP32": 102,
+      "kgen|FP32": 130,
+      "signal|none": 8,
+      "wait|none": 8
+    },
+    "onnx_op_to_trt_layer_io_dtype": {
+      "Conv": {
+        "in=FP32 out=FP32": 9
+      },
+      "Erf": {
+        "in=FP32 out=FP32": 12
+      },
+      "Gemm": {
+        "in=FP32 out=FP32": 2
+      },
+      "GridSample": {
+        "in=FP32 out=FP32": 2
+      },
+      "LayerNormalization": {
+        "in=FP32 out=FP32": 67,
+        "in=FP32+INT32 out=FP32": 1
+      },
+      "MatMul": {
+        "in=FP32 out=FP32": 128,
+        "in=none out=FP32": 1
+      },
+      "Softmax": {
+        "in=FP32 out=FP32": 16
+      },
+      "TopK": {
+        "in=FP32 out=FP32": 1
+      }
+    },
+    "note": "dtype = I/O dtype of the (possibly fused) TRT layer containing the ONNX node; 'none' = sync layers"
+  },
+  "build_log": "results/engines/rfdetr-nano_b1_op17_fp32_trt10.16.build.log"
+}

@@ -1,0 +1,5 @@
+# Q/DQ ONNX (ModelOpt, high_precision=fp16) on ORT onnxruntime==1.24.4 CPU, graph opts disabled, test image.
+# With default graph opts ORT refuses the model (QLinearMul fusion rejects FP16 scales).
+inputs [('input', 'tensor(float)')] outputs [('dets', 'tensor(float)'), ('labels', 'tensor(float)')]
+dets {"nan": 0, "inf": 0, "min": 0.01519775390625, "max": 0.9970703125, "mean": 0.3208674490451813}
+labels {"nan": 0, "inf": 0, "min": -8.390625, "max": -2.90625, "mean": -5.352717399597168}

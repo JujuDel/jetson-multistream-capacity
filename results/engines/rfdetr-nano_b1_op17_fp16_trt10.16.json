@@ -1,0 +1,70 @@
+{
+  "tag": "rfdetr-nano_b1_op17_fp16_trt10.16",
+  "precision": "fp16",
+  "onnx": "data/models/rfdetr-nano_b1_op17.onnx",
+  "engine": "data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine",
+  "engine_bytes": 59170372,
+  "engine_sha256": "cf3ac0d660628f2a0362def56152a3c8290c2483d21adc06bd5db339c133d28e",
+  "trtexec_cmd": "trtexec --onnx=data/models/rfdetr-nano_b1_op17.onnx --saveEngine=data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine --skipInference --profilingVerbosity=detailed --exportLayerInfo=results/engines/rfdetr-nano_b1_op17_fp16_trt10.16.layers.json --fp16",
+  "trtexec_version": "101601",
+  "build_seconds_trtexec": 188.968,
+  "build_seconds_wall": 192.3,
+  "power_mode_at_build": "25W",
+  "n_warning_lines": 1,
+  "warnings_dedup_digits_as_N": {
+    "[W] Weakly-typed networks have been deprecated in TensorRT. You can use the AutoCast tool (https://nvidia.github.io/TensorRT-Model-Optimizer/guides/N_autocast.html) to convert the network to be strongly typed.": 1
+  },
+  "layers": {
+    "n_layers": 209,
+    "output_dtype_totals": {
+      "FP32": 19,
+      "FP16": 166,
+      "none": 24
+    },
+    "by_layer_type_and_output_dtype": {
+      "CaskConvolution|FP16": 7,
+      "CaskGemmConvolution|FP16": 2,
+      "NoOp|FP32": 1,
+      "Reformat|FP16": 1,
+      "fusion|FP16": 34,
+      "gemm|FP16": 40,
+      "kgen|FP16": 82,
+      "kgen|FP32": 18,
+      "signal|none": 12,
+      "wait|none": 12
+    },
+    "onnx_op_to_trt_layer_io_dtype": {
+      "Conv": {
+        "in=FP16 out=FP16": 9
+      },
+      "Erf": {
+        "in=FP16 out=FP16": 12
+      },
+      "Gemm": {
+        "in=FP16 out=FP16": 2
+      },
+      "GridSample": {
+        "in=FP16 out=FP16": 2
+      },
+      "LayerNormalization": {
+        "in=FP16 out=FP16": 29,
+        "in=FP32 out=FP16": 13,
+        "in=FP16 out=FP32": 16,
+        "in=FP16+FP32 out=FP16": 5,
+        "in=FP16+INT32 out=FP16": 1
+      },
+      "MatMul": {
+        "in=FP16 out=FP16": 128,
+        "in=none out=FP16": 1
+      },
+      "Softmax": {
+        "in=FP16 out=FP16": 16
+      },
+      "TopK": {
+        "in=FP16 out=FP16": 1
+      }
+    },
+    "note": "dtype = I/O dtype of the (possibly fused) TRT layer containing the ONNX node; 'none' = sync layers"
+  },
+  "build_log": "results/engines/rfdetr-nano_b1_op17_fp16_trt10.16.build.log"
+}
