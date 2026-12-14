@@ -10,3 +10,4 @@ __pycache__/
 .venv/
 # results/ IS tracked (raw CSV/JSON are the source of truth)
 logs/
+CLAUDE.local.md
