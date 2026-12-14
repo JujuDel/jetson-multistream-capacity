@@ -1,8 +1,23 @@
 #!/usr/bin/env bash
-# Run a command in the study container, repo mounted at /workspace.
+# Run a command in the study container, repo mounted at /workspace, as the calling (non-root) user.
+# Every container launch in this repo must go through this script: files written into the bind-mounted repo
+# then belong to the user. Root-owned files break git operations (reset/rebase cannot remove them).
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-exec docker run --rm --runtime nvidia --ipc=host --user "$(id -u):$(id -g)" \
+if [ "$(id -u)" -eq 0 ]; then
+  echo "docker/run.sh: refusing to run as root (files in the repo would be root-owned)" >&2
+  exit 1
+fi
+rc=0
+docker run --rm --runtime nvidia --ipc=host --user "$(id -u):$(id -g)" \
   -v "$REPO":/workspace -w /workspace \
   -e HOME=/workspace/data/home \
-  jmc:r39.2-trt10.16-torch2.14.1 "$@"
+  jmc:r39.2-trt10.16-torch2.14.1 "$@" || rc=$?
+# Post-run guard: nothing in the repo may belong to another user.
+foreign="$(find "$REPO" ! -user "$(id -u)" -print -quit 2>/dev/null || true)"
+if [ -n "$foreign" ]; then
+  echo "docker/run.sh: ERROR: file(s) in the repo not owned by $(id -un), e.g. $foreign" >&2
+  echo "  list: find '$REPO' ! -user $(id -u)   fix: sudo chown -R $(id -u):$(id -g) '$REPO'" >&2
+  [ "$rc" -eq 0 ] && rc=3
+fi
+exit "$rc"
