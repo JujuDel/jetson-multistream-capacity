@@ -1,0 +1,194 @@
+# RF-DETR Nano on Jetson Orin Nano Super — v1: one stream, measured
+
+*Status: v1 skeleton (single stream). Every number below is rendered from `results/` by `docs/render_v1.py`.*
+
+Each claim is tagged:
+**[M]** measured (a results file holds the number), **[D]** deduced from measurements (the reasoning is given),
+**[H]** hypothesis (not verified yet; how to verify is stated).
+
+## Headline: where one frame's time goes
+
+![End-to-end latency per frame by stage, p50, per precision](figures/v1_e2e_stages.svg)
+
+[M] FP16, one {{e2e_input}} frame, end to end ({{fp16_e2e_total_ms}} ms p50): inference {{fp16_infer_stage_ms}} ms, GPU
+preprocessing {{fp16_pre_ms}} ms, CPU postprocessing {{fp16_post_ms}} ms, host copy {{fp16_copy_ms}} ms, D2H
+{{fp16_d2h_ms}} ms. Stage times are medians over repetitions of each stage's p50, measured inside the pipeline
+(section 4.3); the figure is rendered from `results/bench/` by `docs/render_v1.py`.
+
+## 1. Question
+
+How many real-time detection camera streams can a Jetson Orin Nano Super 8 GB serve under a service-level
+objective (e.g. 15 fps per camera, p99 < 100 ms), and where is the bottleneck?
+
+v1 answers the prerequisite: **what one stream costs** (latency, throughput, energy, accuracy) for RF-DETR Nano
+at three precisions, and which part of that cost is the model versus the pipeline around it.
+The N-stream question is v2.
+
+## 2. Setup
+
+### 2.1 Platform and software [M]
+
+| Item | Value |
+|---|---|
+| Board | {{model}} |
+| L4T / JetPack | {{l4t}} / {{jetpack}} |
+| Kernel | {{kernel}} |
+| Power mode (nvpmodel) | {{nvpmodel}}, GPU max {{gpu_max_mhz}} MHz |
+| TensorRT / CUDA / driver | {{tensorrt}} / {{cuda}} / {{driver}} (container) |
+| PyTorch (export, preprocessing) | {{torch}} |
+
+Model: RF-DETR Nano (rfdetr 1.13.2, Apache-2.0), ONNX opset 17, static batch 1, input 384x384.
+Engines: FP32 (TF32 on, the TensorRT 10.16 default), FP16 (`--fp16`, weakly typed), INT8 = ModelOpt explicit
+Q/DQ PTQ (entropy, 500 COCO train2017 images, seed 0) built strongly typed, labelled "INT8 (Q/DQ, rest FP16)".
+
+### 2.2 Clocks
+
+Main matrix with `jetson_clocks` on, asserted at the start and end of every repetition (`--expect-clocks on`,
+inferred from sysfs: GPU and CPU min = max frequency). Comparison rows at default DVFS.
+
+### 2.3 Protocol [M]
+
+- Two measurements per engine:
+  - **GPU-only**: `trtexec --useCudaGraph --noDataTransfers`, per-query GPU compute time.
+  - **End-to-end (E2E)**: from a decoded RGB uint8 image in host memory to detections (boxes, scores, labels)
+    as numpy arrays in host memory. Input {{e2e_input}} ({{e2e_n_images}} COCO val2017 images resized),
+    one stream, one image in flight. Decode, capture, display and transport are excluded.
+- Each repetition: idle window (no container), 10 s warmup, steady state >= 60 s and >= 1000 images
+  (shortest window: {{window_s}} s); {{n_reps}} repetitions per configuration; table values are medians over
+  repetitions.
+- Power: tegrastats every ~100 ms on the host, joined to the steady-state window on a shared clock.
+  mJ/image total = VDD_IN energy / images; incremental = (run mean - idle mean) x window / images.
+- Accuracy: COCO val2017 bbox AP (5000 images, pycocotools) with two preprocessings (section 4.4).
+  FP32 cross-check against Roboflow's published {{ap_ref}} AP: gap {{ap_gap_fp32}} pts (gate 0.5).
+
+### 2.4 Control without IDE [M]
+
+The step-5 matrix ran with VS Code and a coding agent connected. An FP16 control run over plain SSH, without them,
+stays within {{control_max_abs_pct}} % of step 5 on every gated metric (threshold {{control_threshold_pct}} %).
+Host activity (load, top processes, IDE/agent presence) is recorded per repetition from now on.
+
+{{table:control}}
+
+## 3. Table v1 (25 W, jetson_clocks on, batch 1)
+
+{{table:v1}}
+
+## 4. Results
+
+### 4.1 FP16 vs FP32
+
+- [M] FP32 (TF32) is {{fp32_over_fp16_gpu}}x slower than FP16 GPU-only and {{fp32_over_fp16_e2e}}x end to end.
+- [M] AP difference FP16 - FP32: {{dap_fp16_vs_fp32_eval}} pts (eval preprocessing).
+- [D] FP16 is the reference precision for v2: same accuracy, about half the latency.
+
+### 4.2 INT8 loses at batch 1, and why
+
+- [M] INT8 (Q/DQ, rest FP16) is {{int8_vs_fp16_gpu_pct}} % slower than FP16 GPU-only and
+  {{int8_vs_fp16_e2e_pct}} % end to end, and loses {{dap_int8_vs_fp16_eval}} AP pts (eval) /
+  {{dap_int8_vs_fp16_deploy}} (deploy).
+- [M] Per-layer profile (separate profiled run): {{prof_layers_fp16}} -> {{prof_layers_int8}} layers;
+  Reformat layers {{prof_reformat_fp16_n}} -> {{prof_reformat_int8_n}}; Myelin `fusion` layers
+  {{prof_fusion_fp16_n}} -> {{prof_fusion_int8_n}}; the INT8 MLP GEMMs run in about the same time as the FP16 fused
+  blocks they replace (`results/profile/top10.csv`).
+- [D] Where the +{{prof_timed_delta_ms}} ms (timed run) comes from: Reformats add {{prof_reformat_delta_ms}} ms and
+  Myelin blocks {{prof_myelin_delta_ms}} ms in the profiled run (total +{{prof_profiled_delta_ms}} ms, inflated by
+  per-layer profiler overhead that grows with the layer count). The INT8 boundaries and the lost FP16 fusions cost
+  more than INT8 arithmetic saves at this size and batch.
+- [D] End to end, without CUDA graph, the INT8 inference stage is {{int8_infer_stage_ms}} ms vs
+  {{fp16_infer_stage_ms}} ms: more layers means more launches.
+- [H] At batch 1 this model is not compute-bound enough for INT8 GEMMs to pay off; batch N may change that (v2).
+
+{{table:profile}}
+
+Accuracy recovery attempts (same calibration set; variants {{ablation_variants}}):
+
+{{table:ablation}}
+
+- [M] Excluding query selection and heads (A: {{dap_a_eval}} pts), or switching to max calibration
+  (B: {{dap_b_eval}} pts), does not recover AP (reference INT8: {{dap_ref_int8_eval}} pts vs FP16, eval).
+- [M] Bisection: quantizing only the backbone + projector (C) costs {{dap_c_eval}} pts; quantizing only the
+  transformer/decoder (D) costs {{dap_d_eval}} pts (eval; deploy: {{dap_c_deploy}} / {{dap_d_deploy}}).
+- [D] Both halves contribute and the losses roughly add up (C + D = {{dap_c_plus_d_eval}} pts vs
+  {{dap_ref_int8_eval}} for the full INT8): the backbone carries the larger share; there is no single culprit
+  module to exclude.
+- [M] No variant is faster than FP16 GPU-only ({{gpu_p50_fp16_ref}} ms): C {{gpu_p50_c}} ms, D {{gpu_p50_d}} ms,
+  with {{boundaries_c}} and {{boundaries_d}} INT8 boundary layers respectively.
+- [H] Recovering accuracy would need per-layer sensitivity analysis (or QAT); at batch 1 it would not buy latency
+  anyway (4.2). Proposal (owner to decide): revisit INT8 only if batch N changes the latency picture (v2).
+
+### 4.3 Where end-to-end time goes: two definitions
+
+{{table:stages}}
+
+Two different "outside inference" shares, both valid, answering different questions:
+
+- [M] **Inside the pipeline** (stage timers): {{fp16_non_infer_stage_pct}} % of FP16 E2E p50 is outside the
+  inference stage (copy {{fp16_copy_ms}} ms, GPU preprocessing {{fp16_pre_ms}} ms, CPU postprocessing
+  {{fp16_post_ms}} ms). This is the decomposition shown in the headline figure.
+- [M] **Versus the GPU-only benchmark**: {{fp16_not_gpu_only_pct}} % of FP16 E2E p50 is not seen by trtexec
+  ({{fp16_gpu_only_ms}} ms GPU-only, CUDA graph, no transfers). This is the error made by sizing a system from
+  trtexec numbers.
+- [D] The gap between the two ({{fp16_graph_gap_ms}} ms) is inference overhead without CUDA graph: E2E inference
+  stage {{fp16_infer_stage_ms}} ms vs {{fp16_gpu_only_ms}} ms GPU-only.
+- [D] Consequence for v2: N-stream capacity cannot be extrapolated from trtexec throughput; the CPU
+  postprocessing and the preprocessing compete with other streams.
+
+### 4.4 Evaluation vs deployment preprocessing
+
+{{table:eval_deploy}}
+
+- [M] rfdetr's validation transform resizes with PIL (antialiased) while `predict()` and our pipeline resize the
+  tensor without antialias. The deployed pipeline scores {{dap_deploy_minus_eval_fp16}} AP pts vs the published
+  protocol (FP16).
+- [D] Published accuracy is not exactly the accuracy of a `predict()`-style deployment; report both.
+
+### 4.5 Energy per image
+
+Total energy per image (VDD_IN, whole module) is the primary figure:
+
+{{table:energy}}
+
+- [M] FP16 E2E: {{fp16_e2e_mj_total}} mJ/image total with jetson_clocks, {{fp16_e2e_mj_total_dvfs}} at default
+  DVFS ({{jc_dvfs_total_mj_pct}} %).
+- [D] GPU-only mJ/image is a floor for the engine alone (back-to-back queries, no pipeline); E2E is what a
+  deployed stream costs at this throughput.
+
+Incremental energy (run minus idle) is secondary, because it depends on what "idle" means:
+
+{{table:energy_incr}}
+
+- [M] Idle VDD_IN changes by {{jc_dvfs_idle_pct}} % between jetson_clocks and default DVFS, so incremental
+  mJ/image moves by {{jc_dvfs_incr_mj_pct}} % while total moves by {{jc_dvfs_total_mj_pct}} %.
+- [M] Why idle differs: see 4.6 (EMC pinning).
+- [D] Use total mJ/image to compare configurations; use incremental only with the idle definition stated.
+
+### 4.6 jetson_clocks is not needed for one stream
+
+{{table:clocks}}
+
+- [M] FP16 E2E p50 changes by {{jc_dvfs_p50_pct}} % at default DVFS.
+- [M] At default DVFS in 25 W the GPU governor is already `{{dvfs_gpu_governor}}`: the GPU ran at
+  {{dvfs_run_gpu_mhz}}-{{dvfs_run_gpu_max_mhz}} MHz during the window. EMC idles at {{dvfs_idle_emc_mhz}} MHz and
+  rises to {{dvfs_run_emc_mhz}} MHz (mean) under load; jetson_clocks keeps it at {{jc_idle_emc_mhz}} MHz even idle.
+- [D] jetson_clocks changes little for one stream in 25 W because the GPU is already at its maximum; the idle-power
+  difference comes mostly from EMC pinning, which is why incremental energy is the fragile figure (4.5).
+- [H] Holds for one stream; under N streams with CPU-bound stages, CPU frequency pinning may matter (v2).
+
+## 5. Limits
+
+- One stream, one image in flight, batch 1: no pipelining, no concurrency (v2).
+- 25 W only; 15 W and MAXN_SUPER not measured yet (power-mode changes need a reboot and the owner's OK).
+- E2E input = COCO images resized to {{e2e_input}}, not camera frames; decode excluded.
+- tegrastats rails: VDD_CPU_GPU_CV is one rail (no separate GPU rail on this board).
+  [H] The INA3221 reading is representative of the ~100 ms between samples.
+- Per-layer times come from a profiled run (per-layer synchronisation); only their differences are interpreted.
+- [H] The published {{ap_ref}} AP was obtained with the same weights as rfdetr 1.13.2 downloads.
+
+## 6. To verify in v2
+
+- INT8 at batch N: does INT8 GEMM throughput overtake the boundary/fusion cost?
+- Non-inference share under N streams: CPU postprocessing and GPU preprocessing contention; CUDA graph in the
+  E2E path; GPU postprocessing.
+- N-stream capacity under the SLO (15 fps/camera, p99 < 100 ms), with decode (NVDEC) in the loop.
+- Power modes 15 W and MAXN_SUPER (with the owner's OK).
+- One comparison row with the host TensorRT 11.4.
