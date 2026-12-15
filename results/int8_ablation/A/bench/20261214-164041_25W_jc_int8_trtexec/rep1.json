@@ -1,0 +1,557 @@
+{
+  "rep": 1,
+  "cooldown": {
+    "max_tj_C": null,
+    "waited_s": 0.0,
+    "tj_C": 58.218
+  },
+  "host_metadata_start": {
+    "time_unix": 1797262950.913458,
+    "time_iso": "2026-12-14T16:42:30+0100",
+    "machine": "aarch64",
+    "model": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "l4t": {
+      "l4t": "R39.2.2",
+      "raw_first_line": "# R39 (release), REVISION: 2.2, GCID: 48648412, BOARD: generic, EABI: aarch64, DATE: Fri Nov 13 07:17:33 AM UTC 2026"
+    },
+    "jetpack_pkg": "7.2.2-b56",
+    "jetpack_note": "L4T R39.2.2 = JetPack 7.2.2 (NVIDIA release mapping); jetpack_pkg is null if the nvidia-jetpack meta-package is not installed",
+    "kernel": "6.8.12-1029-rt-tegra",
+    "kernel_version": "#1 SMP PREEMPT_RT Thu Nov 12 22:20:43 PST 2026",
+    "nvpmodel": {
+      "mode": "25W",
+      "id": 1,
+      "raw": "NV Power Mode: 25W\n1",
+      "rc": 0
+    },
+    "gpu_devfreq": {
+      "cur_freq": 918000000,
+      "min_freq": 918000000,
+      "max_freq": 918000000,
+      "governor": "performance"
+    },
+    "emc_devfreq": {
+      "cur_freq": 3199000000,
+      "min_freq": 3199000000,
+      "max_freq": 3199000000,
+      "governor": "bpmp-bwmgr"
+    },
+    "cpu_policies": [
+      {
+        "policy": "policy0",
+        "cpus": "0 1 2 3",
+        "governor": "performance",
+        "cur_khz": 1344000,
+        "min_khz": 1344000,
+        "max_khz": 1344000,
+        "hw_max_khz": 1728000
+      },
+      {
+        "policy": "policy4",
+        "cpus": "4 5",
+        "governor": "performance",
+        "cur_khz": 1344000,
+        "min_khz": 1344000,
+        "max_khz": 1344000,
+        "hw_max_khz": 1728000
+      }
+    ],
+    "cpus_online": "0-5",
+    "jetson_clocks": {
+      "source": "inferred from sysfs (jetson_clocks --show needs root)",
+      "rule": "active <=> GPU devfreq min_freq == max_freq AND every CPU policy scaling_min == scaling_max",
+      "gpu_min_eq_max": true,
+      "cpu_min_eq_max": true,
+      "inferred_active": true
+    },
+    "temperatures_c": {
+      "cpu-thermal": 57.406,
+      "gpu-thermal": 58.125,
+      "soc0-thermal": 56.875,
+      "soc1-thermal": 56.656,
+      "soc2-thermal": 56.343,
+      "tj-thermal": 58.125
+    },
+    "docker_image": {
+      "name": "jmc:r39.2-trt10.16-torch2.14.1",
+      "id": "sha256:a299c7d6644d531785d30aff0c513df37372b7968a642040ece9ade52a59a087"
+    },
+    "git": {
+      "head": "888fcd2d25a9ea00077a28ea3c22c6ed91c5df56",
+      "dirty_tracked_files": [
+        "bench/run.py",
+        "bench/run_matrix.sh",
+        "bench/summarize.py",
+        "bench/worker_e2e.py",
+        "eval/coco_map.py",
+        "eval/gate.py",
+        "export/build_engine.py",
+        "export/quantize_int8.py",
+        "results/bench/20261214-141902_25W_jc_fp32_trtexec/rep0.json",
+        "results/bench/20261214-141902_25W_jc_fp32_trtexec/rep0.power.csv.gz",
+        "results/bench/20261214-141902_25W_jc_fp32_trtexec/rep0.tegrastats.log.gz",
+        "results/bench/20261214-141902_25W_jc_fp32_trtexec/rep0.times.json.gz",
+        "results/bench/20261214-141902_25W_jc_fp32_trtexec/rep0.trtexec.log.gz",
+        "results/bench/20261214-141902_25W_jc_fp32_trtexec/rep0.worker.log",
+        "results/bench/20261214-141902_25W_jc_fp32_trtexec/rep1.json",
+        "results/bench/20261214-141902_25W_jc_fp32_trtexec/rep1.power.csv.gz",
+        "results/bench/20261214-141902_25W_jc_fp32_trtexec/rep1.tegrastats.log.gz",
+        "results/bench/20261214-141902_25W_jc_fp32_trtexec/rep1.times.json.gz",
+        "results/bench/20261214-141902_25W_jc_fp32_trtexec/rep1.trtexec.log.gz",
+        "results/bench/20261214-141902_25W_jc_fp32_trtexec/rep1.worker.log",
+        "results/bench/20261214-141902_25W_jc_fp32_trtexec/rep2.json",
+        "results/bench/20261214-141902_25W_jc_fp32_trtexec/rep2.power.csv.gz",
+        "results/bench/20261214-141902_25W_jc_fp32_trtexec/rep2.tegrastats.log.gz",
+        "results/bench/20261214-141902_25W_jc_fp32_trtexec/rep2.times.json.gz",
+        "results/bench/20261214-141902_25W_jc_fp32_trtexec/rep2.trtexec.log.gz",
+        "results/bench/20261214-141902_25W_jc_fp32_trtexec/rep2.worker.log",
+        "results/bench/20261214-141902_25W_jc_fp32_trtexec/run.json",
+        "results/bench/20261214-142429_25W_jc_fp16_trtexec/rep0.json",
+        "results/bench/20261214-142429_25W_jc_fp16_trtexec/rep0.power.csv.gz",
+        "results/bench/20261214-142429_25W_jc_fp16_trtexec/rep0.tegrastats.log.gz",
+        "results/bench/20261214-142429_25W_jc_fp16_trtexec/rep0.times.json.gz",
+        "results/bench/20261214-142429_25W_jc_fp16_trtexec/rep0.trtexec.log.gz",
+        "results/bench/20261214-142429_25W_jc_fp16_trtexec/rep0.worker.log",
+        "results/bench/20261214-142429_25W_jc_fp16_trtexec/rep1.json",
+        "results/bench/20261214-142429_25W_jc_fp16_trtexec/rep1.power.csv.gz",
+        "results/bench/20261214-142429_25W_jc_fp16_trtexec/rep1.tegrastats.log.gz",
+        "results/bench/20261214-142429_25W_jc_fp16_trtexec/rep1.times.json.gz",
+        "results/bench/20261214-142429_25W_jc_fp16_trtexec/rep1.trtexec.log.gz",
+        "results/bench/20261214-142429_25W_jc_fp16_trtexec/rep1.worker.log",
+        "results/bench/20261214-142429_25W_jc_fp16_trtexec/rep2.json",
+        "results/bench/20261214-142429_25W_jc_fp16_trtexec/rep2.power.csv.gz",
+        "results/bench/20261214-142429_25W_jc_fp16_trtexec/rep2.tegrastats.log.gz",
+        "results/bench/20261214-142429_25W_jc_fp16_trtexec/rep2.times.json.gz",
+        "results/bench/20261214-142429_25W_jc_fp16_trtexec/rep2.trtexec.log.gz",
+        "results/bench/20261214-142429_25W_jc_fp16_trtexec/rep2.worker.log",
+        "results/bench/20261214-142429_25W_jc_fp16_trtexec/run.json",
+        "results/bench/20261214-142958_25W_jc_int8_trtexec/rep0.json",
+        "results/bench/20261214-142958_25W_jc_int8_trtexec/rep0.power.csv.gz",
+        "results/bench/20261214-142958_25W_jc_int8_trtexec/rep0.tegrastats.log.gz",
+        "results/bench/20261214-142958_25W_jc_int8_trtexec/rep0.times.json.gz",
+        "results/bench/20261214-142958_25W_jc_int8_trtexec/rep0.trtexec.log.gz",
+        "results/bench/20261214-142958_25W_jc_int8_trtexec/rep0.worker.log",
+        "results/bench/20261214-142958_25W_jc_int8_trtexec/rep1.json",
+        "results/bench/20261214-142958_25W_jc_int8_trtexec/rep1.power.csv.gz",
+        "results/bench/20261214-142958_25W_jc_int8_trtexec/rep1.tegrastats.log.gz",
+        "results/bench/20261214-142958_25W_jc_int8_trtexec/rep1.times.json.gz",
+        "results/bench/20261214-142958_25W_jc_int8_trtexec/rep1.trtexec.log.gz",
+        "results/bench/20261214-142958_25W_jc_int8_trtexec/rep1.worker.log",
+        "results/bench/20261214-142958_25W_jc_int8_trtexec/rep2.json",
+        "results/bench/20261214-142958_25W_jc_int8_trtexec/rep2.power.csv.gz",
+        "results/bench/20261214-142958_25W_jc_int8_trtexec/rep2.tegrastats.log.gz",
+        "results/bench/20261214-142958_25W_jc_int8_trtexec/rep2.times.json.gz",
+        "results/bench/20261214-142958_25W_jc_int8_trtexec/rep2.trtexec.log.gz",
+        "results/bench/20261214-142958_25W_jc_int8_trtexec/rep2.worker.log",
+        "results/bench/20261214-142958_25W_jc_int8_trtexec/run.json",
+        "results/bench/20261214-143526_25W_jc_fp32_e2e/rep0.json",
+        "results/bench/20261214-143526_25W_jc_fp32_e2e/rep0.latency.csv.gz",
+        "results/bench/20261214-143526_25W_jc_fp32_e2e/rep0.power.csv.gz",
+        "results/bench/20261214-143526_25W_jc_fp32_e2e/rep0.tegrastats.log.gz",
+        "results/bench/20261214-143526_25W_jc_fp32_e2e/rep0.worker.log",
+        "results/bench/20261214-143526_25W_jc_fp32_e2e/rep1.json",
+        "results/bench/20261214-143526_25W_jc_fp32_e2e/rep1.latency.csv.gz",
+        "results/bench/20261214-143526_25W_jc_fp32_e2e/rep1.power.csv.gz",
+        "results/bench/20261214-143526_25W_jc_fp32_e2e/rep1.tegrastats.log.gz",
+        "results/bench/20261214-143526_25W_jc_fp32_e2e/rep1.worker.log",
+        "results/bench/20261214-143526_25W_jc_fp32_e2e/rep2.json",
+        "results/bench/20261214-143526_25W_jc_fp32_e2e/rep2.latency.csv.gz",
+        "results/bench/20261214-143526_25W_jc_fp32_e2e/rep2.power.csv.gz",
+        "results/bench/20261214-143526_25W_jc_fp32_e2e/rep2.tegrastats.log.gz",
+        "results/bench/20261214-143526_25W_jc_fp32_e2e/rep2.worker.log",
+        "results/bench/20261214-143526_25W_jc_fp32_e2e/run.json",
+        "results/bench/20261214-144111_25W_jc_fp16_e2e/rep0.json",
+        "results/bench/20261214-144111_25W_jc_fp16_e2e/rep0.latency.csv.gz",
+        "results/bench/20261214-144111_25W_jc_fp16_e2e/rep0.power.csv.gz",
+        "results/bench/20261214-144111_25W_jc_fp16_e2e/rep0.tegrastats.log.gz",
+        "results/bench/20261214-144111_25W_jc_fp16_e2e/rep0.worker.log",
+        "results/bench/20261214-144111_25W_jc_fp16_e2e/rep1.json",
+        "results/bench/20261214-144111_25W_jc_fp16_e2e/rep1.latency.csv.gz",
+        "results/bench/20261214-144111_25W_jc_fp16_e2e/rep1.power.csv.gz",
+        "results/bench/20261214-144111_25W_jc_fp16_e2e/rep1.tegrastats.log.gz",
+        "results/bench/20261214-144111_25W_jc_fp16_e2e/rep1.worker.log",
+        "results/bench/20261214-144111_25W_jc_fp16_e2e/rep2.json",
+        "results/bench/20261214-144111_25W_jc_fp16_e2e/rep2.latency.csv.gz",
+        "results/bench/20261214-144111_25W_jc_fp16_e2e/rep2.power.csv.gz",
+        "results/bench/20261214-144111_25W_jc_fp16_e2e/rep2.tegrastats.log.gz",
+        "results/bench/20261214-144111_25W_jc_fp16_e2e/rep2.worker.log",
+        "results/bench/20261214-144111_25W_jc_fp16_e2e/run.json",
+        "results/bench/20261214-144656_25W_jc_int8_e2e/rep0.json",
+        "results/bench/20261214-144656_25W_jc_int8_e2e/rep0.latency.csv.gz",
+        "results/bench/20261214-144656_25W_jc_int8_e2e/rep0.power.csv.gz",
+        "results/bench/20261214-144656_25W_jc_int8_e2e/rep0.tegrastats.log.gz",
+        "results/bench/20261214-144656_25W_jc_int8_e2e/rep0.worker.log",
+        "results/bench/20261214-144656_25W_jc_int8_e2e/rep1.json",
+        "results/bench/20261214-144656_25W_jc_int8_e2e/rep1.latency.csv.gz",
+        "results/bench/20261214-144656_25W_jc_int8_e2e/rep1.power.csv.gz",
+        "results/bench/20261214-144656_25W_jc_int8_e2e/rep1.tegrastats.log.gz",
+        "results/bench/20261214-144656_25W_jc_int8_e2e/rep1.worker.log",
+        "results/bench/20261214-144656_25W_jc_int8_e2e/rep2.json",
+        "results/bench/20261214-144656_25W_jc_int8_e2e/rep2.latency.csv.gz",
+        "results/bench/20261214-144656_25W_jc_int8_e2e/rep2.power.csv.gz",
+        "results/bench/20261214-144656_25W_jc_int8_e2e/rep2.tegrastats.log.gz",
+        "results/bench/20261214-144656_25W_jc_int8_e2e/rep2.worker.log",
+        "results/bench/20261214-144656_25W_jc_int8_e2e/run.json",
+        "results/bench/20261214-154330_25W_dvfs_fp16_e2e/rep0.json",
+        "results/bench/20261214-154330_25W_dvfs_fp16_e2e/rep0.latency.csv.gz",
+        "results/bench/20261214-154330_25W_dvfs_fp16_e2e/rep0.power.csv.gz",
+        "results/bench/20261214-154330_25W_dvfs_fp16_e2e/rep0.tegrastats.log.gz",
+        "results/bench/20261214-154330_25W_dvfs_fp16_e2e/rep0.worker.log",
+        "results/bench/20261214-154330_25W_dvfs_fp16_e2e/rep1.json",
+        "results/bench/20261214-154330_25W_dvfs_fp16_e2e/rep1.latency.csv.gz",
+        "results/bench/20261214-154330_25W_dvfs_fp16_e2e/rep1.power.csv.gz",
+        "results/bench/20261214-154330_25W_dvfs_fp16_e2e/rep1.tegrastats.log.gz",
+        "results/bench/20261214-154330_25W_dvfs_fp16_e2e/rep1.worker.log",
+        "results/bench/20261214-154330_25W_dvfs_fp16_e2e/rep2.json",
+        "results/bench/20261214-154330_25W_dvfs_fp16_e2e/rep2.latency.csv.gz",
+        "results/bench/20261214-154330_25W_dvfs_fp16_e2e/rep2.power.csv.gz",
+        "results/bench/20261214-154330_25W_dvfs_fp16_e2e/rep2.tegrastats.log.gz",
+        "results/bench/20261214-154330_25W_dvfs_fp16_e2e/rep2.worker.log",
+        "results/bench/20261214-154330_25W_dvfs_fp16_e2e/run.json",
+        "results/bench/20261214-154918_25W_dvfs_int8_e2e/rep0.json",
+        "results/bench/20261214-154918_25W_dvfs_int8_e2e/rep0.latency.csv.gz",
+        "results/bench/20261214-154918_25W_dvfs_int8_e2e/rep0.power.csv.gz",
+        "results/bench/20261214-154918_25W_dvfs_int8_e2e/rep0.tegrastats.log.gz",
+        "results/bench/20261214-154918_25W_dvfs_int8_e2e/rep0.worker.log",
+        "results/bench/20261214-154918_25W_dvfs_int8_e2e/rep1.json",
+        "results/bench/20261214-154918_25W_dvfs_int8_e2e/rep1.latency.csv.gz",
+        "results/bench/20261214-154918_25W_dvfs_int8_e2e/rep1.power.csv.gz",
+        "results/bench/20261214-154918_25W_dvfs_int8_e2e/rep1.tegrastats.log.gz",
+        "results/bench/20261214-154918_25W_dvfs_int8_e2e/rep1.worker.log",
+        "results/bench/20261214-154918_25W_dvfs_int8_e2e/rep2.json",
+        "results/bench/20261214-154918_25W_dvfs_int8_e2e/rep2.latency.csv.gz",
+        "results/bench/20261214-154918_25W_dvfs_int8_e2e/rep2.power.csv.gz",
+        "results/bench/20261214-154918_25W_dvfs_int8_e2e/rep2.tegrastats.log.gz",
+        "results/bench/20261214-154918_25W_dvfs_int8_e2e/rep2.worker.log",
+        "results/bench/20261214-154918_25W_dvfs_int8_e2e/run.json",
+        "results/bench/summary.csv",
+        "results/bench/summary_reps.csv",
+        "results/map/gate_fp32.json",
+        "results/map/reference_roboflow.json",
+        "results/map/rfdetr-nano_fp16_trt10.16_deploy.json",
+        "results/map/rfdetr-nano_fp16_trt10.16_eval.json",
+        "results/map/rfdetr-nano_fp32_trt10.16_deploy.json",
+        "results/map/rfdetr-nano_fp32_trt10.16_eval.json",
+        "results/map/rfdetr-nano_int8_trt10.16_deploy.json",
+        "results/map/rfdetr-nano_int8_trt10.16_eval.json",
+        "scripts/step5_single_stream.sh"
+      ]
+    }
+  },
+  "host_metadata_end": {
+    "time_unix": 1797263060.1885529,
+    "temperatures_c": {
+      "cpu-thermal": 58.437,
+      "gpu-thermal": 59.125,
+      "soc0-thermal": 58.125,
+      "soc1-thermal": 57.843,
+      "soc2-thermal": 57.437,
+      "tj-thermal": 59.25
+    },
+    "gpu_devfreq": {
+      "cur_freq": 918000000,
+      "min_freq": 918000000,
+      "max_freq": 918000000,
+      "governor": "performance"
+    },
+    "emc_devfreq": {
+      "cur_freq": 3199000000,
+      "min_freq": 3199000000,
+      "max_freq": 3199000000,
+      "governor": "bpmp-bwmgr"
+    },
+    "cpu_policies": [
+      {
+        "policy": "policy0",
+        "cpus": "0 1 2 3",
+        "governor": "performance",
+        "cur_khz": 1344000,
+        "min_khz": 1344000,
+        "max_khz": 1344000,
+        "hw_max_khz": 1728000
+      },
+      {
+        "policy": "policy4",
+        "cpus": "4 5",
+        "governor": "performance",
+        "cur_khz": 1344000,
+        "min_khz": 1344000,
+        "max_khz": 1344000,
+        "hw_max_khz": 1728000
+      }
+    ],
+    "cpus_online": "0-5",
+    "jetson_clocks": {
+      "source": "inferred from sysfs (jetson_clocks --show needs root)",
+      "rule": "active <=> GPU devfreq min_freq == max_freq AND every CPU policy scaling_min == scaling_max",
+      "gpu_min_eq_max": true,
+      "cpu_min_eq_max": true,
+      "inferred_active": true
+    },
+    "nvpmodel": {
+      "mode": "25W",
+      "id": 1,
+      "raw": "NV Power Mode: 25W\n1",
+      "rc": 0
+    }
+  },
+  "timeline_unix": {
+    "idle_start": 1797262951.2171588,
+    "idle_end": 1797262981.2172406,
+    "worker_launch": 1797262981.2175121,
+    "steady_start": 1797262993.030195,
+    "steady_end": 1797263053.041295,
+    "worker_exit": 1797263059.1462893
+  },
+  "worker_cmd": "./docker/run.sh python3 bench/worker_trtexec.py --engine data/engines/rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh_trt10.16.engine --warmup-s 10 --duration-s 60 --min-iters 1000 --out results/int8_ablation/A/bench/20261214-164041_25W_jc_int8_trtexec/rep1",
+  "worker": {
+    "kind": "trtexec_gpu_only",
+    "definition": "GPU compute time of the engine only: CUDA graph launch, no H2D/D2H (--noDataTransfers), queries back to back (throughput regime, 1 execution context, batch 1).",
+    "engine": "data/engines/rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh_trt10.16.engine",
+    "cmd": "trtexec --loadEngine=data/engines/rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh_trt10.16.engine --useCudaGraph --noDataTransfers --warmUp=10000 --duration=60 --iterations=1000 --avgRuns=1 --exportTimes=results/int8_ablation/A/bench/20261214-164041_25W_jc_int8_trtexec/rep1.times.json",
+    "container": {
+      "python": "3.12.16",
+      "tensorrt": "10.16.1.11",
+      "torch": "2.14.1+cu132",
+      "torch_cuda": "13.2",
+      "device": "Orin",
+      "cuda_toolkit": "13.2.1",
+      "nvidia_driver": "595.113",
+      "trtexec_version": "101601",
+      "env_CUDA_MODULE_LOADING": null
+    },
+    "t_launch_unix": 1797262982.5498905,
+    "t_inference_started_unix": 1797262983.0211303,
+    "window_start_unix": 1797262993.030195,
+    "window_end_unix": 1797263053.041295,
+    "window_s": 60.0111,
+    "n_images": 8820,
+    "throughput_img_s": 146.97281003014442,
+    "trace_span_from_times_s": 60.011100000000006,
+    "gpu_compute_ms": {
+      "n": 8820,
+      "mean": 6.802368623582766,
+      "std": 0.005745069828783609,
+      "min": 6.78125,
+      "max": 6.82422,
+      "p50": 6.80273,
+      "p90": 6.80859,
+      "p99": 6.81641
+    },
+    "trtexec_latency_ms": {
+      "n": 8820,
+      "mean": 6.802368623582766,
+      "std": 0.005745069828783609,
+      "min": 6.78125,
+      "max": 6.82422,
+      "p50": 6.80273,
+      "p90": 6.80859,
+      "p99": 6.81641
+    },
+    "enqueue_ms": {
+      "n": 8820,
+      "mean": 0.014105442176863514,
+      "std": 0.034808275586397805,
+      "min": 0.0,
+      "max": 0.10000000000582077,
+      "p50": 0.0,
+      "p90": 0.09999999999854481,
+      "p99": 0.10000000000582077
+    },
+    "trtexec_summary_lines": [
+      "[12/14/2026-15:44:13] [I] Timing trace has 8820 queries over 60.0111 s",
+      "[12/14/2026-15:44:13] [I]",
+      "[12/14/2026-15:44:13] [I] === Trace details ===",
+      "[12/14/2026-15:44:13] [I] Trace averages of 1 runs:",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80273 ms - Host latency: 6.80273 ms (enqueue 0.015625 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.79492 ms - Host latency: 6.79492 ms (enqueue 0.0136719 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.81738 ms - Host latency: 6.81738 ms (enqueue 0.0126953 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80566 ms - Host latency: 6.80566 ms (enqueue 0.0136719 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.79785 ms - Host latency: 6.79785 ms (enqueue 0.0126953 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.79492 ms - Host latency: 6.79492 ms (enqueue 0.0117188 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80176 ms - Host latency: 6.80176 ms (enqueue 0.0146484 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80176 ms - Host latency: 6.80176 ms (enqueue 0.0117188 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.8125 ms - Host latency: 6.8125 ms (enqueue 0.015625 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.7998 ms - Host latency: 6.7998 ms (enqueue 0.0146484 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80078 ms - Host latency: 6.80078 ms (enqueue 0.0126953 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80664 ms - Host latency: 6.80664 ms (enqueue 0.0146484 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80371 ms - Host latency: 6.80371 ms (enqueue 0.0146484 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80762 ms - Host latency: 6.80762 ms (enqueue 0.0126953 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80762 ms - Host latency: 6.80762 ms (enqueue 0.015625 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80273 ms - Host latency: 6.80273 ms (enqueue 0.0126953 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80078 ms - Host latency: 6.80078 ms (enqueue 0.0146484 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.7959 ms - Host latency: 6.7959 ms (enqueue 0.0136719 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80566 ms - Host latency: 6.80566 ms (enqueue 0.0126953 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.7998 ms - Host latency: 6.7998 ms (enqueue 0.0146484 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.79688 ms - Host latency: 6.79688 ms (enqueue 0.0126953 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80371 ms - Host latency: 6.80371 ms (enqueue 0.0126953 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80664 ms - Host latency: 6.80664 ms (enqueue 0.0146484 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80078 ms - Host latency: 6.80078 ms (enqueue 0.0117188 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.7959 ms - Host latency: 6.7959 ms (enqueue 0.0126953 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80078 ms - Host latency: 6.80078 ms (enqueue 0.015625 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.8125 ms - Host latency: 6.8125 ms (enqueue 0.0126953 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.79688 ms - Host latency: 6.79688 ms (enqueue 0.0136719 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80469 ms - Host latency: 6.80469 ms (enqueue 0.0136719 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80762 ms - Host latency: 6.80762 ms (enqueue 0.0136719 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.81055 ms - Host latency: 6.81055 ms (enqueue 0.0136719 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80566 ms - Host latency: 6.80566 ms (enqueue 0.0146484 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80664 ms - Host latency: 6.80664 ms (enqueue 0.0136719 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80566 ms - Host latency: 6.80566 ms (enqueue 0.0136719 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80957 ms - Host latency: 6.80957 ms (enqueue 0.0107422 ms)",
+      "[12/14/2026-15:44:13] [I] Average on 1 runs - GPU latency: 6.80762 ms - Host latency: 6.80762 ms (enqueue 0.0146484 ms)"
+    ]
+  },
+  "power": {
+    "idle_window_s": 30.000081777572632,
+    "run_window_s": 60.01110005378723,
+    "n_images": 8820,
+    "rails": {
+      "VDD_IN": {
+        "idle_mean_mW": 6505.609274350067,
+        "run_mean_mW": 15783.381689652362,
+        "run_min_mW": 15702,
+        "run_max_mW": 15860,
+        "run_energy_J": 947.1780977648413,
+        "mJ_per_image_total": 107.38980700281647,
+        "mJ_per_image_incremental": 63.1257742280015
+      },
+      "VDD_CPU_GPU_CV": {
+        "idle_mean_mW": 1305.4376105381257,
+        "run_mean_mW": 8098.076904711238,
+        "run_min_mW": 8068,
+        "run_max_mW": 8147,
+        "run_energy_J": 485.9745033718897,
+        "mJ_per_image_total": 55.09915004216437,
+        "mJ_per_image_incremental": 46.216979173685864
+      },
+      "VDD_SOC": {
+        "idle_mean_mW": 2403.5893678494044,
+        "run_mean_mW": 3521.3703010177433,
+        "run_min_mW": 3520,
+        "run_max_mW": 3559,
+        "run_energy_J": 211.32130546081066,
+        "mJ_per_image_total": 23.95933168489917,
+        "mJ_per_image_incremental": 7.6053586642381905
+      }
+    },
+    "idle_stats": {
+      "n_samples": 284,
+      "sample_period_s": {
+        "mean": 0.10544473122370959,
+        "max": 0.10587358474731445
+      },
+      "gr3d_pct": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "gpu_hz": {
+        "mean": 918000000.0,
+        "min": 918000000,
+        "max": 918000000
+      },
+      "emc_hz": {
+        "mean": 3199000000.0,
+        "min": 3199000000,
+        "max": 3199000000
+      },
+      "cpu_load_mean_pct": {
+        "mean": 0.46338028169014084,
+        "min": 0.0,
+        "max": 4.17
+      },
+      "ram_used_mb": {
+        "mean": 1664.1725352112676,
+        "min": 1648,
+        "max": 1687
+      },
+      "temp_start_C": {
+        "tj_C": 58.218,
+        "gpu_C": 58.218,
+        "cpu_C": 57.062
+      },
+      "temp_end_C": {
+        "tj_C": 55.875,
+        "gpu_C": 55.875,
+        "cpu_C": 54.5
+      },
+      "temp_max_C": {
+        "tj_C": 58.375,
+        "gpu_C": 58.375,
+        "cpu_C": 57.156
+      },
+      "oc_event_cnt_delta": {
+        "oc1_event_cnt": 0,
+        "oc2_event_cnt": 0,
+        "oc3_event_cnt": 0
+      }
+    },
+    "run_stats": {
+      "n_samples": 569,
+      "sample_period_s": {
+        "mean": 0.10543137075195849,
+        "max": 0.10569357872009277
+      },
+      "gr3d_pct": {
+        "mean": 99.0,
+        "min": 99,
+        "max": 99
+      },
+      "gpu_hz": {
+        "mean": 918000000.0,
+        "min": 918000000,
+        "max": 918000000
+      },
+      "emc_hz": {
+        "mean": 3199000000.0,
+        "min": 3199000000,
+        "max": 3199000000
+      },
+      "cpu_load_mean_pct": {
+        "mean": 0.6442530755711775,
+        "min": 0.0,
+        "max": 5.5
+      },
+      "ram_used_mb": {
+        "mean": 1797.7996485061512,
+        "min": 1792,
+        "max": 1817
+      },
+      "temp_start_C": {
+        "tj_C": 59.281,
+        "gpu_C": 59.281,
+        "cpu_C": 56.781
+      },
+      "temp_end_C": {
+        "tj_C": 62.843,
+        "gpu_C": 62.843,
+        "cpu_C": 59.937
+      },
+      "temp_max_C": {
+        "tj_C": 63.125,
+        "gpu_C": 63.125,
+        "cpu_C": 60.093
+      },
+      "oc_event_cnt_delta": {
+        "oc1_event_cnt": 0,
+        "oc2_event_cnt": 0,
+        "oc3_event_cnt": 0
+      }
+    },
+    "definition": "total = integral of the rail over the run window / images in that window; incremental = (run mean - idle mean) * run window / images. Idle = same host, tegrastats running, no container, measured just before the run."
+  },
+  "checks": {
+    "expect_clocks": "on",
+    "jetson_clocks_inferred_active_start_end": [
+      true,
+      true
+    ],
+    "steady_window_s": 60.0111,
+    "steady_window_ge_required": true,
+    "n_images_ge_min_iters": true,
+    "power_mode_unchanged": true,
+    "no_oc_events_in_window": true,
+    "gpu_freq_constant_in_window": true,
+    "tegrastats_max_gap_s": 0.10569357872009277
+  }
+}

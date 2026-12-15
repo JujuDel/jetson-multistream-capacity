@@ -1,0 +1,84 @@
+{
+  "tag": "rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh_trt10.16",
+  "precision": "int8",
+  "onnx": "data/models/rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh.onnx",
+  "engine": "data/engines/rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh_trt10.16.engine",
+  "engine_bytes": 34940620,
+  "engine_sha256": "b0421b2b1ee5fccdf9fc42db7c018f424ab1c98d3c9b2a6458089de5410afda4",
+  "trtexec_cmd": "trtexec --onnx=data/models/rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh.onnx --saveEngine=data/engines/rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh_trt10.16.engine --skipInference --profilingVerbosity=detailed --exportLayerInfo=results/int8_ablation/A/rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh_trt10.16.layers.json --stronglyTyped",
+  "trtexec_version": "101601",
+  "build_seconds_trtexec": 90.3879,
+  "build_seconds_wall": 93.0,
+  "power_mode_at_build": "25W",
+  "n_warning_lines": 0,
+  "warnings_dedup_digits_as_N": {},
+  "layers": {
+    "n_layers": 272,
+    "output_dtype_totals": {
+      "INT8": 144,
+      "FP16": 73,
+      "FP32": 25,
+      "none": 30
+    },
+    "by_layer_type_and_output_dtype": {
+      "CaskConvolution|FP16": 9,
+      "Reformat|FP16": 12,
+      "Reformat|INT8": 7,
+      "fusion|FP16": 5,
+      "gemm|FP16": 9,
+      "gemm|FP32": 1,
+      "gemm|INT8": 64,
+      "kgen|FP16": 38,
+      "kgen|FP32": 24,
+      "kgen|INT8": 73,
+      "signal|none": 15,
+      "wait|none": 15
+    },
+    "onnx_op_to_trt_layer_io_dtype": {
+      "Conv": {
+        "in=INT8 out=FP16": 6,
+        "in=FP16 out=FP16": 3
+      },
+      "Erf": {
+        "in=INT8 out=INT8": 12
+      },
+      "Gemm": {
+        "in=INT8 out=INT8": 2
+      },
+      "GridSample": {
+        "in=FP16 out=INT8": 6
+      },
+      "LayerNormalization": {
+        "in=FP16 out=FP32": 10,
+        "in=FP32 out=INT8": 19,
+        "in=INT8 out=INT8": 32,
+        "in=FP16+INT8 out=INT8": 35,
+        "in=FP16+INT8 out=FP32": 12,
+        "in=INT8 out=FP16": 6,
+        "in=FP32 out=FP16": 11,
+        "in=FP16+FP32 out=FP16": 1,
+        "in=FP16 out=FP16": 1,
+        "in=FP16+INT32 out=FP16": 1,
+        "in=FP16+INT8 out=FP16": 3
+      },
+      "MatMul": {
+        "in=INT8 out=INT8": 106,
+        "in=INT8 out=FP16": 5,
+        "in=FP16 out=INT8": 6,
+        "in=FP16 out=FP16": 9,
+        "in=none out=INT8": 1,
+        "in=INT8 out=FP32": 2,
+        "in=FP32 out=FP16": 2
+      },
+      "Softmax": {
+        "in=INT8 out=INT8": 33,
+        "in=FP16 out=INT8": 5
+      },
+      "TopK": {
+        "in=FP16 out=FP16": 1
+      }
+    },
+    "note": "dtype = I/O dtype of the (possibly fused) TRT layer containing the ONNX node; 'none' = sync layers"
+  },
+  "build_log": "results/int8_ablation/A/rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh_trt10.16.build.log"
+}

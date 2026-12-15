@@ -1,0 +1,11 @@
+engine,rank,avg_ms,pct,layer_type,category,module,in_dtypes,out_dtypes,name
+rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh_trt10.16,1,0.2217,2.57,CaskConvolution,conv,backbone.embeddings,INT8,FP16,backbone.0.encoder.encoder.embeddings.patch_embeddings.projection.weight + backbone.0.encoder.encoder.embeddings.patch_embeddings.projection
+rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh_trt10.16,2,0.1784,2.07,Reformat,reformat_other,unattributed (no ONNX metadata),INT8,INT8,input_cast_to_fp16
+rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh_trt10.16,3,0.1219,1.41,gemm,myelin,backbone.dinov2.layer03,INT8,INT8,/backbone/backbone.0/encoder/encoder/encoder/layer.3/mlp/fc1/MatMul_myl4_42
+rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh_trt10.16,4,0.1177,1.36,gemm,myelin,backbone.dinov2.layer02,INT8,INT8,/backbone/backbone.0/encoder/encoder/encoder/layer.2/mlp/fc1/MatMul_myl4_29
+rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh_trt10.16,5,0.1169,1.35,gemm,myelin,backbone.dinov2.layer08,INT8,INT8,/backbone/backbone.0/encoder/encoder/encoder/layer.8/mlp/fc1/MatMul_myl4_95
+rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh_trt10.16,6,0.1165,1.35,gemm,myelin,backbone.dinov2.layer09,INT8,INT8,/backbone/backbone.0/encoder/encoder/encoder/layer.9/mlp/fc1/MatMul_myl4_108
+rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh_trt10.16,7,0.1164,1.35,gemm,myelin,backbone.dinov2.layer05,INT8,INT8,/backbone/backbone.0/encoder/encoder/encoder/layer.5/mlp/fc1/MatMul_myl4_62
+rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh_trt10.16,8,0.1164,1.35,gemm,myelin,backbone.dinov2.layer06,INT8,INT8,/backbone/backbone.0/encoder/encoder/encoder/layer.6/mlp/fc1/MatMul_myl4_75
+rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh_trt10.16,9,0.1164,1.35,gemm,myelin,backbone.dinov2.layer04,INT8,INT8,/backbone/backbone.0/encoder/encoder/encoder/layer.4/mlp/fc1/MatMul_myl4_52
+rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh_trt10.16,10,0.1159,1.34,gemm,myelin,backbone.dinov2.layer07,INT8,INT8,/backbone/backbone.0/encoder/encoder/encoder/layer.7/mlp/fc1/MatMul_myl4_85

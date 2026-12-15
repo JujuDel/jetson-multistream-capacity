@@ -1,0 +1,39 @@
+{
+  "run_id": "20261215-110546_25W_jc_int8_trtexec",
+  "kind": "trtexec",
+  "engine": "data/engines/rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_bisC_trt10.16.engine",
+  "engine_info": {
+    "record": "results/int8_ablation/C/rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_bisC_trt10.16.json",
+    "precision": "int8",
+    "label": "INT8 (Q/DQ, rest FP16) C: backbone+projector only",
+    "engine_sha256": "7ddf1f4552f193c0fa69c542dbe048b3939eadbad0cf3e93533c701760fef4f6",
+    "onnx": "data/models/rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_bisC.onnx",
+    "trtexec_version": "101601"
+  },
+  "power_mode": "25W",
+  "clocks": "jc",
+  "args": {
+    "kind": "trtexec",
+    "engine": "data/engines/rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_bisC_trt10.16.engine",
+    "expect_mode": "25W",
+    "expect_clocks": "on",
+    "reps": 3,
+    "idle_s": 30,
+    "warmup_s": 10,
+    "duration_s": 60,
+    "min_iters": 1000,
+    "tegrastats_ms": 100,
+    "cooldown_max_tj": null,
+    "cooldown_timeout_s": 600,
+    "tag": "",
+    "engine_record": "results/int8_ablation/C/rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_bisC_trt10.16.json",
+    "label": "INT8 (Q/DQ, rest FP16) C: backbone+projector only",
+    "out_root": "results/int8_ablation/C/bench"
+  },
+  "worker_extra_args": [],
+  "reps": [
+    "rep0.json",
+    "rep1.json",
+    "rep2.json"
+  ]
+}

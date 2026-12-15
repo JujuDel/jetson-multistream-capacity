@@ -1,0 +1,312 @@
+{
+  "engine": "data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine",
+  "cmd": "trtexec --loadEngine=data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine --noDataTransfers --useCudaGraph --separateProfileRun --dumpProfile --dumpLayerInfo --profilingVerbosity=detailed --exportProfile=results/profile/rfdetr-nano_b1_op17_fp16_trt10.16/profile.json --exportLayerInfo=results/profile/rfdetr-nano_b1_op17_fp16_trt10.16/layers.json --warmUp=5000 --duration=20 --iterations=1000 --avgRuns=1",
+  "gpu_compute_mean_ms_timed_run": 6.36071,
+  "gpu_compute_median_ms_timed_run": 6.36084,
+  "sum_layer_avg_ms_profiled_run": 7.71782762,
+  "n_layers_profiled": 209,
+  "by_category": {
+    "conv": {
+      "n": 9,
+      "ms": 0.5565115,
+      "pct_of_profiled": 7.2107272590262905
+    },
+    "myelin": {
+      "n": 174,
+      "ms": 7.110928319999999,
+      "pct_of_profiled": 92.13639731435202
+    },
+    "reformat_other": {
+      "n": 1,
+      "ms": 0.0503878,
+      "pct_of_profiled": 0.652875426621669
+    },
+    "sync": {
+      "n": 25,
+      "ms": 0.0,
+      "pct_of_profiled": 0.0
+    }
+  },
+  "dtype_boundary_layers": {
+    "n": 38,
+    "ms": 0.80465331,
+    "pct_of_profiled": 10.425904148400763,
+    "by_conversion": {
+      "FP16->FP32": 18,
+      "FP32->FP16": 14,
+      "FP16+FP32->FP16": 2,
+      "FP16->FP16+FP32": 1,
+      "FP16->BOOL+FP16": 1,
+      "FP16->FP16+INT32": 1,
+      "BOOL+FP16+INT32->FP16": 1
+    }
+  },
+  "dtype_boundary_reformats_only": {
+    "n": 1,
+    "ms": 0.0503878
+  },
+  "int8_boundary_layers": {
+    "definition": "INT8 on exactly one side (input vs output dtypes)",
+    "n": 0,
+    "ms": 0,
+    "n_reformat": 0,
+    "ms_reformat": 0
+  },
+  "by_module": {
+    "backbone.dinov2.layer00": {
+      "n": 7,
+      "ms": 0.4034251
+    },
+    "backbone.dinov2.layer01": {
+      "n": 8,
+      "ms": 0.4129267999999999
+    },
+    "backbone.dinov2.layer02": {
+      "n": 7,
+      "ms": 0.3855602
+    },
+    "backbone.dinov2.layer03": {
+      "n": 7,
+      "ms": 0.45718480000000006
+    },
+    "backbone.dinov2.layer04": {
+      "n": 8,
+      "ms": 0.4341602
+    },
+    "backbone.dinov2.layer05": {
+      "n": 7,
+      "ms": 0.4021328
+    },
+    "backbone.dinov2.layer06": {
+      "n": 7,
+      "ms": 0.45554859999999997
+    },
+    "backbone.dinov2.layer07": {
+      "n": 8,
+      "ms": 0.43072
+    },
+    "backbone.dinov2.layer08": {
+      "n": 7,
+      "ms": 0.3923395
+    },
+    "backbone.dinov2.layer09": {
+      "n": 7,
+      "ms": 0.4605987
+    },
+    "backbone.dinov2.layer10": {
+      "n": 8,
+      "ms": 0.42501730000000004
+    },
+    "backbone.dinov2.layer11": {
+      "n": 7,
+      "ms": 0.40127689999999994
+    },
+    "backbone.embeddings": {
+      "n": 2,
+      "ms": 0.23702600000000001
+    },
+    "backbone.other": {
+      "n": 4,
+      "ms": 0.1312957
+    },
+    "backbone.projector": {
+      "n": 28,
+      "ms": 0.6512614999999999
+    },
+    "decoder.layer0": {
+      "n": 17,
+      "ms": 0.48940263
+    },
+    "decoder.layer1": {
+      "n": 19,
+      "ms": 0.5449586799999999
+    },
+    "decoder.other": {
+      "n": 3,
+      "ms": 0.0722243
+    },
+    "heads": {
+      "n": 4,
+      "ms": 0.1017902
+    },
+    "other": {
+      "n": 1,
+      "ms": 0.00812751
+    },
+    "transformer.other": {
+      "n": 6,
+      "ms": 0.10438230000000001
+    },
+    "two_stage.enc_out+query_selection": {
+      "n": 6,
+      "ms": 0.1516174
+    },
+    "unattributed (no ONNX metadata)": {
+      "n": 31,
+      "ms": 0.1648505
+    }
+  },
+  "top10": [
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/projection/Conv",
+      "layer_type": "CaskConvolution",
+      "category": "conv",
+      "origin": null,
+      "in_dtypes": "FP16",
+      "out_dtypes": "FP16",
+      "dtype_boundary": false,
+      "int8_boundary": false,
+      "module": "backbone.embeddings",
+      "avg_ms": 0.204387,
+      "median_ms": 0.205056,
+      "pct": 2.64825,
+      "tactic": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x64_stage1_warpsize4x1x1_g1_"
+    },
+    {
+      "name": "__myl_Fc_myl3_45",
+      "layer_type": "fusion",
+      "category": "myelin",
+      "origin": null,
+      "in_dtypes": "FP16",
+      "out_dtypes": "FP16",
+      "dtype_boundary": false,
+      "int8_boundary": false,
+      "module": "backbone.dinov2.layer05",
+      "avg_ms": 0.11859,
+      "median_ms": 0.118592,
+      "pct": 1.53657,
+      "tactic": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic"
+    },
+    {
+      "name": "__myl_Fc_myl3_75",
+      "layer_type": "fusion",
+      "category": "myelin",
+      "origin": null,
+      "in_dtypes": "FP16",
+      "out_dtypes": "FP16",
+      "dtype_boundary": false,
+      "int8_boundary": false,
+      "module": "backbone.dinov2.layer09",
+      "avg_ms": 0.117919,
+      "median_ms": 0.11792,
+      "pct": 1.52788,
+      "tactic": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic"
+    },
+    {
+      "name": "__myl_Fc_myl3_52",
+      "layer_type": "fusion",
+      "category": "myelin",
+      "origin": null,
+      "in_dtypes": "FP16",
+      "out_dtypes": "FP16",
+      "dtype_boundary": false,
+      "int8_boundary": false,
+      "module": "backbone.dinov2.layer06",
+      "avg_ms": 0.11747,
+      "median_ms": 0.117472,
+      "pct": 1.52206,
+      "tactic": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic"
+    },
+    {
+      "name": "__myl_Fc_myl3_91",
+      "layer_type": "fusion",
+      "category": "myelin",
+      "origin": null,
+      "in_dtypes": "FP16",
+      "out_dtypes": "FP16",
+      "dtype_boundary": false,
+      "int8_boundary": false,
+      "module": "backbone.dinov2.layer11",
+      "avg_ms": 0.117248,
+      "median_ms": 0.117248,
+      "pct": 1.51919,
+      "tactic": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic"
+    },
+    {
+      "name": "__myl_Fc_myl3_84",
+      "layer_type": "fusion",
+      "category": "myelin",
+      "origin": null,
+      "in_dtypes": "FP16",
+      "out_dtypes": "FP16",
+      "dtype_boundary": false,
+      "int8_boundary": false,
+      "module": "backbone.dinov2.layer10",
+      "avg_ms": 0.117025,
+      "median_ms": 0.117024,
+      "pct": 1.5163,
+      "tactic": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic"
+    },
+    {
+      "name": "__myl_Fc_myl3_29",
+      "layer_type": "fusion",
+      "category": "myelin",
+      "origin": null,
+      "in_dtypes": "FP16",
+      "out_dtypes": "FP16",
+      "dtype_boundary": false,
+      "int8_boundary": false,
+      "module": "backbone.dinov2.layer03",
+      "avg_ms": 0.116291,
+      "median_ms": 0.116288,
+      "pct": 1.50679,
+      "tactic": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic"
+    },
+    {
+      "name": "__myl_Fc_myl3_22",
+      "layer_type": "fusion",
+      "category": "myelin",
+      "origin": null,
+      "in_dtypes": "FP16",
+      "out_dtypes": "FP16",
+      "dtype_boundary": false,
+      "int8_boundary": false,
+      "module": "backbone.dinov2.layer02",
+      "avg_ms": 0.116221,
+      "median_ms": 0.116224,
+      "pct": 1.50587,
+      "tactic": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic"
+    },
+    {
+      "name": "__myl_Fc_myl3_38",
+      "layer_type": "fusion",
+      "category": "myelin",
+      "origin": null,
+      "in_dtypes": "FP16",
+      "out_dtypes": "FP16",
+      "dtype_boundary": false,
+      "int8_boundary": false,
+      "module": "backbone.dinov2.layer04",
+      "avg_ms": 0.116091,
+      "median_ms": 0.116096,
+      "pct": 1.50419,
+      "tactic": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic"
+    },
+    {
+      "name": "__myl_Fc_myl3_6",
+      "layer_type": "fusion",
+      "category": "myelin",
+      "origin": null,
+      "in_dtypes": "FP16",
+      "out_dtypes": "FP16",
+      "dtype_boundary": false,
+      "int8_boundary": false,
+      "module": "backbone.dinov2.layer00",
+      "avg_ms": 0.115651,
+      "median_ms": 0.115648,
+      "pct": 1.49849,
+      "tactic": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic"
+    }
+  ],
+  "container": {
+    "python": "3.12.16",
+    "tensorrt": "10.16.1.11",
+    "torch": "2.14.1+cu132",
+    "torch_cuda": "13.2",
+    "device": "Orin",
+    "cuda_toolkit": "13.2.1",
+    "nvidia_driver": "595.113",
+    "trtexec_version": "101601",
+    "env_CUDA_MODULE_LOADING": null
+  }
+}

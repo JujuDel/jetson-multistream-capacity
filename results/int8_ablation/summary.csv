@@ -1,0 +1,7 @@
+variant,label,calibration,nodes_to_exclude_requested,n_auto_excluded_by_modelopt,AP_eval_pct,AP_deploy_pct,dAP_eval_vs_fp16_pts,dAP_deploy_vs_fp16_pts,trtexec_gpu_p50_ms,trtexec_gpu_p99_ms,trtexec_img_s,trtexec_VDD_IN_mJ_per_img,profile_sum_layers_ms,profile_int8_boundary_n,profile_int8_boundary_ms,profile_reformat_qdq_n,n_QuantizeLinear,n_DequantizeLinear,n_nodes_excluded
+ref_fp16,FP16,,,,48.39,48.05,0.0,0.0,6.371,6.383,156.92,118.51,7.7178,0,0,0,,,
+ref_int8,"INT8 (Q/DQ, rest FP16)",entropy,,not recorded,43.79,43.45,-4.6,-4.6,6.742,6.758,148.29,106.76,8.5162,56,2.1019,6,388,388,
+A,"INT8 (Q/DQ, rest FP16) A: entropy, excl. enc_out/TopK/heads",entropy,/transformer/enc_output /transformer/enc_out_ /transformer/TopK /class_embed/ /bbox_embed/,6,43.74,43.42,-4.65,-4.63,6.797,6.812,147.1,107.03,8.6376,52,2.0498,6,373,373,25
+B,"INT8 (Q/DQ, rest FP16) B: max, excl. enc_out/TopK/heads",max,/transformer/enc_output /transformer/enc_out_ /transformer/TopK /class_embed/ /bbox_embed/,6,42.47,42.22,-5.92,-5.83,6.797,6.809,147.12,107.05,8.5824,52,2.0325,6,373,373,25
+C,"INT8 (Q/DQ, rest FP16) C: backbone+projector only",entropy,(?!/backbone/),6,45.67,45.54,-2.72,-2.51,6.93,6.945,144.25,110.17,8.7546,42,1.6613,6,294,294,605
+D,"INT8 (Q/DQ, rest FP16) D: transformer/decoder only",entropy,(?!/transformer/) /transformer/enc_output /transformer/enc_out_ /transformer/TopK,6,47.06,46.67,-1.33,-1.38,6.672,6.695,149.8,121.01,8.3084,10,0.3572,0,78,78,870

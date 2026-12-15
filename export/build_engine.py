@@ -5,7 +5,8 @@ Precisions (TensorRT 10.16):
   fp16  : --fp16 (weakly typed; flag deprecated since 10.12 but still functional; TensorRT picks per-layer precision
           and emits its FP16 accuracy warnings, which we want to record).
   int8  : explicit Q/DQ ONNX from ModelOpt + --stronglyTyped (no precision flags, as NVIDIA recommends).
-Outputs: data/engines/<tag>.engine (git-ignored) and results/engines/<tag>.{build.log,layers.json,json}.
+Outputs: data/engines/<tag>.engine (git-ignored, never overwritten without --overwrite) and
+<res-dir, default results/engines>/<tag>.{build.log,layers.json,json}.
 """
 
 import argparse
@@ -64,21 +65,25 @@ def main() -> None:
     ap.add_argument("--tag", required=True)
     ap.add_argument("--power-mode", default="unknown", help="nvpmodel mode at build time (queried on the host)")
     ap.add_argument("--extra", nargs="*", default=[])
+    ap.add_argument("--res-dir", default="results/engines", help="where build log / layers / record go")
+    ap.add_argument("--overwrite", action="store_true", help="allow replacing an existing engine file")
     ap.add_argument("--resummarize", action="store_true", help="only recompute 'layers' from existing layers.json")
     args = ap.parse_args()
 
     if args.resummarize:
-        rec_path = Path("results/engines") / f"{args.tag}.json"
+        rec_path = Path(args.res_dir) / f"{args.tag}.json"
         rec = json.loads(rec_path.read_text())
-        rec["layers"] = summarize_layers(Path("results/engines") / f"{args.tag}.layers.json")
+        rec["layers"] = summarize_layers(Path(args.res_dir) / f"{args.tag}.layers.json")
         rec_path.write_text(json.dumps(rec, indent=2))
         print(json.dumps(rec["layers"]["onnx_op_to_trt_layer_io_dtype"], indent=1))
         return
 
-    eng_dir, res_dir = Path("data/engines"), Path("results/engines")
+    eng_dir, res_dir = Path("data/engines"), Path(args.res_dir)
     eng_dir.mkdir(parents=True, exist_ok=True)
     res_dir.mkdir(parents=True, exist_ok=True)
     engine = eng_dir / f"{args.tag}.engine"
+    if engine.exists() and not args.overwrite:
+        raise SystemExit(f"{engine} exists; refusing to overwrite (use --overwrite)")
     log = res_dir / f"{args.tag}.build.log"
     layers = res_dir / f"{args.tag}.layers.json"
     cmd = [

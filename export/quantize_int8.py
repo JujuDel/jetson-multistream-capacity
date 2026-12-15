@@ -28,6 +28,7 @@ def main() -> None:
     ap.add_argument("--exclude-op-types", nargs="*", default=None)
     ap.add_argument("--exclude-nodes", nargs="*", default=None)
     ap.add_argument("--suffix", default="")
+    ap.add_argument("--res-dir", default="results/engines", help="where the _quantize.json record goes")
     args = ap.parse_args()
 
     from modelopt.onnx.quantization import quantize
@@ -42,6 +43,9 @@ def main() -> None:
     work.parent.mkdir(exist_ok=True)
     shutil.copyfile(src, work)
     calib = np.load(args.calib)
+    # ModelOpt 0.49 appends its own auto-excluded node names to the list it receives (in place): pass a copy and
+    # record the requested patterns and the final list separately.
+    excl = list(args.exclude_nodes) if args.exclude_nodes else None
     t0 = time.time()
     quantize(
         onnx_path=str(work),
@@ -51,7 +55,7 @@ def main() -> None:
         calibration_eps=["cpu"],
         high_precision_dtype=args.high_precision,
         op_types_to_exclude=args.exclude_op_types,
-        nodes_to_exclude=args.exclude_nodes,
+        nodes_to_exclude=excl,
         output_path=str(out),
         log_file=f"logs/{tag}.modelopt.log",
     )
@@ -72,12 +76,14 @@ def main() -> None:
         "high_precision_dtype": args.high_precision,
         "op_types_to_exclude": args.exclude_op_types,
         "nodes_to_exclude": args.exclude_nodes,
+        "nodes_to_exclude_requested": args.exclude_nodes,
+        "nodes_to_exclude_after_modelopt": excl,
         "quantize_seconds": round(dt, 1),
         "modelopt": importlib.metadata.version("nvidia-modelopt"),
         "onnxruntime": importlib.metadata.version("onnxruntime"),
     }
-    Path("results/engines").mkdir(parents=True, exist_ok=True)
-    Path(f"results/engines/{tag}_quantize.json").write_text(json.dumps(rec, indent=2))
+    Path(args.res_dir).mkdir(parents=True, exist_ok=True)
+    Path(f"{args.res_dir}/{tag}_quantize.json").write_text(json.dumps(rec, indent=2))
     print(json.dumps(rec, indent=2))
 
 

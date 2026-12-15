@@ -1,0 +1,30 @@
+dimension,group,fp16_n,fp16_ms,int8_n,int8_ms,delta_ms
+layer_type,CaskConvolution,7,0.4435,9,0.5267,0.0832
+layer_type,CaskGemmConvolution,2,0.113,0,0.0,-0.113
+layer_type,NoOp,1,0.0,0,0.0,0.0
+layer_type,Reformat,1,0.0504,19,0.5762,0.5258
+layer_type,fusion,34,2.7855,9,0.1734,-2.6121
+layer_type,gemm,40,1.7536,70,3.5669,1.8133
+layer_type,kgen,100,2.5719,135,3.673,1.1012
+layer_type,signal,12,0.0,15,0.0,0.0
+layer_type,wait,12,0.0,15,0.0,0.0
+category,conv,9,0.5565,9,0.5267,-0.0298
+category,myelin,174,7.1109,214,7.4133,0.3024
+category,reformat_other,1,0.0504,13,0.4083,0.3579
+category,reformat_qdq,0,0.0,6,0.1679,0.1679
+category,sync,25,0.0,30,0.0,0.0
+module_group,backbone.dinov2 (12 layers),88,5.0609,128,5.302,0.2411
+module_group,backbone.embeddings,2,0.237,5,0.345,0.1079
+module_group,backbone.other,4,0.1313,16,0.476,0.3447
+module_group,backbone.projector,28,0.6513,23,0.6548,0.0035
+module_group,decoder.layer0,17,0.4894,17,0.4477,-0.0417
+module_group,decoder.layer1,19,0.545,16,0.3875,-0.1574
+module_group,decoder.other,3,0.0722,3,0.0766,0.0044
+module_group,heads,4,0.1018,4,0.0784,-0.0234
+module_group,other,1,0.0081,2,0.021,0.0129
+module_group,transformer.other,6,0.1044,4,0.0847,-0.0196
+module_group,two_stage.enc_out+query_selection,6,0.1516,7,0.1235,-0.0281
+module_group,unattributed (no ONNX metadata),31,0.1649,45,0.4335,0.2687
+module_group,weights_qdq,0,0.0,2,0.0854,0.0854
+total,TOTAL profiled run (sum of layers),209,7.7178,272,8.5162,0.7984
+total,"TOTAL timed run (CUDA graph, GPU compute mean)",209,6.3607,272,6.7142,0.3534

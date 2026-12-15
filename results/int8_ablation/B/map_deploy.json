@@ -1,0 +1,42 @@
+{
+  "label": "INT8 (Q/DQ, rest FP16) B: max, excl. enc_out/TopK/heads",
+  "engine": "data/engines/rfdetr-nano_b1_op17_int8qdq_max_hpfp16_exclqsh_trt10.16.engine",
+  "engine_sha256": "0b6fa3200ee986af3e86ee6b8ff33c457daea0b91dde713e0ec774e5212f9bd6",
+  "preprocess": "deploy",
+  "preprocess_definition": "bench/worker_e2e.py GPU pipeline = rfdetr predict(): uint8 -> float [0,1] -> tensor bilinear resize 384x384 antialias=False -> ImageNet Normalize (GPU)",
+  "postprocess": "sigmoid, top-300 over 300x91 (no score threshold), cxcywh->xyxy, clamp to image, category_id = label index",
+  "decode": "PIL Image.open().convert('RGB'), no EXIF transpose",
+  "annotations": "data/coco/annotations/instances_val2017.json",
+  "n_images": 5000,
+  "n_detections": 1500000,
+  "detections_file": "data/map/map_deploy.dets.npy.gz",
+  "detections_sha256": "b8324f5ac648363dd5d88cc7203c0c0136de10e0c8dcdf5e228341e80ac8fa2f",
+  "coco_stats": {
+    "AP": 0.4222042449631936,
+    "AP50": 0.6258240981058205,
+    "AP75": 0.446723276238688,
+    "AP_small": 0.17652119658791102,
+    "AP_medium": 0.46369177980679455,
+    "AP_large": 0.6686007598069099,
+    "AR1": 0.33890947185700304,
+    "AR10": 0.5467601301180471,
+    "AR100": 0.6001503621270805,
+    "AR_small": 0.3195558998542866,
+    "AR_medium": 0.6752679823554021,
+    "AR_large": 0.8745839476469971
+  },
+  "AP_pct": 42.22,
+  "seconds_inference": 57.8,
+  "seconds_cocoeval": 189.4,
+  "container": {
+    "python": "3.12.16",
+    "tensorrt": "10.16.1.11",
+    "torch": "2.14.1+cu132",
+    "torch_cuda": "13.2",
+    "device": "Orin",
+    "cuda_toolkit": "13.2.1",
+    "nvidia_driver": "595.113",
+    "trtexec_version": "101601",
+    "env_CUDA_MODULE_LOADING": null
+  }
+}

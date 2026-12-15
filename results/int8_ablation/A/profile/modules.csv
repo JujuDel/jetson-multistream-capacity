@@ -1,0 +1,25 @@
+module,rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh_trt10.16_n,rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_exclqsh_trt10.16_ms
+backbone.dinov2.layer00,9,0.3888
+backbone.dinov2.layer01,10,0.416
+backbone.dinov2.layer02,10,0.4228
+backbone.dinov2.layer03,13,0.5251
+backbone.dinov2.layer04,10,0.4282
+backbone.dinov2.layer05,10,0.4369
+backbone.dinov2.layer06,13,0.5117
+backbone.dinov2.layer07,10,0.431
+backbone.dinov2.layer08,10,0.4318
+backbone.dinov2.layer09,13,0.5142
+backbone.dinov2.layer10,10,0.4236
+backbone.dinov2.layer11,10,0.4207
+backbone.embeddings,5,0.3469
+backbone.other,16,0.4675
+backbone.projector,23,0.6606
+decoder.layer0,17,0.4495
+decoder.layer1,16,0.3904
+decoder.other,3,0.0828
+heads,4,0.1015
+other,2,0.0224
+transformer.other,5,0.0975
+two_stage.enc_out+query_selection,6,0.1463
+unattributed (no ONNX metadata),45,0.4345
+weights_qdq,2,0.0868

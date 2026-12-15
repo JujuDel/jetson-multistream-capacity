@@ -1,0 +1,34 @@
+{
+  "tag": "rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_bisC",
+  "src_onnx": "data/models/rfdetr-nano_b1_op17.onnx",
+  "src_onnx_sha256": "2b3ed812bcbf099e34367034fa642ba069fea8ddb1f03a5936d2ba20acba8791",
+  "qdq_onnx": "data/models/rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16_bisC.onnx",
+  "qdq_onnx_sha256": "9ce3506a724e1c4285a32451317f1ca04da71dc5bb40a7fa40b071ac5b130204",
+  "qdq_onnx_bytes": 55207020,
+  "calibration_data": "data/calib/calib_train2017_n500_seed0_r384.npy",
+  "calibration_images": 500,
+  "calibration_method": "entropy",
+  "calibration_eps": [
+    "cpu"
+  ],
+  "high_precision_dtype": "fp16",
+  "op_types_to_exclude": null,
+  "nodes_to_exclude": [
+    "(?!/backbone/)"
+  ],
+  "nodes_to_exclude_requested": [
+    "(?!/backbone/)"
+  ],
+  "nodes_to_exclude_after_modelopt": [
+    "(?!/backbone/)",
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/MatMul",
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/MatMul_1",
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/MatMul",
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/MatMul_1",
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/MatMul",
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/MatMul_1"
+  ],
+  "quantize_seconds": 1108.7,
+  "modelopt": "0.49.0",
+  "onnxruntime": "1.24.4"
+}

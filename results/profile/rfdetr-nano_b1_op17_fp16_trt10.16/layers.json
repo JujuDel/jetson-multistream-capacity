@@ -1,0 +1,4493 @@
+{"Layers": [{
+  "Name": "/backbone/backbone.0/encoder/encoder/embeddings/Cast",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "input",
+    "Location": "Device",
+    "Dimensions": [1,3,384,384],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/encoder/encoder/embeddings/Cast_output_0",
+    "Location": "Device",
+    "Dimensions": [1,3,384,384],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/projection/Conv",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/encoder/encoder/embeddings/Cast_output_0",
+    "Location": "Device",
+    "Dimensions": [1,3,384,384],
+    "Format/Datatype": "Row major linear FP32"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/projection/Conv",
+    "Location": "Device",
+    "Dimensions": [1,3,384,384],
+    "Format/Datatype": "Channel major FP16 format where channel % 4 == 0"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/projection/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/projection/Conv",
+    "Location": "Device",
+    "Dimensions": [1,3,384,384],
+    "Format/Datatype": "Channel major FP16 format where channel % 4 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/projection/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,384,24,24],
+    "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [16,16],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [16,16],
+  "Dilation": [1,1],
+  "OutMaps": 384,
+  "Groups": 1,
+  "Weights": {"Type": "Half", "Count": 294912},
+  "Bias": {"Type": "Half", "Count": 384},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x64_stage1_warpsize4x1x1_g1_tensor16x8x16_aligna8_alignc2",
+  "TacticValue": "0x2b2ebb8d9563987f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/projection/Conv]"
+},{
+  "Name": "__myl_ReshTranConcAddTranSlicReplSlicReshTranReshMoveConcCastMeanSubMulMean_myl3_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/projection/Conv_output_0",
+    "Dimensions": [1,384,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_4_myl3",
+    "Dimensions": [4,145,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_3_myl3",
+    "Dimensions": [4,145,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_2_myl3",
+    "Dimensions": [4,145,384],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_ReshTranConcAddTranSlicReplSlicReshTranReshMoveConcCastMeanSubMulMean_0x9ae3b29c9cd10c3e39d6f9b88230118a",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/Reshape]\u001e[ONNX Layer: /backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/Transpose]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/embeddings/Slice]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/embeddings/Slice_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/embeddings/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/embeddings/Concat]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/embeddings/Expand]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/embeddings/Reshape]\u001e[ONNX Layer: /backbone/backbone.0/encoder/encoder/embeddings/Reshape_1]\u001e[ONNX Layer: /backbone/backbone.0/encoder/encoder/embeddings/Transpose]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/embeddings/Reshape_2]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/norm1/LayerNormalization]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/embeddings/Concat_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/embeddings/Tile]"
+},{
+  "Name": "__myl_AddSqrtDivMulCastMulAddReshReshTran_myl3_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_2_myl3",
+    "Dimensions": [4,145,384],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_3_myl3",
+    "Dimensions": [4,145,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "__tran95265_myl3",
+    "Dimensions": [145,4,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddSqrtDivMulCastMulAddReshReshTran_0x36121fd4d534752f6fa67fc9a995ca58",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/norm1/LayerNormalization]"
+},{
+  "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/value/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/key/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/query/MatMul_myl3_2",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "__tran95265_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye93735_myl3",
+    "Dimensions": [3,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/value/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/value/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/key/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/key/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/query/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/query/Add]"
+},{
+  "Name": "_gemm_mha_v2_myl3_3",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye93735_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93735_myl3",
+    "Dimensions": [24,64,145],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93735_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye94911_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "_gemm_mha_v2_0x7f1ff917c4e18809a7fa513d69a15907",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/MatMul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/Softmax]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/Sqrt_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/Cast_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/Sqrt]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/Cast]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/Sqrt_2]"
+},{
+  "Name": "__myl_FcMul_myl3_4",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__mye94911_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_8_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/output/dense/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/output/dense/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/layer_scale1/Mul]"
+},{
+  "Name": "__myl_ReshTranReshAddReshCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl3_5",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_4_myl3",
+    "Dimensions": [4,145,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_8_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_10_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_9_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshTranReshAddReshCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0xa9941c24f12dda940577fbd4d6543828",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/layer_scale1/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/norm2/LayerNormalization]"
+},{
+  "Name": "__myl_Fc_myl3_6",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_10_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_11_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/mlp/fc1/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/mlp/activation/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/mlp/activation/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/mlp/activation/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/mlp/activation/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/mlp/activation/Erf]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/mlp/fc1/Add]"
+},{
+  "Name": "__myl_FcMulAdd_myl3_7",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_9_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_11_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_12_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/mlp/fc2/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/mlp/fc2/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/layer_scale2/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.0/Add_1]"
+},{
+  "Name": "__myl_CastMeanSubMulMean_myl3_8",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_12_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_14_myl3",
+    "Dimensions": [580,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_13_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMean_0xf78f4003c23d085a8a3c4a0ed2080f8b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/norm1/LayerNormalization]"
+},{
+  "Name": "__myl_AddSqrtDivMulCastMulAddReshTran_myl3_9",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_13_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_14_myl3",
+    "Dimensions": [580,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "__tran95220_myl3",
+    "Dimensions": [145,4,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddSqrtDivMulCastMulAddReshTran_0xc6cacaa1c840f009e60a8e88b12b5815",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/norm1/LayerNormalization]"
+},{
+  "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/value/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/key/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/query/MatMul_myl3_10",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "__tran95220_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye93710_myl3",
+    "Dimensions": [3,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/value/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/value/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/key/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/key/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/query/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/query/Add]"
+},{
+  "Name": "_gemm_mha_v2_myl3_11",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye93710_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93710_myl3",
+    "Dimensions": [24,64,145],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93710_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye94865_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "_gemm_mha_v2_0x7f1ff917c4e18809a7fa513d69a15907",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/MatMul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/Softmax]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/Sqrt_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/Cast_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/Sqrt]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/Cast]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/Sqrt_2]"
+},{
+  "Name": "__myl_ReshTranResh_myl3_12",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_12_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_18_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshTranResh_0x6699020f5a77358bd49da0e93c496d19",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_FcMulAdd_myl3_13",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_18_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye94865_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_19_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/output/dense/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/output/dense/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/layer_scale1/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/Add]"
+},{
+  "Name": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl3_14",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_19_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_20_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x074de80f3da31c9b10b741954ccf6f02",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/norm2/LayerNormalization]"
+},{
+  "Name": "__myl_Fc_myl3_15",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_20_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_21_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/mlp/fc1/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/mlp/activation/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/mlp/activation/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/mlp/activation/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/mlp/activation/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/mlp/activation/Erf]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/mlp/fc1/Add]"
+},{
+  "Name": "__myl_FcMulAdd_myl3_16",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_19_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_21_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_22_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/mlp/fc2/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/mlp/fc2/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/layer_scale2/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.1/Add_1]"
+},{
+  "Name": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl3_17",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_22_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye93685_23_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x074de80f3da31c9b10b741954ccf6f02",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/norm1/LayerNormalization]"
+},{
+  "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/value/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/key/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/query/MatMul_myl3_18",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "__mye93685_23_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye93685_myl3",
+    "Dimensions": [3,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/value/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/value/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/key/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/key/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/query/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/query/Add]"
+},{
+  "Name": "_gemm_mha_v2_myl3_19",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye93685_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93685_myl3",
+    "Dimensions": [24,64,145],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93685_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye94819_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "_gemm_mha_v2_0x7f1ff917c4e18809a7fa513d69a15907",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/MatMul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/Softmax]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/Sqrt_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/Cast_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/Sqrt]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/Cast]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/Sqrt_2]"
+},{
+  "Name": "__myl_FcMulAdd_myl3_20",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_22_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye94819_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_26_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/output/dense/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/output/dense/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/layer_scale1/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/Add]"
+},{
+  "Name": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl3_21",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_26_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_27_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x074de80f3da31c9b10b741954ccf6f02",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/norm2/LayerNormalization]"
+},{
+  "Name": "__myl_Fc_myl3_22",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_27_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_28_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/mlp/fc1/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/mlp/activation/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/mlp/activation/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/mlp/activation/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/mlp/activation/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/mlp/activation/Erf]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/mlp/fc1/Add]"
+},{
+  "Name": "__myl_FcMulAdd_myl3_23",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_26_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_28_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_29_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/mlp/fc2/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/mlp/fc2/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/layer_scale2/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/Add_1]"
+},{
+  "Name": "__myl_ReshTranReshCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl3_24",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_29_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye93660_31_myl3",
+    "Dimensions": [1,580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_30_myl3",
+    "Dimensions": [4,145,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshTranReshCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0xa47a4f476b41b14cac2eda1d0b99051a",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/norm1/LayerNormalization]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/Reshape]"
+},{
+  "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/value/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/key/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/query/MatMul_myl3_25",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "__mye93660_31_myl3",
+    "Dimensions": [1,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye93660_myl3",
+    "Dimensions": [3,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/value/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/value/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/key/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/key/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/query/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/query/Add]"
+},{
+  "Name": "_gemm_mha_v2_myl3_26",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye93660_myl3",
+    "Dimensions": [6,580,64],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93660_myl3",
+    "Dimensions": [6,64,580],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93660_myl3",
+    "Dimensions": [6,580,64],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye94773_myl3",
+    "Dimensions": [6,580,64],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "_gemm_mha_v2_0x4f78c8eb5d66ac73add834fe89fd18ee",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/MatMul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/Softmax]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/Sqrt_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/Cast_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/Sqrt]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/Cast]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/Sqrt_2]"
+},{
+  "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/output/dense/MatMul_myl3_27",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "__mye94773_myl3",
+    "Dimensions": [1,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/output/dense/Add_output_0.1_myl3",
+    "Dimensions": [1,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/output/dense/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/output/dense/Add]"
+},{
+  "Name": "__myl_ReshMulAddReshCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl3_28",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/output/dense/Add_output_0.1_myl3",
+    "Dimensions": [4,145,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_30_myl3",
+    "Dimensions": [4,145,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_36_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_35_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshMulAddReshCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x7bca40fb3bd1d3bc62cb840987bcd417",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.2/Add_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/layer_scale1/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/norm2/LayerNormalization]"
+},{
+  "Name": "__myl_Fc_myl3_29",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_36_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_37_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/mlp/fc1/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/mlp/activation/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/mlp/activation/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/mlp/activation/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/mlp/activation/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/mlp/activation/Erf]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/mlp/fc1/Add]"
+},{
+  "Name": "__myl_FcMulAdd_myl3_30",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_35_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_37_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_38_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/mlp/fc2/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/mlp/fc2/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/layer_scale2/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.3/Add_1]"
+},{
+  "Name": "__myl_CastMeanSubMulMean_myl3_31",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_38_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_40_myl3",
+    "Dimensions": [580,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_39_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMean_0xf78f4003c23d085a8a3c4a0ed2080f8b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/norm1/LayerNormalization]"
+},{
+  "Name": "__myl_AddSqrtDivMulCastMulAddReshTran_myl3_32",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_39_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_40_myl3",
+    "Dimensions": [580,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "__tran95141_myl3",
+    "Dimensions": [145,4,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddSqrtDivMulCastMulAddReshTran_0xc6cacaa1c840f009e60a8e88b12b5815",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/norm1/LayerNormalization]"
+},{
+  "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/value/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/key/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/query/MatMul_myl3_33",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "__tran95141_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye93643_myl3",
+    "Dimensions": [3,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/value/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/value/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/key/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/key/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/query/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/query/Add]"
+},{
+  "Name": "_gemm_mha_v2_myl3_34",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye93643_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93643_myl3",
+    "Dimensions": [24,64,145],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93643_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye94727_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "_gemm_mha_v2_0x7f1ff917c4e18809a7fa513d69a15907",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/MatMul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/Softmax]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/Sqrt_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/Cast_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/Sqrt]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/Cast]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/Sqrt_2]"
+},{
+  "Name": "__myl_ReshTranResh_myl3_35",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_38_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_44_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshTranResh_0x6699020f5a77358bd49da0e93c496d19",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_FcMulAdd_myl3_36",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_44_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye94727_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_45_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/output/dense/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/output/dense/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/layer_scale1/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/Add]"
+},{
+  "Name": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl3_37",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_45_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_46_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x074de80f3da31c9b10b741954ccf6f02",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/norm2/LayerNormalization]"
+},{
+  "Name": "__myl_Fc_myl3_38",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_46_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_47_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/mlp/fc1/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/mlp/activation/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/mlp/activation/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/mlp/activation/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/mlp/activation/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/mlp/activation/Erf]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/mlp/fc1/Add]"
+},{
+  "Name": "__myl_FcMulAdd_myl3_39",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_45_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_47_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_48_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/mlp/fc2/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/mlp/fc2/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/layer_scale2/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.4/Add_1]"
+},{
+  "Name": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl3_40",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_48_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye93618_49_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x074de80f3da31c9b10b741954ccf6f02",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/norm1/LayerNormalization]"
+},{
+  "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/value/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/key/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/query/MatMul_myl3_41",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "__mye93618_49_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye93618_myl3",
+    "Dimensions": [3,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/value/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/value/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/key/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/key/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/query/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/query/Add]"
+},{
+  "Name": "_gemm_mha_v2_myl3_42",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye93618_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93618_myl3",
+    "Dimensions": [24,64,145],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93618_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye94681_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "_gemm_mha_v2_0x7f1ff917c4e18809a7fa513d69a15907",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/MatMul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/Softmax]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/Sqrt_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/Cast_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/Sqrt]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/Cast]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/Sqrt_2]"
+},{
+  "Name": "__myl_FcMulAdd_myl3_43",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_48_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye94681_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_52_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/output/dense/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/output/dense/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/layer_scale1/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/Add]"
+},{
+  "Name": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl3_44",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_52_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_53_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x074de80f3da31c9b10b741954ccf6f02",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/norm2/LayerNormalization]"
+},{
+  "Name": "__myl_Fc_myl3_45",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_53_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_54_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/mlp/fc1/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/mlp/activation/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/mlp/activation/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/mlp/activation/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/mlp/activation/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/mlp/activation/Erf]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/mlp/fc1/Add]"
+},{
+  "Name": "__myl_FcMulAdd_myl3_46",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_52_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_54_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_55_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/mlp/fc2/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/mlp/fc2/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/layer_scale2/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/Add_1]"
+},{
+  "Name": "__myl_ReshTranReshCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl3_47",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_55_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye93593_57_myl3",
+    "Dimensions": [1,580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_56_myl3",
+    "Dimensions": [4,145,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshTranReshCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0xa47a4f476b41b14cac2eda1d0b99051a",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/norm1/LayerNormalization]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/Reshape]"
+},{
+  "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/value/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/key/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/query/MatMul_myl3_48",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "__mye93593_57_myl3",
+    "Dimensions": [1,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye93593_myl3",
+    "Dimensions": [3,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/value/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/value/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/key/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/key/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/query/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/query/Add]"
+},{
+  "Name": "_gemm_mha_v2_myl3_49",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye93593_myl3",
+    "Dimensions": [6,580,64],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93593_myl3",
+    "Dimensions": [6,64,580],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93593_myl3",
+    "Dimensions": [6,580,64],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye94635_myl3",
+    "Dimensions": [6,580,64],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "_gemm_mha_v2_0x4f78c8eb5d66ac73add834fe89fd18ee",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/MatMul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/Softmax]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/Sqrt_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/Cast_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/Sqrt]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/Cast]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/Sqrt_2]"
+},{
+  "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/output/dense/MatMul_myl3_50",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "__mye94635_myl3",
+    "Dimensions": [1,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/output/dense/Add_output_0.1_myl3",
+    "Dimensions": [1,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/output/dense/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/output/dense/Add]"
+},{
+  "Name": "__myl_ReshMulAddReshCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl3_51",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/output/dense/Add_output_0.1_myl3",
+    "Dimensions": [4,145,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_56_myl3",
+    "Dimensions": [4,145,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_62_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_61_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshMulAddReshCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x7bca40fb3bd1d3bc62cb840987bcd417",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.5/Add_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/layer_scale1/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/norm2/LayerNormalization]"
+},{
+  "Name": "__myl_Fc_myl3_52",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_62_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_63_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/mlp/fc1/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/mlp/activation/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/mlp/activation/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/mlp/activation/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/mlp/activation/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/mlp/activation/Erf]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/mlp/fc1/Add]"
+},{
+  "Name": "__myl_FcMulAdd_myl3_53",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_61_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_63_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_64_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/mlp/fc2/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/mlp/fc2/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/layer_scale2/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.6/Add_1]"
+},{
+  "Name": "__myl_CastMeanSubMulMean_myl3_54",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_64_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_66_myl3",
+    "Dimensions": [580,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_65_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMean_0xf78f4003c23d085a8a3c4a0ed2080f8b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/norm1/LayerNormalization]"
+},{
+  "Name": "__myl_AddSqrtDivMulCastMulAddReshTran_myl3_55",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_65_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_66_myl3",
+    "Dimensions": [580,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "__tran95062_myl3",
+    "Dimensions": [145,4,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddSqrtDivMulCastMulAddReshTran_0xc6cacaa1c840f009e60a8e88b12b5815",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/norm1/LayerNormalization]"
+},{
+  "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/value/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/key/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/query/MatMul_myl3_56",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "__tran95062_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye93576_myl3",
+    "Dimensions": [3,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/value/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/value/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/key/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/key/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/query/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/query/Add]"
+},{
+  "Name": "_gemm_mha_v2_myl3_57",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye93576_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93576_myl3",
+    "Dimensions": [24,64,145],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93576_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye94589_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "_gemm_mha_v2_0x7f1ff917c4e18809a7fa513d69a15907",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/MatMul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/Softmax]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/Sqrt_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/Cast_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/Sqrt]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/Cast]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/Sqrt_2]"
+},{
+  "Name": "__myl_ReshTranResh_myl3_58",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_64_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_70_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshTranResh_0x6699020f5a77358bd49da0e93c496d19",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_FcMulAdd_myl3_59",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_70_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye94589_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_71_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/output/dense/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/output/dense/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/layer_scale1/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/Add]"
+},{
+  "Name": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl3_60",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_71_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_72_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x074de80f3da31c9b10b741954ccf6f02",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/norm2/LayerNormalization]"
+},{
+  "Name": "__myl_Fc_myl3_61",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_72_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_73_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/mlp/fc1/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/mlp/activation/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/mlp/activation/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/mlp/activation/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/mlp/activation/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/mlp/activation/Erf]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/mlp/fc1/Add]"
+},{
+  "Name": "__myl_FcMulAdd_myl3_62",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_71_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_73_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_74_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/mlp/fc2/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/mlp/fc2/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/layer_scale2/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.7/Add_1]"
+},{
+  "Name": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl3_63",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_74_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye93551_75_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x074de80f3da31c9b10b741954ccf6f02",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/norm1/LayerNormalization]"
+},{
+  "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/value/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/key/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/query/MatMul_myl3_64",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "__mye93551_75_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye93551_myl3",
+    "Dimensions": [3,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/value/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/value/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/key/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/key/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/query/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/query/Add]"
+},{
+  "Name": "_gemm_mha_v2_myl3_65",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye93551_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93551_myl3",
+    "Dimensions": [24,64,145],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93551_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye94543_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "_gemm_mha_v2_0x7f1ff917c4e18809a7fa513d69a15907",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/MatMul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/Softmax]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/Sqrt_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/Cast_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/Sqrt]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/Cast]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/Sqrt_2]"
+},{
+  "Name": "__myl_FcMulAdd_myl3_66",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_74_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye94543_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_78_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/output/dense/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/output/dense/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/layer_scale1/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/Add]"
+},{
+  "Name": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl3_67",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_78_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_79_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x074de80f3da31c9b10b741954ccf6f02",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/norm2/LayerNormalization]"
+},{
+  "Name": "__myl_Fc_myl3_68",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_79_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_80_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/mlp/fc1/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/mlp/activation/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/mlp/activation/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/mlp/activation/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/mlp/activation/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/mlp/activation/Erf]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/mlp/fc1/Add]"
+},{
+  "Name": "__myl_FcMulAdd_myl3_69",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_78_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_80_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_81_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/mlp/fc2/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/mlp/fc2/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/layer_scale2/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/Add_1]"
+},{
+  "Name": "__myl_ReshTranReshCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl3_70",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_81_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye93526_83_myl3",
+    "Dimensions": [1,580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_82_myl3",
+    "Dimensions": [4,145,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshTranReshCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0xa47a4f476b41b14cac2eda1d0b99051a",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/norm1/LayerNormalization]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/Reshape]"
+},{
+  "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/value/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/key/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/query/MatMul_myl3_71",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "__mye93526_83_myl3",
+    "Dimensions": [1,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye93526_myl3",
+    "Dimensions": [3,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/value/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/value/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/key/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/key/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/query/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/query/Add]"
+},{
+  "Name": "_gemm_mha_v2_myl3_72",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye93526_myl3",
+    "Dimensions": [6,580,64],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93526_myl3",
+    "Dimensions": [6,64,580],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93526_myl3",
+    "Dimensions": [6,580,64],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye94497_myl3",
+    "Dimensions": [6,580,64],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "_gemm_mha_v2_0x4f78c8eb5d66ac73add834fe89fd18ee",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/MatMul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/Softmax]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/Sqrt_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/Cast_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/Sqrt]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/Cast]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/Sqrt_2]"
+},{
+  "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/output/dense/MatMul_myl3_73",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "__mye94497_myl3",
+    "Dimensions": [1,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/output/dense/Add_output_0.1_myl3",
+    "Dimensions": [1,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/output/dense/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/output/dense/Add]"
+},{
+  "Name": "__myl_ReshMulAddReshCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl3_74",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/output/dense/Add_output_0.1_myl3",
+    "Dimensions": [4,145,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_82_myl3",
+    "Dimensions": [4,145,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_88_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_87_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshMulAddReshCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x7bca40fb3bd1d3bc62cb840987bcd417",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.8/Add_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/layer_scale1/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/norm2/LayerNormalization]"
+},{
+  "Name": "__myl_Fc_myl3_75",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_88_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_89_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/mlp/fc1/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/mlp/activation/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/mlp/activation/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/mlp/activation/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/mlp/activation/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/mlp/activation/Erf]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/mlp/fc1/Add]"
+},{
+  "Name": "__myl_FcMulAdd_myl3_76",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_87_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_89_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_90_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/mlp/fc2/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/mlp/fc2/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/layer_scale2/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.9/Add_1]"
+},{
+  "Name": "__myl_CastMeanSubMulMean_myl3_77",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_90_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_92_myl3",
+    "Dimensions": [580,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_91_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMean_0xf78f4003c23d085a8a3c4a0ed2080f8b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/norm1/LayerNormalization]"
+},{
+  "Name": "__myl_AddSqrtDivMulCastMulAddReshTran_myl3_78",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_91_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_92_myl3",
+    "Dimensions": [580,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "__tran94983_myl3",
+    "Dimensions": [145,4,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddSqrtDivMulCastMulAddReshTran_0xc6cacaa1c840f009e60a8e88b12b5815",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/norm1/LayerNormalization]"
+},{
+  "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/value/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/key/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/query/MatMul_myl3_79",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "__tran94983_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye93509_myl3",
+    "Dimensions": [3,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/value/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/value/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/key/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/key/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/query/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/query/Add]"
+},{
+  "Name": "_gemm_mha_v2_myl3_80",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye93509_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93509_myl3",
+    "Dimensions": [24,64,145],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93509_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye94451_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "_gemm_mha_v2_0x7f1ff917c4e18809a7fa513d69a15907",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/MatMul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/Softmax]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/Sqrt_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/Cast_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/Sqrt]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/Cast]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/Sqrt_2]"
+},{
+  "Name": "__myl_ReshTranResh_myl3_81",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_90_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_96_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshTranResh_0x6699020f5a77358bd49da0e93c496d19",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_FcMulAdd_myl3_82",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_96_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye94451_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_97_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/output/dense/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/output/dense/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/layer_scale1/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/Add]"
+},{
+  "Name": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl3_83",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_97_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_98_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x074de80f3da31c9b10b741954ccf6f02",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/norm2/LayerNormalization]"
+},{
+  "Name": "__myl_Fc_myl3_84",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_98_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_99_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/mlp/fc1/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/mlp/activation/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/mlp/activation/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/mlp/activation/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/mlp/activation/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/mlp/activation/Erf]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/mlp/fc1/Add]"
+},{
+  "Name": "__myl_FcMulAdd_myl3_85",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_97_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_99_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_100_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/mlp/fc2/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/mlp/fc2/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/layer_scale2/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.10/Add_1]"
+},{
+  "Name": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl3_86",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_100_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye93484_101_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x074de80f3da31c9b10b741954ccf6f02",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/norm1/LayerNormalization]"
+},{
+  "Name": "/backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/value/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/key/MatMul+/backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/query/MatMul_myl3_87",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "__mye93484_101_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye93484_myl3",
+    "Dimensions": [3,580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/value/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/value/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/key/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/key/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/query/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/query/Add]"
+},{
+  "Name": "_gemm_mha_v2_myl3_88",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye93484_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93484_myl3",
+    "Dimensions": [24,64,145],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye93484_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye94405_myl3",
+    "Dimensions": [24,145,64],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "_gemm_mha_v2_0x7f1ff917c4e18809a7fa513d69a15907",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/MatMul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/Softmax]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/Sqrt_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/Cast_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/Sqrt]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/Cast]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/Sqrt_2]"
+},{
+  "Name": "__myl_FcMulAdd_myl3_89",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_100_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye94405_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_110_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/output/dense/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/output/dense/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/layer_scale1/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/Add]"
+},{
+  "Name": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl3_90",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_110_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_111_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x074de80f3da31c9b10b741954ccf6f02",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/norm2/LayerNormalization]"
+},{
+  "Name": "__myl_Fc_myl3_91",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_111_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_112_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/mlp/fc1/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/mlp/activation/Mul_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/mlp/activation/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/mlp/activation/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/mlp/activation/Div]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/mlp/activation/Erf]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/mlp/fc1/Add]"
+},{
+  "Name": "__myl_FcMulAddCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl3_92",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_110_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_112_myl3",
+    "Dimensions": [580,1536],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_113_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/mlp/fc2/MatMul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/mlp/fc2/Add]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/layer_scale2/Mul]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/layernorm_3/LayerNormalization]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/encoder/layer.11/Add_1]"
+},{
+  "Name": "__myl_CastMeanSubMulMean_myl3_93",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_81_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_108_myl3",
+    "Dimensions": [580,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_109_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMean_0xf78f4003c23d085a8a3c4a0ed2080f8b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/layernorm_2/LayerNormalization]"
+},{
+  "Name": "__myl_CastMeanSubMulMean_myl3_94",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_55_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_107_myl3",
+    "Dimensions": [580,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_106_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMean_0xf78f4003c23d085a8a3c4a0ed2080f8b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/layernorm_1/LayerNormalization]"
+},{
+  "Name": "__myl_CastMeanSubMulMean_myl3_95",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_29_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_105_myl3",
+    "Dimensions": [580,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_104_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMean_0xf78f4003c23d085a8a3c4a0ed2080f8b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/layernorm/LayerNormalization]"
+},{
+  "Name": "__myl_AddSqrtDivMulCastMulAddReshTranReshSlicReshTranReshMoveTranAddSqrtDivMulCastMulAddReshTranEtc_myl3_96",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_105_myl3",
+    "Dimensions": [580,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_109_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_104_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_113_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_106_myl3",
+    "Dimensions": [580,384],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_107_myl3",
+    "Dimensions": [580,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_108_myl3",
+    "Dimensions": [580,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/Concat_output_0",
+    "Dimensions": [1,1536,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddSqrtDivMulCastMulAddReshTranReshSlicReshTranReshMoveTranAddSqrtDivMulCastMulAddReshTranEtc_0x388662a10cb20cdde0688d914455ea11",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/encoder/encoder/layernorm_2/LayerNormalization]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/layernorm_1/LayerNormalization]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/Slice_1]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/Reshape_3]\u001e[ONNX Layer: /backbone/backbone.0/encoder/encoder/Reshape_4]\u001e[ONNX Layer: /backbone/backbone.0/encoder/encoder/Transpose_2]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/Reshape_5]\u001e[ONNX Layer: /backbone/backbone.0/encoder/encoder/Transpose_3]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/Slice_3]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/layernorm_3/LayerNormalization]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/Reshape_9]\u001e[ONNX Layer: /backbone/backbone.0/encoder/encoder/Reshape_10]\u001e[ONNX Layer: /backbone/backbone.0/encoder/encoder/Transpose_6]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/Reshape_11]\u001e[ONNX Layer: /backbone/backbone.0/encoder/encoder/Transpose_7]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/Reshape_2]\u001e[ONNX Layer: /backbone/backbone.0/encoder/encoder/Transpose_1]\u001f[ONNX Layer: /backbone/backbone.0/projector/Concat]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/Reshape]\u001e[ONNX Layer: /backbone/backbone.0/encoder/encoder/Reshape_1]\u001e[ONNX Layer: /backbone/backbone.0/encoder/encoder/Transpose]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/Slice]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/layernorm/LayerNormalization]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/Reshape_8]\u001e[ONNX Layer: /backbone/backbone.0/encoder/encoder/Transpose_5]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/Reshape_6]\u001e[ONNX Layer: /backbone/backbone.0/encoder/encoder/Reshape_7]\u001e[ONNX Layer: /backbone/backbone.0/encoder/encoder/Transpose_4]\u001f[ONNX Layer: /backbone/backbone.0/encoder/encoder/Slice_2]"
+},{
+  "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/cv1/conv/Conv",
+  "LayerType": "CaskGemmConvolution",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/Concat_output_0",
+    "Location": "Device",
+    "Dimensions": [1,1536,24,24],
+    "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/cv1/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,24,24],
+    "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Half", "Count": 393216},
+  "Bias": {"Type": "Half", "Count": 0},
+  "HasBias": 0,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "ampere_h16816gemm_256x128_ldg8_stages_32x3_nn_v1",
+  "TacticValue": "0x00000000020606b9",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/cv1/conv/Conv]"
+},{
+  "Name": "__myl_TranCastMeanSubMulMean_myl5_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/cv1/conv/Conv_output_0",
+    "Dimensions": [1,256,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_3_myl5",
+    "Dimensions": [1,24,24,256],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_2_myl5",
+    "Dimensions": [1,24,24,1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_TranCastMeanSubMulMean_0xe4bc4a6d1660d58cadedc724a0e08b78",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/cv1/bn/Transpose]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/cv1/bn/LayerNormalization]"
+},{
+  "Name": "__myl_AddSqrtDivMulCastMulMoveAddTranSiluSlic_myl5_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_3_myl5",
+    "Dimensions": [1,24,24,256],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_2_myl5",
+    "Dimensions": [1,24,24,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/Split_output_1",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/cv1/act/Mul_output_0",
+    "Dimensions": [1,256,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddSqrtDivMulCastMulMoveAddTranSiluSlic_0x14dc3d3f1934a4ec13b7909061f90971",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/cv1/bn/LayerNormalization]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/cv1/act/Sigmoid]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/cv1/act/Mul]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/cv1/bn/Transpose_1]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/Split]"
+},{
+  "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv1/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/Split_output_1",
+    "Location": "Device",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv1/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Half", "Count": 147456},
+  "Bias": {"Type": "Half", "Count": 0},
+  "HasBias": 0,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+  "TacticValue": "0x60c3421152ef8e10",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv1/conv/Conv]"
+},{
+  "Name": "__myl_TranCastMeanSubMulMean_myl7_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv1/conv/Conv_output_0",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_3_myl7",
+    "Dimensions": [1,24,24,128],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_2_myl7",
+    "Dimensions": [1,24,24,1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_TranCastMeanSubMulMean_0xfdc590c97896954d7e1d4e642ec57bc7",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv1/bn/Transpose]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv1/bn/LayerNormalization]"
+},{
+  "Name": "__myl_AddSqrtDivMulCastMulMoveAddTranSilu_myl7_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_3_myl7",
+    "Dimensions": [1,24,24,128],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_2_myl7",
+    "Dimensions": [1,24,24,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv1/act/Mul_output_0",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddSqrtDivMulCastMulMoveAddTranSilu_0xc7074a7c1be80e6c5dcd56e8de049324",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv1/bn/LayerNormalization]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv1/act/Sigmoid]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv1/act/Mul]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv1/bn/Transpose_1]"
+},{
+  "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv2/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv1/act/Mul_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv2/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Half", "Count": 147456},
+  "Bias": {"Type": "Half", "Count": 0},
+  "HasBias": 0,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+  "TacticValue": "0x60c3421152ef8e10",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv2/conv/Conv]"
+},{
+  "Name": "__myl_TranCastMeanSubMulMean_myl9_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv2/conv/Conv_output_0",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_3_myl9",
+    "Dimensions": [1,24,24,128],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_2_myl9",
+    "Dimensions": [1,24,24,1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_TranCastMeanSubMulMean_0xfdc590c97896954d7e1d4e642ec57bc7",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv2/bn/Transpose]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv2/bn/LayerNormalization]"
+},{
+  "Name": "__myl_AddSqrtDivMulCastMulMoveAddTranSilu_myl9_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_3_myl9",
+    "Dimensions": [1,24,24,128],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_2_myl9",
+    "Dimensions": [1,24,24,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv2/act/Mul_output_0",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddSqrtDivMulCastMulMoveAddTranSilu_0xc7074a7c1be80e6c5dcd56e8de049324",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv2/bn/LayerNormalization]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv2/act/Sigmoid]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv2/act/Mul]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv2/bn/Transpose_1]"
+},{
+  "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv1/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv2/act/Mul_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv1/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Half", "Count": 147456},
+  "Bias": {"Type": "Half", "Count": 0},
+  "HasBias": 0,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+  "TacticValue": "0x60c3421152ef8e10",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv1/conv/Conv]"
+},{
+  "Name": "__myl_TranCastMeanSubMulMean_myl11_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv1/conv/Conv_output_0",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_3_myl11",
+    "Dimensions": [1,24,24,128],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_2_myl11",
+    "Dimensions": [1,24,24,1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_TranCastMeanSubMulMean_0xfdc590c97896954d7e1d4e642ec57bc7",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv1/bn/Transpose]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv1/bn/LayerNormalization]"
+},{
+  "Name": "__myl_AddSqrtDivMulCastMulMoveAddTranSilu_myl11_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_3_myl11",
+    "Dimensions": [1,24,24,128],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_2_myl11",
+    "Dimensions": [1,24,24,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv1/act/Mul_output_0",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddSqrtDivMulCastMulMoveAddTranSilu_0xc7074a7c1be80e6c5dcd56e8de049324",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv1/bn/LayerNormalization]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv1/act/Sigmoid]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv1/act/Mul]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv1/bn/Transpose_1]"
+},{
+  "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv2/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv1/act/Mul_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv2/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Half", "Count": 147456},
+  "Bias": {"Type": "Half", "Count": 0},
+  "HasBias": 0,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+  "TacticValue": "0x60c3421152ef8e10",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv2/conv/Conv]"
+},{
+  "Name": "__myl_TranCastMeanSubMulMean_myl13_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv2/conv/Conv_output_0",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_3_myl13",
+    "Dimensions": [1,24,24,128],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_2_myl13",
+    "Dimensions": [1,24,24,1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_TranCastMeanSubMulMean_0xfdc590c97896954d7e1d4e642ec57bc7",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv2/bn/Transpose]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv2/bn/LayerNormalization]"
+},{
+  "Name": "__myl_AddSqrtDivMulCastMulMoveAddTranSilu_myl13_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_3_myl13",
+    "Dimensions": [1,24,24,128],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_2_myl13",
+    "Dimensions": [1,24,24,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv2/act/Mul_output_0",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddSqrtDivMulCastMulMoveAddTranSilu_0xc7074a7c1be80e6c5dcd56e8de049324",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv2/bn/LayerNormalization]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv2/act/Sigmoid]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv2/act/Mul]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv2/bn/Transpose_1]"
+},{
+  "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv1/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv2/act/Mul_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv1/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Half", "Count": 147456},
+  "Bias": {"Type": "Half", "Count": 0},
+  "HasBias": 0,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+  "TacticValue": "0x60c3421152ef8e10",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv1/conv/Conv]"
+},{
+  "Name": "__myl_TranCastMeanSubMulMean_myl15_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv1/conv/Conv_output_0",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_3_myl15",
+    "Dimensions": [1,24,24,128],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_2_myl15",
+    "Dimensions": [1,24,24,1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_TranCastMeanSubMulMean_0xfdc590c97896954d7e1d4e642ec57bc7",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv1/bn/Transpose]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv1/bn/LayerNormalization]"
+},{
+  "Name": "__myl_AddSqrtDivMulCastMulMoveAddTranSilu_myl15_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_3_myl15",
+    "Dimensions": [1,24,24,128],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_2_myl15",
+    "Dimensions": [1,24,24,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv1/act/Mul_output_0",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddSqrtDivMulCastMulMoveAddTranSilu_0xc7074a7c1be80e6c5dcd56e8de049324",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv1/bn/LayerNormalization]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv1/act/Sigmoid]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv1/act/Mul]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv1/bn/Transpose_1]"
+},{
+  "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv2/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv1/act/Mul_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv2/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Half", "Count": 147456},
+  "Bias": {"Type": "Half", "Count": 0},
+  "HasBias": 0,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+  "TacticValue": "0x60c3421152ef8e10",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv2/conv/Conv]"
+},{
+  "Name": "__myl_TranCastMeanSubMulMean_myl17_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv2/conv/Conv_output_0",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_7_myl17",
+    "Dimensions": [1,24,24,128],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_6_myl17",
+    "Dimensions": [1,24,24,1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_TranCastMeanSubMulMean_0xfdc590c97896954d7e1d4e642ec57bc7",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv2/bn/Transpose]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv2/bn/LayerNormalization]"
+},{
+  "Name": "__myl_SlicAddSqrtDivMulCastMulAddMoveTranSiluConc_myl17_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/cv1/act/Mul_output_0",
+    "Dimensions": [1,256,24,24],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/Split_output_1",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv2/act/Mul_output_0",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv2/act/Mul_output_0",
+    "Dimensions": [1,128,24,24],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_7_myl17",
+    "Dimensions": [1,24,24,128],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_6_myl17",
+    "Dimensions": [1,24,24,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/Concat_output_0",
+    "Dimensions": [1,640,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SlicAddSqrtDivMulCastMulAddMoveTranSiluConc_0x607964e81f9769dce8ac04c9796f7de6",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv2/bn/LayerNormalization]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv2/act/Sigmoid]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv2/act/Mul]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv2/bn/Transpose_1]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/Concat]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/Split]"
+},{
+  "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/cv2/conv/Conv",
+  "LayerType": "CaskGemmConvolution",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/Concat_output_0",
+    "Location": "Device",
+    "Dimensions": [1,640,24,24],
+    "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/cv2/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,24,24],
+    "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Half", "Count": 163840},
+  "Bias": {"Type": "Half", "Count": 0},
+  "HasBias": 0,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "ampere_h16816gemm_256x128_ldg8_stages_32x3_nn_v1",
+  "TacticValue": "0x00000000000206b9",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/cv2/conv/Conv]"
+},{
+  "Name": "entry^bb^signal^2_myl19_0",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 11,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^wait^2_myl19_1",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 2,
+  "EventId": 11,
+  "Metadata": ""
+},{
+  "Name": "__myl_TranCastMeanSubMulMean_myl19_2",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.0/cv2/conv/Conv_output_0",
+    "Dimensions": [1,256,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_4_myl19",
+    "Dimensions": [1,24,24,256],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_3_myl19",
+    "Dimensions": [1,24,24,1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_TranCastMeanSubMulMean_0xe4bc4a6d1660d58cadedc724a0e08b78",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/cv2/bn/Transpose]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/cv2/bn/LayerNormalization]"
+},{
+  "Name": "__myl_AddSqrtDivMulCastMulAddTran_myl19_3",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_4_myl19",
+    "Dimensions": [1,24,24,256],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_3_myl19",
+    "Dimensions": [1,24,24,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_5_myl19",
+    "Dimensions": [1,256,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddSqrtDivMulCastMulAddTran_0x268627a053fbd7edd97239887b6a9e2a",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/cv2/bn/LayerNormalization]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/cv2/bn/Transpose_1]"
+},{
+  "Name": "__myl_Silu_myl19_4",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_5_myl19",
+    "Dimensions": [1,256,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_6_myl19",
+    "Dimensions": [1,256,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x9de6fe86962a0d129fbdff0f01abd661",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/cv2/act/Sigmoid]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.0/cv2/act/Mul]"
+},{
+  "Name": "__myl_Tran_myl19_5",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_6_myl19",
+    "Dimensions": [1,256,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_7_myl19",
+    "Dimensions": [1,24,24,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Tran_0xb77f233ca34b346c768b4603d93f4486",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.1/Transpose]"
+},{
+  "Name": "__myl_CastMeanSubMulMean_myl19_6",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_7_myl19",
+    "Dimensions": [1,24,24,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_9_myl19",
+    "Dimensions": [1,24,24,1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_8_myl19",
+    "Dimensions": [1,24,24,256],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMean_0xba823e1c0f8920d8ab86e7f7ea5f4488",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.1/LayerNormalization]"
+},{
+  "Name": "__myl_AddSqrtDivMulCastMulAddTran_myl19_7",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_8_myl19",
+    "Dimensions": [1,24,24,256],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_9_myl19",
+    "Dimensions": [1,24,24,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.1/Transpose_1 + /transformer/Reshape + /transformer/Transpose_first_transpose_output.1_myl19",
+    "Dimensions": [1,256,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddSqrtDivMulCastMulAddTran_0x4a76fc2d5b6049b0c4a20cbb61d740e4",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.1/LayerNormalization]\u001f[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.1/Transpose_1]\u001e[ONNX Layer: /transformer/Reshape]\u001e[ONNX Layer: /transformer/Transpose]"
+},{
+  "Name": "__mye89464_myl19_8",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "__myl_ReshTran_myl19_9",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.1/Transpose_1 + /transformer/Reshape + /transformer/Transpose_first_transpose_output.1_myl19",
+    "Dimensions": [1,256,24,24],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_12_myl19",
+    "Dimensions": [1,576,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshTran_0x163c1e6a4b4046d0396dc1641b59c477",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /backbone/backbone.0/projector/stages.0/stages.0.1/Transpose_1]\u001e[ONNX Layer: /transformer/Reshape]\u001e[ONNX Layer: /transformer/Transpose]"
+},{
+  "Name": "__myl_AndNotCastSlicSlicAddSlicAddSlicAddGtrNotNotReshSele_myl19_10",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_12_myl19",
+    "Dimensions": [1,576,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/transformer/enc_output.0/Add_output_0.1_14_myl19",
+    "Dimensions": [1,576,256],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_13_myl19",
+    "Dimensions": [1,576,1],
+    "Format/Datatype": "Bool"
+  }],
+  "TacticName": "__myl_AndNotCastSlicSlicAddSlicAddSlicAddGtrNotNotReshSele_0xda9b92716086f72bdde409e2a4f05d56",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/And]\u001f[ONNX Layer: /transformer/Less]\u001f[ONNX Layer: /transformer/Reshape_1]\u001f[ONNX Layer: /transformer/Concat_2]\u001f[ONNX Layer: /transformer/Div]\u001f[ONNX Layer: /transformer/Add]\u001f[ONNX Layer: /transformer/Unsqueeze_2]\u001f[ONNX Layer: /transformer/Concat_1]\u001f[ONNX Layer: /transformer/Unsqueeze_1]\u001f[ONNX Layer: /transformer/Expand]\u001f[ONNX Layer: /transformer/Unsqueeze]\u001f[ONNX Layer: /transformer/Expand_1]\u001f[ONNX Layer: /transformer/Greater]\u001f[ONNX Layer: /transformer/Not]\u001f[ONNX Layer: /transformer/Cast]\u001f[ONNX Layer: /transformer/ReduceSum]\u001f[ONNX Layer: /transformer/Not_1]\u001f[ONNX Layer: /transformer/Greater_1]\u001f[ONNX Layer: /transformer/Not_2]\u001f[ONNX Layer: /transformer/Where_1]"
+},{
+  "Name": "/transformer/enc_output.0/MatMul_myl19_11",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/transformer/enc_output.0/Add_output_0.1_14_myl19",
+    "Dimensions": [1,576,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_15_myl19",
+    "Dimensions": [1,576,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize160x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/enc_output.0/MatMul]\u001f[ONNX Layer: /transformer/enc_output.0/Add]"
+},{
+  "Name": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl19_12",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_15_myl19",
+    "Dimensions": [1,576,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/transformer/enc_out_class_embed.0/Add_output_0.1_16_myl19",
+    "Dimensions": [1,576,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x017141b19ce784784d2addc9d0aa8215",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/enc_output_norm.0/LayerNormalization]"
+},{
+  "Name": "/transformer/enc_out_class_embed.0/MatMul_myl19_13",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/transformer/enc_out_class_embed.0/Add_output_0.1_16_myl19",
+    "Dimensions": [1,576,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_17_myl19",
+    "Dimensions": [1,576,91],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize128x64x64_stage3_warpsize2x2x1_tensor16x8x16_aligna2_alignc2",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/enc_out_class_embed.0/MatMul]\u001f[ONNX Layer: /transformer/enc_out_class_embed.0/Add]"
+},{
+  "Name": "__myl_MaxrResh_myl19_14",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_17_myl19",
+    "Dimensions": [1,576,91],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_18_myl19",
+    "Dimensions": [1,576],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_MaxrResh_0xe975b7e8cbefe9ac58cd5a186b9cfee3",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/ReduceMax]"
+},{
+  "Name": "__myl_Topk_myl19_15",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_18_myl19",
+    "Dimensions": [1,576],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/transformer/TopK_output_0.1_myl19",
+    "Dimensions": [1,300],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_20_myl19",
+    "Dimensions": [1,300],
+    "Format/Datatype": "Int32"
+  }],
+  "TacticName": "__myl_Topk_0x612a857e959121f4ba1df388c9ccb495",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/TopK]"
+},{
+  "Name": "__myl_CastReshCastReplGathReshCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl19_16",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_15_myl19",
+    "Dimensions": [1,576,256],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_20_myl19",
+    "Dimensions": [1,300],
+    "Format/Datatype": "Int32"
+  }],
+  "Outputs": [
+  {
+    "Name": "/transformer/enc_output_norm.0_1/LayerNormalization_normalizationBiased.1_myl19",
+    "Dimensions": [300,256],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_22_myl19",
+    "Dimensions": [1,300,1],
+    "Format/Datatype": "Int32"
+  }],
+  "TacticName": "__myl_CastReshCastReplGathReshCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x40cf6671648ecbe3d34029fae295a49b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/Unsqueeze_3]\u001f[ONNX Layer: /transformer/enc_output_norm.0_1/LayerNormalization]\u001f[ONNX Layer: /transformer/GatherElements]\u001f[ONNX Layer: /transformer/Expand_2]"
+},{
+  "Name": "/transformer/enc_out_bbox_embed.0/layers.0/MatMul_myl19_17",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/transformer/enc_output_norm.0_1/LayerNormalization_normalizationBiased.1_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/transformer/enc_out_bbox_embed.0/Relu_1_output_0.1_23_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize96x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/enc_out_bbox_embed.0/layers.0/MatMul]\u001f[ONNX Layer: /transformer/enc_out_bbox_embed.0/Relu]\u001f[ONNX Layer: /transformer/enc_out_bbox_embed.0/layers.0/Add]"
+},{
+  "Name": "/transformer/enc_out_bbox_embed.0/layers.1/MatMul_myl19_18",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/transformer/enc_out_bbox_embed.0/Relu_1_output_0.1_23_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye88605_24_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize96x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/enc_out_bbox_embed.0/layers.1/MatMul]\u001f[ONNX Layer: /transformer/enc_out_bbox_embed.0/Relu_1]\u001f[ONNX Layer: /transformer/enc_out_bbox_embed.0/layers.1/Add]"
+},{
+  "Name": "__mye87868+__mye87880_myl19_19",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "__mye88605_24_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye88605_myl19",
+    "Dimensions": [2,300,2],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x64x64_stage3_warpsize2x2x1_tensor16x8x16_aligna4_alignc4",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/enc_out_bbox_embed.0/layers.2/MatMul]\u001f[ONNX Layer: /transformer/enc_out_bbox_embed.0/layers.2/Add]"
+},{
+  "Name": "__myl_SeleReplGathSlicSlicExpMulMulAddConcSlicSlicMulMulAddConcSlicSlicSlicSlicSlicSlic_myl19_20",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_22_myl19",
+    "Dimensions": [1,300,1],
+    "Format/Datatype": "Int32"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_13_myl19",
+    "Dimensions": [1,576,1],
+    "Format/Datatype": "Bool"
+  },
+  {
+    "Name": "__mye88605_myl19",
+    "Dimensions": [1,300,2],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye88605_myl19",
+    "Dimensions": [1,300,2],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_32_myl19",
+    "Dimensions": [1,300,4],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_31_myl19",
+    "Dimensions": [1,300,2],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_30_myl19",
+    "Dimensions": [1,300,2],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_29_myl19",
+    "Dimensions": [1,300,1],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_28_myl19",
+    "Dimensions": [1,300,1],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_27_myl19",
+    "Dimensions": [1,300,1],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_26_myl19",
+    "Dimensions": [1,300,1],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SeleReplGathSlicSlicExpMulMulAddConcSlicSlicMulMulAddConcSlicSlicSlicSlicSlicSlic_0xf4e998a1c78909ba60b12f599188c5a8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/Exp]\u001f[ONNX Layer: /transformer/Mul_3]\u001f[ONNX Layer: /transformer/Mul_7]\u001f[ONNX Layer: /transformer/Exp_1]\u001f[ONNX Layer: /transformer/Slice_9]\u001f[ONNX Layer: /transformer/Slice_5]\u001f[ONNX Layer: /transformer/Expand_5]\u001f[ONNX Layer: /transformer/decoder/Gather_3]\u001f[ONNX Layer: /transformer/decoder/Gather_2]\u001f[ONNX Layer: /transformer/decoder/Gather_1]\u001f[ONNX Layer: /transformer/decoder/Gather]\u001f[ONNX Layer: /Slice_1]\u001f[ONNX Layer: /Slice_2]\u001f[ONNX Layer: /transformer/Concat_4]\u001f[ONNX Layer: /transformer/Mul_6]\u001f[ONNX Layer: /transformer/Slice_6]\u001f[ONNX Layer: /transformer/Add_2]\u001f[ONNX Layer: /transformer/Slice_7]\u001f[ONNX Layer: /transformer/Slice_8]\u001f[ONNX Layer: /transformer/Concat_3]\u001f[ONNX Layer: /transformer/Mul_2]\u001f[ONNX Layer: /transformer/Add_1]\u001f[ONNX Layer: /transformer/Slice_2]\u001f[ONNX Layer: /transformer/Slice_3]\u001f[ONNX Layer: /transformer/Where]\u001f[ONNX Layer: /transformer/Reshape_1]\u001f[ONNX Layer: /transformer/Concat_2]\u001f[ONNX Layer: /transformer/Div]\u001f[ONNX Layer: /transformer/Add]\u001f[ONNX Layer: /transformer/Unsqueeze_2]\u001f[ONNX Layer: /transformer/Concat_1]\u001f[ONNX Layer: /transformer/Unsqueeze_1]\u001f[ONNX Layer: /transformer/Expand]\u001f[ONNX Layer: /transformer/Unsqueeze]\u001f[ONNX Layer: /transformer/Expand_1]\u001f[ONNX Layer: /transformer/GatherElements_1]\u001f[ONNX Layer: /transformer/Expand_3]"
+},{
+  "Name": "__myl_ReshReshReshReshMulReshMulReshMulReshMulReshMulSlicCosReshSlicSinReshConcReshMulSlicCosReshEtc_myl19_21",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_29_myl19",
+    "Dimensions": [1,300,1],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_28_myl19",
+    "Dimensions": [1,300,1],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_27_myl19",
+    "Dimensions": [1,300,1],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_26_myl19",
+    "Dimensions": [1,300,1],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/transformer/decoder/ref_point_head/Relu_output_0.1_33_myl19",
+    "Dimensions": [1,300,512],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshReshReshReshMulReshMulReshMulReshMulReshMulSlicCosReshSlicSinReshConcReshMulSlicCosReshEtc_0xda2b82990a9a6c394c20dd226fbf382c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/Gather_3]\u001f[ONNX Layer: /transformer/decoder/Mul_3]\u001f[ONNX Layer: /transformer/decoder/Unsqueeze_9]\u001f[ONNX Layer: /transformer/decoder/Gather_2]\u001f[ONNX Layer: /transformer/decoder/Mul_2]\u001f[ONNX Layer: /transformer/decoder/Unsqueeze_6]\u001f[ONNX Layer: /transformer/decoder/Unsqueeze_1]\u001f[ONNX Layer: /transformer/decoder/Cos_1]\u001f[ONNX Layer: /transformer/decoder/Unsqueeze_5]\u001f[ONNX Layer: /transformer/decoder/Sin_2]\u001f[ONNX Layer: /transformer/decoder/Unsqueeze_7]\u001f[ONNX Layer: /transformer/decoder/Div]\u001f[ONNX Layer: /transformer/decoder/Slice_2]\u001f[ONNX Layer: /transformer/decoder/Slice_1]\u001f[ONNX Layer: /transformer/decoder/Cos_2]\u001f[ONNX Layer: /transformer/decoder/Unsqueeze_8]\u001f[ONNX Layer: /transformer/decoder/Sin_3]\u001f[ONNX Layer: /transformer/decoder/Unsqueeze_10]\u001f[ONNX Layer: /transformer/decoder/Cos_3]\u001f[ONNX Layer: /transformer/decoder/Unsqueeze_11]\u001f[ONNX Layer: /transformer/decoder/Concat_4]\u001f[ONNX Layer: /transformer/decoder/Reshape_2]\u001f[ONNX Layer: /transformer/decoder/Concat_6]\u001f[ONNX Layer: /transformer/decoder/Reshape_3]\u001f[ONNX Layer: /transformer/decoder/Concat_8]\u001f[ONNX Layer: /transformer/decoder/Reshape]\u001f[ONNX Layer: /transformer/decoder/Concat]\u001f[ONNX Layer: /transformer/decoder/Reshape_1]\u001f[ONNX Layer: /transformer/decoder/Concat_2]\u001f[ONNX Layer: /transformer/decoder/Unsqueeze_2]\u001f[ONNX Layer: /transformer/decoder/Sin]\u001f[ONNX Layer: /transformer/decoder/Slice_10]\u001f[ONNX Layer: /transformer/decoder/Slice_11]\u001f[ONNX Layer: /transformer/decoder/Div_3]\u001f[ONNX Layer: /transformer/decoder/Unsqueeze_3]\u001f[ONNX Layer: /transformer/decoder/Cos]\u001f[ONNX Layer: /transformer/decoder/Unsqueeze_4]\u001f[ONNX Layer: /transformer/decoder/Sin_1]\u001f[ONNX Layer: /transformer/decoder/Slice_7]\u001f[ONNX Layer: /transformer/decoder/Slice_8]\u001f[ONNX Layer: /transformer/decoder/Div_2]\u001f[ONNX Layer: /transformer/decoder/Slice_4]\u001f[ONNX Layer: /transformer/decoder/Slice_5]\u001f[ONNX Layer: /transformer/decoder/Div_1]\u001f[ONNX Layer: /transformer/decoder/Mul_1]\u001f[ONNX Layer: /transformer/decoder/Gather_1]\u001f[ONNX Layer: /transformer/decoder/Unsqueeze]\u001f[ONNX Layer: /transformer/decoder/Mul]\u001f[ONNX Layer: /transformer/decoder/Gather]"
+},{
+  "Name": "/transformer/decoder/ref_point_head/layers.0/MatMul_myl19_22",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/transformer/decoder/ref_point_head/Relu_output_0.1_33_myl19",
+    "Dimensions": [1,300,512],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/transformer/decoder/ref_point_head/layers.1/Add_output_0.1_34_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize96x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/ref_point_head/layers.0/MatMul]\u001f[ONNX Layer: /transformer/decoder/ref_point_head/Relu]\u001f[ONNX Layer: /transformer/decoder/ref_point_head/layers.0/Add]"
+},{
+  "Name": "/transformer/decoder/ref_point_head/layers.1/MatMul_myl19_23",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/transformer/decoder/ref_point_head/layers.1/Add_output_0.1_34_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/transformer/decoder/ref_point_head/layers.1/Add_output_0.1_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize96x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/ref_point_head/layers.1/MatMul]\u001f[ONNX Layer: /transformer/decoder/ref_point_head/layers.1/Add]"
+},{
+  "Name": "__myl_Add_myl19_24",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/transformer/decoder/ref_point_head/layers.1/Add_output_0.1_myl19",
+    "Dimensions": [300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/transformer/decoder/layers.0/Add_output_0.1_myl19",
+    "Dimensions": [300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Add_0xbb711fa3978c84df2c9fee4b0cab3acc",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.0/Add]\u001f[ONNX Layer: /transformer/Expand_4]"
+},{
+  "Name": "/transformer/decoder/layers.0/self_attn/MatMul_1+/transformer/decoder/layers.0/self_attn/MatMul_myl19_25",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/transformer/decoder/layers.0/Add_output_0.1_myl19",
+    "Dimensions": [300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye88590_myl19",
+    "Dimensions": [2,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize160x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.0/self_attn/MatMul_1]\u001f[ONNX Layer: /transformer/decoder/layers.0/self_attn/Add_1]\u001f[ONNX Layer: /transformer/decoder/layers.0/self_attn/MatMul]\u001f[ONNX Layer: /transformer/decoder/layers.0/self_attn/Add]"
+},{
+  "Name": "__myl_TranReshTranReshMove_myl19_26",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye88590_myl19",
+    "Dimensions": [300,8,32],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye88857_38_myl19",
+    "Dimensions": [8,32,300],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_TranReshTranReshMove_0x74b00db57efcdef4e0e32a4111a44e3f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.0/self_attn/Reshape_1]\u001e[ONNX Layer: /transformer/decoder/layers.0/self_attn/Transpose_3]\u001f[ONNX Layer: /transformer/decoder/layers.0/self_attn/Reshape_4]\u001e[ONNX Layer: /transformer/decoder/layers.0/self_attn/Transpose_5]"
+},{
+  "Name": "/transformer/decoder/layers.0/self_attn/MatMul_2_myl19_27",
+  "LayerType": "gemm",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "/transformer/decoder/layers.0/self_attn/Add_2_output_0.1_myl19",
+    "Dimensions": [300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize96x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 2,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.0/self_attn/MatMul_2]\u001f[ONNX Layer: /transformer/decoder/layers.0/self_attn/Transpose_1]\u001f[ONNX Layer: /transformer/Expand_4]\u001f[ONNX Layer: /transformer/decoder/layers.0/self_attn/Add_2]"
+},{
+  "Name": "__mye89460_myl19_28",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 2,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "__mye89462_myl19_29",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "_gemm_mha_v2_myl19_30",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye88590_myl19",
+    "Dimensions": [8,300,32],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye88857_38_myl19",
+    "Dimensions": [8,32,300],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/transformer/decoder/layers.0/self_attn/Add_2_output_0.1_myl19",
+    "Dimensions": [8,300,32],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye88857_myl19",
+    "Dimensions": [8,300,32],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "_gemm_mha_v2_0x972d393015826c5c1b548c323be30de5",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.0/self_attn/MatMul_4]\u001f[ONNX Layer: /transformer/decoder/layers.0/self_attn/Softmax]\u001f[ONNX Layer: /transformer/decoder/layers.0/self_attn/MatMul_3]\u001f[ONNX Layer: /transformer/decoder/layers.0/self_attn/Mul]\u001f[ONNX Layer: /transformer/decoder/layers.0/self_attn/Sqrt_1]\u001f[ONNX Layer: /transformer/decoder/layers.0/self_attn/Cast_1]\u001f[ONNX Layer: /transformer/decoder/layers.0/self_attn/Div]\u001f[ONNX Layer: /transformer/decoder/layers.0/self_attn/Sqrt]\u001f[ONNX Layer: /transformer/decoder/layers.0/self_attn/Cast]\u001f[ONNX Layer: /transformer/decoder/layers.0/self_attn/Mul_1]\u001f[ONNX Layer: /transformer/decoder/layers.0/self_attn/Sqrt_2]"
+},{
+  "Name": "/transformer/decoder/layers.0/self_attn/Gemm_myl19_31",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "__mye88857_myl19",
+    "Dimensions": [300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/transformer/decoder/layers.0/self_attn/Gemm_output_0.1_myl19",
+    "Dimensions": [300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize96x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.0/self_attn/Gemm]"
+},{
+  "Name": "__myl_AddCastMeanSubMulMeanAddSqrtDivMulCastMulAddReshAdd_myl19_32",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/transformer/decoder/ref_point_head/layers.1/Add_output_0.1_myl19",
+    "Dimensions": [300,256],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/transformer/decoder/layers.0/self_attn/Gemm_output_0.1_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_42_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/transformer/decoder/layers.0/Add_2_output_0.1_myl19",
+    "Dimensions": [300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddCastMeanSubMulMeanAddSqrtDivMulCastMulAddReshAdd_0x88399a9d0107bda74f0c8807f8283b69",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.0/Add_1]\u001f[ONNX Layer: /transformer/Expand_4]\u001f[ONNX Layer: /transformer/decoder/layers.0/norm1/LayerNormalization]\u001f[ONNX Layer: /transformer/decoder/layers.0/Add_2]"
+},{
+  "Name": "/transformer/decoder/layers.0/cross_attn/sampling_offsets/MatMul+/transformer/decoder/layers.0/cross_attn/attention_weights/MatMul_myl19_33",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/transformer/decoder/layers.0/Add_2_output_0.1_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye88567_myl19",
+    "Dimensions": [1,300,96],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x128x32_stage5_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.0/cross_attn/sampling_offsets/MatMul]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/sampling_offsets/Add]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/attention_weights/MatMul]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/attention_weights/Add]"
+},{
+  "Name": "__mye89472_myl19_34",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 4,
+  "Metadata": ""
+},{
+  "Name": "__myl_ReshReplSlicSlicReshMulMulMulAddMulAddTranResh_myl19_35",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_32_myl19",
+    "Dimensions": [1,300,4],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye88567_myl19",
+    "Dimensions": [1,300,64],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_44_myl19",
+    "Dimensions": [16,300,2,2],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_46_myl19",
+    "Dimensions": [1,300,1,2,2],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_45_myl19",
+    "Dimensions": [1,300,1,2,2],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshReplSlicSlicReshMulMulMulAddMulAddTranResh_0x97a993a72c289354a58073b2a9538118",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Tile]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Slice_3]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Slice_2]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Transpose_1]\u001e[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Reshape_5]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Add]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Mul_3]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Sub]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Mul_1]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Mul_2]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Div]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Reshape_1]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Unsqueeze]"
+},{
+  "Name": "__mye89466_myl19_36",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "/transformer/decoder/layers.1/cross_attn/value_proj/MatMul+/transformer/decoder/layers.0/cross_attn/value_proj/MatMul_myl19_37",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/backbone/backbone.0/projector/stages.0/stages.0.1/Transpose_1 + /transformer/Reshape + /transformer/Transpose_first_transpose_output.1_myl19",
+    "Dimensions": [1,256,576],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye88619_myl19",
+    "Dimensions": [1,512,576],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "ampere_h16816gemm_128x128_ldg8_stages_32x5_nt_v1",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.1/cross_attn/value_proj/MatMul]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/value_proj/MatMul]"
+},{
+  "Name": "__mye89468_myl19_38",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 3,
+  "Metadata": ""
+},{
+  "Name": "__mye89470_myl19_39",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 3,
+  "Metadata": ""
+},{
+  "Name": "__myl_AddReshGridCast_myl19_40",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_44_myl19",
+    "Dimensions": [16,300,2,2],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye88619_myl19",
+    "Dimensions": [1,256,576],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_47_myl19",
+    "Dimensions": [16,16,300,2],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddReshGridCast_0xa87843a855288d4ed8dc63668a1f08ed",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.0/cross_attn/value_proj/Add]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Transpose]\u001e[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Reshape_3]\u001e[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Reshape_4]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/GridSample]"
+},{
+  "Name": "__mye89474_myl19_41",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 4,
+  "Metadata": ""
+},{
+  "Name": "__myl_ReshSlicSlicMaxSubExpSlicSlicAddDivMulTran_myl19_42",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye88567_myl19",
+    "Dimensions": [1,300,32],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_48_myl19",
+    "Dimensions": [1,16,300,2],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshSlicSlicMaxSubExpSlicSlicAddDivMulTran_0x2d2b6860fa5fb35c8d3464d3c40b9d2a",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Softmax]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Transpose_2]\u001e[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Reshape_6]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Reshape]"
+},{
+  "Name": "__mye89476_myl19_43",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 5,
+  "Metadata": ""
+},{
+  "Name": "__mye89478_myl19_44",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 5,
+  "Metadata": ""
+},{
+  "Name": "__myl_ReshMulTranSlic_myl19_45",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_47_myl19",
+    "Dimensions": [16,16,300,2],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_48_myl19",
+    "Dimensions": [1,16,300,2],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_50_myl19",
+    "Dimensions": [16,16,300,2],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_49_myl19",
+    "Dimensions": [16,16,300,1],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshMulTranSlic_0x2a9df9fa3fb9eabc9e70ead68db5f0de",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Transpose_2]\u001e[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Reshape_6]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/ReduceSum]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/Mul_4]"
+},{
+  "Name": "__myl_SlicAdd_myl19_46",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_49_myl19",
+    "Dimensions": [16,16,300,1],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_50_myl19",
+    "Dimensions": [16,16,300,2],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/transformer/decoder/layers.0/cross_attn/ReduceSum_output_0_unsqueezed0.1_myl19",
+    "Dimensions": [16,16,300,1],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SlicAdd_0x77dfa4c28d65292b9f3cc59b49dbef59",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.0/cross_attn/ReduceSum]"
+},{
+  "Name": "/transformer/decoder/layers.0/cross_attn/output_proj/MatMul_myl19_47",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/transformer/decoder/layers.0/cross_attn/ReduceSum_output_0_unsqueezed0.1_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_52_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nt_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_aligna4_alignc4",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.0/cross_attn/output_proj/MatMul]\u001f[ONNX Layer: /transformer/decoder/layers.0/cross_attn/output_proj/Add]"
+},{
+  "Name": "__myl_AddCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl19_48",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_42_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_52_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/transformer/decoder/layers.0/Relu_output_0.1_53_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0xa4deb5483aee644da51ccffb19ed0431",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.0/Add_3]\u001f[ONNX Layer: /transformer/decoder/layers.0/norm2/LayerNormalization]"
+},{
+  "Name": "/transformer/decoder/layers.0/linear1/MatMul_myl19_49",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/transformer/decoder/layers.0/Relu_output_0.1_53_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_54_myl19",
+    "Dimensions": [1,300,2048],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize160x128x32_stage3_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.0/linear1/MatMul]\u001f[ONNX Layer: /transformer/decoder/layers.0/Relu]\u001f[ONNX Layer: /transformer/decoder/layers.0/linear1/Add]"
+},{
+  "Name": "__myl_FcAddCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl19_50",
+  "LayerType": "fusion",
+  "Inputs": [
+  {
+    "Name": "/transformer/decoder/layers.0/Relu_output_0.1_53_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_54_myl19",
+    "Dimensions": [1,300,2048],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/transformer/decoder/layers.0/norm3/LayerNormalization_normalizationBiased.1_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x128x64_stage3_warpsize2x2x1_tensor16x8x16_by_fusion_tactic",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.0/linear2/MatMul]\u001f[ONNX Layer: /transformer/decoder/layers.0/linear2/Add]\u001f[ONNX Layer: /transformer/decoder/layers.0/Add_4]\u001f[ONNX Layer: /transformer/decoder/layers.0/norm3/LayerNormalization]"
+},{
+  "Name": "__mye89480_myl19_51",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 6,
+  "Metadata": ""
+},{
+  "Name": "__myl_Add_myl19_52",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/transformer/decoder/layers.0/norm3/LayerNormalization_normalizationBiased.1_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/transformer/decoder/ref_point_head/layers.1/Add_output_0.1_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/transformer/decoder/layers.1/Add_output_0.1_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Add_0x76c76f9b08d28b7e43341c6faa902e98",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.1/Add]"
+},{
+  "Name": "/transformer/decoder/layers.1/self_attn/MatMul_1+/transformer/decoder/layers.1/self_attn/MatMul_myl19_53",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/transformer/decoder/layers.1/Add_output_0.1_myl19",
+    "Dimensions": [300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye88546_myl19",
+    "Dimensions": [2,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize160x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.1/self_attn/MatMul_1]\u001f[ONNX Layer: /transformer/decoder/layers.1/self_attn/Add_1]\u001f[ONNX Layer: /transformer/decoder/layers.1/self_attn/MatMul]\u001f[ONNX Layer: /transformer/decoder/layers.1/self_attn/Add]"
+},{
+  "Name": "__myl_TranReshTranReshMove_myl19_54",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye88546_myl19",
+    "Dimensions": [300,8,32],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye88823_59_myl19",
+    "Dimensions": [8,32,300],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_TranReshTranReshMove_0x74b00db57efcdef4e0e32a4111a44e3f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.1/self_attn/Reshape_1]\u001e[ONNX Layer: /transformer/decoder/layers.1/self_attn/Transpose_3]\u001f[ONNX Layer: /transformer/decoder/layers.1/self_attn/Reshape_4]\u001e[ONNX Layer: /transformer/decoder/layers.1/self_attn/Transpose_5]"
+},{
+  "Name": "__mye89482_myl19_55",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 6,
+  "Metadata": ""
+},{
+  "Name": "/transformer/decoder/layers.1/self_attn/MatMul_2_myl19_56",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/transformer/decoder/layers.0/norm3/LayerNormalization_normalizationBiased.1_myl19",
+    "Dimensions": [300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/transformer/decoder/layers.1/self_attn/Add_2_output_0.1_myl19",
+    "Dimensions": [300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize96x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.1/self_attn/MatMul_2]\u001f[ONNX Layer: /transformer/decoder/layers.1/self_attn/Add_2]"
+},{
+  "Name": "__mye89484_myl19_57",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 7,
+  "Metadata": ""
+},{
+  "Name": "__mye89486_myl19_58",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 7,
+  "Metadata": ""
+},{
+  "Name": "_gemm_mha_v2_myl19_59",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye88546_myl19",
+    "Dimensions": [8,300,32],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye88823_59_myl19",
+    "Dimensions": [8,32,300],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/transformer/decoder/layers.1/self_attn/Add_2_output_0.1_myl19",
+    "Dimensions": [8,300,32],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye88823_myl19",
+    "Dimensions": [8,300,32],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "_gemm_mha_v2_0x972d393015826c5c1b548c323be30de5",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.1/self_attn/MatMul_4]\u001f[ONNX Layer: /transformer/decoder/layers.1/self_attn/Softmax]\u001f[ONNX Layer: /transformer/decoder/layers.1/self_attn/MatMul_3]\u001f[ONNX Layer: /transformer/decoder/layers.1/self_attn/Mul]\u001f[ONNX Layer: /transformer/decoder/layers.1/self_attn/Sqrt_1]\u001f[ONNX Layer: /transformer/decoder/layers.1/self_attn/Cast_1]\u001f[ONNX Layer: /transformer/decoder/layers.1/self_attn/Div]\u001f[ONNX Layer: /transformer/decoder/layers.1/self_attn/Sqrt]\u001f[ONNX Layer: /transformer/decoder/layers.1/self_attn/Cast]\u001f[ONNX Layer: /transformer/decoder/layers.1/self_attn/Mul_1]\u001f[ONNX Layer: /transformer/decoder/layers.1/self_attn/Sqrt_2]"
+},{
+  "Name": "/transformer/decoder/layers.1/self_attn/Gemm_myl19_60",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "__mye88823_myl19",
+    "Dimensions": [300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/transformer/decoder/layers.1/self_attn/Gemm_output_0.1_myl19",
+    "Dimensions": [300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize96x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.1/self_attn/Gemm]"
+},{
+  "Name": "__myl_AddCastMeanSubMulMeanAddSqrtDivMulCastMulAddReshAdd_myl19_61",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/transformer/decoder/ref_point_head/layers.1/Add_output_0.1_myl19",
+    "Dimensions": [300,256],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/transformer/decoder/layers.0/norm3/LayerNormalization_normalizationBiased.1_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/transformer/decoder/layers.1/self_attn/Gemm_output_0.1_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_63_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/transformer/decoder/layers.1/Add_2_output_0.1_myl19",
+    "Dimensions": [300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddCastMeanSubMulMeanAddSqrtDivMulCastMulAddReshAdd_0xa5643579801d28787799e26038f027bc",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.1/Add_1]\u001f[ONNX Layer: /transformer/decoder/layers.1/norm1/LayerNormalization]\u001f[ONNX Layer: /transformer/decoder/layers.1/Add_2]"
+},{
+  "Name": "/transformer/decoder/layers.1/cross_attn/sampling_offsets/MatMul+/transformer/decoder/layers.1/cross_attn/attention_weights/MatMul_myl19_62",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/transformer/decoder/layers.1/Add_2_output_0.1_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye88523_myl19",
+    "Dimensions": [1,300,96],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x128x32_stage5_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.1/cross_attn/sampling_offsets/MatMul]\u001f[ONNX Layer: /transformer/decoder/layers.1/cross_attn/sampling_offsets/Add]\u001f[ONNX Layer: /transformer/decoder/layers.1/cross_attn/attention_weights/MatMul]\u001f[ONNX Layer: /transformer/decoder/layers.1/cross_attn/attention_weights/Add]"
+},{
+  "Name": "__mye89488_myl19_63",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 8,
+  "Metadata": ""
+},{
+  "Name": "__myl_ReshMulMulMulAddMulAddTranResh_myl19_64",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye88523_myl19",
+    "Dimensions": [1,300,64],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_45_myl19",
+    "Dimensions": [1,300,1,2,2],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_46_myl19",
+    "Dimensions": [1,300,1,2,2],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_65_myl19",
+    "Dimensions": [16,300,2,2],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshMulMulMulAddMulAddTranResh_0x24b5ca59a85c0452fa7b21d55d448f3d",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.1/cross_attn/Transpose_1]\u001e[ONNX Layer: /transformer/decoder/layers.1/cross_attn/Reshape_4]\u001f[ONNX Layer: /transformer/decoder/layers.1/cross_attn/Add]\u001f[ONNX Layer: /transformer/decoder/layers.1/cross_attn/Mul_2]\u001f[ONNX Layer: /transformer/decoder/layers.1/cross_attn/Sub]\u001f[ONNX Layer: /transformer/decoder/layers.1/cross_attn/Mul]\u001f[ONNX Layer: /transformer/decoder/layers.1/cross_attn/Mul_1]\u001f[ONNX Layer: /transformer/decoder/layers.1/cross_attn/Div]\u001f[ONNX Layer: /transformer/decoder/layers.1/cross_attn/Reshape_1]"
+},{
+  "Name": "__myl_AddReshGridCast_myl19_65",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_65_myl19",
+    "Dimensions": [16,300,2,2],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye88619_myl19",
+    "Dimensions": [1,256,576],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_66_myl19",
+    "Dimensions": [16,16,300,2],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddReshGridCast_0xa87843a855288d4ed8dc63668a1f08ed",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.1/cross_attn/value_proj/Add]\u001f[ONNX Layer: /transformer/decoder/layers.1/cross_attn/Transpose]\u001e[ONNX Layer: /transformer/decoder/layers.1/cross_attn/Reshape_2]\u001e[ONNX Layer: /transformer/decoder/layers.1/cross_attn/Reshape_3]\u001f[ONNX Layer: /transformer/decoder/layers.1/cross_attn/GridSample]"
+},{
+  "Name": "__mye89490_myl19_66",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 8,
+  "Metadata": ""
+},{
+  "Name": "__myl_ReshSlicSlicMaxSubExpSlicSlicAddDivMulTran_myl19_67",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye88523_myl19",
+    "Dimensions": [1,300,32],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_67_myl19",
+    "Dimensions": [1,16,300,2],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshSlicSlicMaxSubExpSlicSlicAddDivMulTran_0x2d2b6860fa5fb35c8d3464d3c40b9d2a",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.1/cross_attn/Softmax]\u001f[ONNX Layer: /transformer/decoder/layers.1/cross_attn/Transpose_2]\u001e[ONNX Layer: /transformer/decoder/layers.1/cross_attn/Reshape_5]\u001f[ONNX Layer: /transformer/decoder/layers.1/cross_attn/Reshape]"
+},{
+  "Name": "__mye89492_myl19_68",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 9,
+  "Metadata": ""
+},{
+  "Name": "__mye89494_myl19_69",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 9,
+  "Metadata": ""
+},{
+  "Name": "__myl_ReshMulTranSlic_myl19_70",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_66_myl19",
+    "Dimensions": [16,16,300,2],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_67_myl19",
+    "Dimensions": [1,16,300,2],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_69_myl19",
+    "Dimensions": [16,16,300,2],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_68_myl19",
+    "Dimensions": [16,16,300,1],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshMulTranSlic_0x2a9df9fa3fb9eabc9e70ead68db5f0de",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.1/cross_attn/Transpose_2]\u001e[ONNX Layer: /transformer/decoder/layers.1/cross_attn/Reshape_5]\u001f[ONNX Layer: /transformer/decoder/layers.1/cross_attn/ReduceSum]\u001f[ONNX Layer: /transformer/decoder/layers.1/cross_attn/Mul_3]"
+},{
+  "Name": "__myl_SlicAdd_myl19_71",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_68_myl19",
+    "Dimensions": [16,16,300,1],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_69_myl19",
+    "Dimensions": [16,16,300,2],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/transformer/decoder/layers.1/cross_attn/ReduceSum_output_0_unsqueezed0.1_myl19",
+    "Dimensions": [16,16,300,1],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SlicAdd_0x77dfa4c28d65292b9f3cc59b49dbef59",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.1/cross_attn/ReduceSum]"
+},{
+  "Name": "/transformer/decoder/layers.1/cross_attn/output_proj/MatMul_myl19_72",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/transformer/decoder/layers.1/cross_attn/ReduceSum_output_0_unsqueezed0.1_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_71_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nt_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_aligna4_alignc4",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.1/cross_attn/output_proj/MatMul]\u001f[ONNX Layer: /transformer/decoder/layers.1/cross_attn/output_proj/Add]"
+},{
+  "Name": "__myl_AddCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl19_73",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_63_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_71_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/transformer/decoder/layers.1/Relu_output_0.1_72_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0xa4deb5483aee644da51ccffb19ed0431",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.1/Add_3]\u001f[ONNX Layer: /transformer/decoder/layers.1/norm2/LayerNormalization]"
+},{
+  "Name": "/transformer/decoder/layers.1/linear1/MatMul_myl19_74",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/transformer/decoder/layers.1/Relu_output_0.1_72_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/transformer/decoder/layers.1/linear2/Add_output_0.1_73_myl19",
+    "Dimensions": [1,300,2048],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize160x128x32_stage3_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.1/linear1/MatMul]\u001f[ONNX Layer: /transformer/decoder/layers.1/Relu]\u001f[ONNX Layer: /transformer/decoder/layers.1/linear1/Add]"
+},{
+  "Name": "/transformer/decoder/layers.1/linear2/MatMul_myl19_75",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/transformer/decoder/layers.1/linear2/Add_output_0.1_73_myl19",
+    "Dimensions": [1,300,2048],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_74_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "ampere_h16816gemm_128x128_ldg8_relu_stages_64x3_tn_v1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.1/linear2/MatMul]\u001f[ONNX Layer: /transformer/decoder/layers.1/linear2/Add]"
+},{
+  "Name": "__myl_AddCastMeanSubMulMeanAddSqrtDivMulCastMulAddCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_myl19_76",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/transformer/decoder/layers.1/Relu_output_0.1_72_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_74_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/bbox_embed/Relu_output_0.1_75_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_AddCastMeanSubMulMeanAddSqrtDivMulCastMulAddCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x70b15df9cc38dbaa4bbba33dd3a69efd",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /transformer/decoder/layers.1/Add_4]\u001f[ONNX Layer: /transformer/decoder/layers.1/norm3/LayerNormalization]\u001f[ONNX Layer: /transformer/decoder/norm/LayerNormalization]"
+},{
+  "Name": "__mye89496_myl19_77",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 10,
+  "Metadata": ""
+},{
+  "Name": "/bbox_embed/layers.0/MatMul_myl19_78",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/bbox_embed/Relu_output_0.1_75_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/bbox_embed/Relu_1_output_0.1_76_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize96x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /bbox_embed/layers.0/MatMul]\u001f[ONNX Layer: /bbox_embed/Relu]\u001f[ONNX Layer: /bbox_embed/layers.0/Add]"
+},{
+  "Name": "/bbox_embed/layers.1/MatMul_myl19_79",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/bbox_embed/Relu_1_output_0.1_76_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye88502_77_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize96x128x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /bbox_embed/layers.1/MatMul]\u001f[ONNX Layer: /bbox_embed/Relu_1]\u001f[ONNX Layer: /bbox_embed/layers.1/Add]"
+},{
+  "Name": "__mye87920+__mye87932_myl19_80",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "__mye88502_77_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye88502_myl19",
+    "Dimensions": [2,300,2],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x64x64_stage3_warpsize2x2x1_tensor16x8x16_aligna4_alignc4",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /bbox_embed/layers.2/MatMul]\u001f[ONNX Layer: /bbox_embed/layers.2/Add]"
+},{
+  "Name": "__myl_ExpMulMulAddConcCast_myl19_81",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye88502_myl19",
+    "Dimensions": [1,300,2],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_30_myl19",
+    "Dimensions": [1,300,2],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_31_myl19",
+    "Dimensions": [1,300,2],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye88502_myl19",
+    "Dimensions": [1,300,2],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_30_myl19",
+    "Dimensions": [1,300,2],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "dets",
+    "Dimensions": [1,300,4],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_ExpMulMulAddConcCast_0x819d89c6d8b0c1adabfa5196f28a9394",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /Mul]\u001f[ONNX Layer: /Add]\u001f[ONNX Layer: /Concat]\u001f[ONNX Layer: /Mul_1]\u001f[ONNX Layer: /Exp]"
+},{
+  "Name": "__mye89498_myl19_82",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 10,
+  "Metadata": ""
+},{
+  "Name": "/class_embed/MatMul_myl19_83",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/bbox_embed/Relu_output_0.1_75_myl19",
+    "Dimensions": [1,300,256],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_80_myl19",
+    "Dimensions": [1,300,91],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize64x32x64_stage5_warpsize2x2x1_tensor16x8x16_aligna2_alignc2",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /class_embed/MatMul]\u001f[ONNX Layer: /class_embed/Add]"
+},{
+  "Name": "__myl_Cast_myl19_84",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_80_myl19",
+    "Dimensions": [1,300,91],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "labels",
+    "Dimensions": [1,300,91],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0x21164c816e851035ec7b973ae922138c",
+  "StreamId": 1,
+  "Metadata": ""
+},{
+  "Name": "exit^bb^signal^1_myl19_85",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 12,
+  "Metadata": ""
+},{
+  "Name": "exit^bb^wait^1_myl19_86",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 12,
+  "Metadata": ""
+}],
+"Bindings": ["input"
+,"dets"
+,"labels"
+]}

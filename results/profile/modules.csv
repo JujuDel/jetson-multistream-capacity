@@ -1,0 +1,25 @@
+module,rfdetr-nano_b1_op17_fp16_trt10.16_n,rfdetr-nano_b1_op17_fp16_trt10.16_ms,rfdetr-nano_b1_op17_int8_trt10.16_n,rfdetr-nano_b1_op17_int8_trt10.16_ms
+backbone.dinov2.layer00,7,0.4034,9,0.3875
+backbone.dinov2.layer01,8,0.4129,10,0.4121
+backbone.dinov2.layer02,7,0.3856,10,0.4172
+backbone.dinov2.layer03,7,0.4572,13,0.4953
+backbone.dinov2.layer04,8,0.4342,10,0.4421
+backbone.dinov2.layer05,7,0.4021,10,0.429
+backbone.dinov2.layer06,7,0.4555,13,0.5057
+backbone.dinov2.layer07,8,0.4307,10,0.4285
+backbone.dinov2.layer08,7,0.3923,10,0.4343
+backbone.dinov2.layer09,7,0.4606,13,0.51
+backbone.dinov2.layer10,8,0.425,10,0.4235
+backbone.dinov2.layer11,7,0.4013,10,0.4166
+backbone.embeddings,2,0.237,5,0.345
+backbone.other,4,0.1313,16,0.476
+backbone.projector,28,0.6513,23,0.6548
+decoder.layer0,17,0.4894,17,0.4477
+decoder.layer1,19,0.545,16,0.3875
+decoder.other,3,0.0722,3,0.0766
+heads,4,0.1018,4,0.0784
+other,1,0.0081,2,0.021
+transformer.other,6,0.1044,4,0.0847
+two_stage.enc_out+query_selection,6,0.1516,7,0.1235
+unattributed (no ONNX metadata),31,0.1649,45,0.4335
+weights_qdq,0,0.0,2,0.0854

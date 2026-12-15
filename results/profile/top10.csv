@@ -1,0 +1,21 @@
+engine,rank,avg_ms,pct,layer_type,category,module,in_dtypes,out_dtypes,name
+rfdetr-nano_b1_op17_fp16_trt10.16,1,0.2044,2.65,CaskConvolution,conv,backbone.embeddings,FP16,FP16,/backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/projection/Conv
+rfdetr-nano_b1_op17_fp16_trt10.16,2,0.1186,1.54,fusion,myelin,backbone.dinov2.layer05,FP16,FP16,__myl_Fc_myl3_45
+rfdetr-nano_b1_op17_fp16_trt10.16,3,0.1179,1.53,fusion,myelin,backbone.dinov2.layer09,FP16,FP16,__myl_Fc_myl3_75
+rfdetr-nano_b1_op17_fp16_trt10.16,4,0.1175,1.52,fusion,myelin,backbone.dinov2.layer06,FP16,FP16,__myl_Fc_myl3_52
+rfdetr-nano_b1_op17_fp16_trt10.16,5,0.1172,1.52,fusion,myelin,backbone.dinov2.layer11,FP16,FP16,__myl_Fc_myl3_91
+rfdetr-nano_b1_op17_fp16_trt10.16,6,0.117,1.52,fusion,myelin,backbone.dinov2.layer10,FP16,FP16,__myl_Fc_myl3_84
+rfdetr-nano_b1_op17_fp16_trt10.16,7,0.1163,1.51,fusion,myelin,backbone.dinov2.layer03,FP16,FP16,__myl_Fc_myl3_29
+rfdetr-nano_b1_op17_fp16_trt10.16,8,0.1162,1.51,fusion,myelin,backbone.dinov2.layer02,FP16,FP16,__myl_Fc_myl3_22
+rfdetr-nano_b1_op17_fp16_trt10.16,9,0.1161,1.5,fusion,myelin,backbone.dinov2.layer04,FP16,FP16,__myl_Fc_myl3_38
+rfdetr-nano_b1_op17_fp16_trt10.16,10,0.1157,1.5,fusion,myelin,backbone.dinov2.layer00,FP16,FP16,__myl_Fc_myl3_6
+rfdetr-nano_b1_op17_int8_trt10.16,1,0.2205,2.59,CaskConvolution,conv,backbone.embeddings,INT8,FP16,backbone.0.encoder.encoder.embeddings.patch_embeddings.projection.weight + backbone.0.encoder.encoder.embeddings.patch_embeddings.projection
+rfdetr-nano_b1_op17_int8_trt10.16,2,0.178,2.09,Reformat,reformat_other,unattributed (no ONNX metadata),INT8,INT8,input_cast_to_fp16
+rfdetr-nano_b1_op17_int8_trt10.16,3,0.1218,1.43,gemm,myelin,backbone.dinov2.layer04,INT8,INT8,/backbone/backbone.0/encoder/encoder/encoder/layer.4/mlp/fc1/MatMul_myl4_52
+rfdetr-nano_b1_op17_int8_trt10.16,4,0.1181,1.39,gemm,myelin,backbone.dinov2.layer07,INT8,INT8,/backbone/backbone.0/encoder/encoder/encoder/layer.7/mlp/fc1/MatMul_myl4_85
+rfdetr-nano_b1_op17_int8_trt10.16,5,0.1165,1.37,gemm,myelin,backbone.dinov2.layer11,INT8,INT8,/backbone/backbone.0/encoder/encoder/encoder/layer.11/mlp/fc1/MatMul_myl4_128
+rfdetr-nano_b1_op17_int8_trt10.16,6,0.1163,1.37,gemm,myelin,backbone.dinov2.layer08,INT8,INT8,/backbone/backbone.0/encoder/encoder/encoder/layer.8/mlp/fc1/MatMul_myl4_95
+rfdetr-nano_b1_op17_int8_trt10.16,7,0.1162,1.36,gemm,myelin,backbone.dinov2.layer06,INT8,INT8,/backbone/backbone.0/encoder/encoder/encoder/layer.6/mlp/fc1/MatMul_myl4_75
+rfdetr-nano_b1_op17_int8_trt10.16,8,0.1159,1.36,gemm,myelin,backbone.dinov2.layer05,INT8,INT8,/backbone/backbone.0/encoder/encoder/encoder/layer.5/mlp/fc1/MatMul_myl4_62
+rfdetr-nano_b1_op17_int8_trt10.16,9,0.1159,1.36,gemm,myelin,backbone.dinov2.layer09,INT8,INT8,/backbone/backbone.0/encoder/encoder/encoder/layer.9/mlp/fc1/MatMul_myl4_108
+rfdetr-nano_b1_op17_int8_trt10.16,10,0.1147,1.35,gemm,myelin,backbone.dinov2.layer02,INT8,INT8,/backbone/backbone.0/encoder/encoder/encoder/layer.2/mlp/fc1/MatMul_myl4_29
