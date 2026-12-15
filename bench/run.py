@@ -1,6 +1,7 @@
 """Host-side benchmark orchestrator (stdlib only; run with the host python3 from the repo root).
 
 One invocation = one (engine, kind) configuration, N repetitions. Each repetition:
+  0. `docker ps` recorded; the rep is REFUSED if any container is running (e.g. one left behind by a killed tmux)
   1. host metadata snapshot (bench/sysinfo.py), nvpmodel mode asserted (never changed here); host activity (load
      average, top 10 processes by CPU and RSS, VS Code server / node-claude agent presence) at rep start and end
   2. tegrastats sampler started (host)
@@ -67,9 +68,23 @@ def check_clocks(expect: str, state: dict, when: str) -> None:
         raise SystemExit(f"jetson_clocks expected {expect} but inferred_active={active} at rep {when}: {state}")
 
 
+def check_no_container(when: str) -> dict:
+    """Refuse to measure while any container runs (killing a tmux session does NOT stop a container it launched).
+    Called before each rep, before the idle window: at that point none of ours may run either."""
+    ps = sysinfo.docker_ps()
+    if not ps["ok"]:
+        raise SystemExit(f"docker ps failed ({when}): {ps['error']}")
+    if ps["n_running"]:
+        lines = "; ".join(f"{c['id']} {c['image']} ({c['names']}, {c['status']})" for c in ps["containers"])
+        raise SystemExit(f"{ps['n_running']} container(s) running at {when}, refusing to measure: {lines}. "
+                         f"Stop them (docker stop <id>) if they are leftovers.")
+    return ps
+
+
 def run_rep(args, run_dir: Path, k: int, worker_extra: list[str]) -> dict:
     cool = wait_cool(args.cooldown_max_tj, args.cooldown_timeout_s)
     meta0 = sysinfo.host_metadata(REPO, IMAGE)
+    meta0["docker_ps"] = check_no_container(f"rep {k} start")
     meta0["host_activity"] = sysinfo.host_activity()  # before tegrastats/idle: background load at rep start
     if meta0["nvpmodel"]["mode"] != args.expect_mode:
         raise SystemExit(f"power mode is {meta0['nvpmodel']['mode']}, expected {args.expect_mode}: not changing it")
@@ -80,7 +95,8 @@ def run_rep(args, run_dir: Path, k: int, worker_extra: list[str]) -> dict:
         idle_a = time.time()
         time.sleep(args.idle_s)
         idle_b = time.time()
-        cmd = [str(REPO / "docker/run.sh"), "python3", WORKER[args.kind], "--engine", args.engine,
+        # relative docker/run.sh (cwd=REPO): no absolute path in the recorded command
+        cmd = ["./docker/run.sh", "python3", WORKER[args.kind], "--engine", args.engine,
                "--warmup-s", str(args.warmup_s), "--duration-s", str(args.duration_s),
                "--min-iters", str(args.min_iters), "--out", str(prefix.relative_to(REPO)), *worker_extra]
         t_launch = time.time()
@@ -97,7 +113,8 @@ def run_rep(args, run_dir: Path, k: int, worker_extra: list[str]) -> dict:
     win = (w["window_start_unix"], w["window_end_unix"])
     power = tegrastats.power_report(samples, (idle_a, idle_b), win, w["n_images"])
     meta1 = {"time_unix": time.time(), "temperatures_c": sysinfo.temperatures_c(), **sysinfo.clocks_snapshot(),
-             "nvpmodel": sysinfo.nvpmodel(), "host_activity": sysinfo.host_activity()}
+             "nvpmodel": sysinfo.nvpmodel(), "host_activity": sysinfo.host_activity(),
+             "docker_ps": sysinfo.docker_ps()}
     check_clocks(args.expect_clocks, meta1["jetson_clocks"], "end")
     checks = {
         "expect_clocks": args.expect_clocks,
@@ -153,6 +170,7 @@ def main() -> None:
     if mode != args.expect_mode:
         raise SystemExit(f"power mode is {mode}, expected {args.expect_mode}: not changing it")
     check_clocks(args.expect_clocks, sysinfo.clocks_snapshot()["jetson_clocks"], "launch")
+    check_no_container("launch")
     clk = {"on": "jc", "off": "dvfs", "any": "anyclk"}[args.expect_clocks]
     run_id = "_".join(x for x in (time.strftime("%Y%m%d-%H%M%S"), args.expect_mode, clk, eng["precision"],
                                   args.kind, args.tag) if x)

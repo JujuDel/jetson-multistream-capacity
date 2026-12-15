@@ -10,6 +10,7 @@ on the GPU devfreq and on every CPU policy. The inference rule is written into t
 from __future__ import annotations
 
 import glob
+import json
 import os
 import platform
 import re
@@ -112,8 +113,28 @@ def jetpack_version() -> str | None:
 
 def git_state(repo: Path) -> dict:
     _, head = _run(["git", "-C", str(repo), "rev-parse", "HEAD"])
-    _, dirty = _run(["git", "-C", str(repo), "status", "--porcelain", "--untracked-files=no"])
-    return {"head": head, "dirty_tracked_files": [l[3:] for l in dirty.splitlines() if l.strip()]}
+    try:  # not via _run: its .strip() would eat the leading status column of the first porcelain line
+        dirty = subprocess.run(["git", "-C", str(repo), "status", "--porcelain", "--untracked-files=no"],
+                               capture_output=True, text=True, timeout=10).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        dirty = ""
+    return {"head": head, "dirty_tracked_files": [l[3:] for l in dirty.splitlines() if len(l) > 3]}
+
+
+def docker_ps() -> dict:
+    """Running containers (image, name, status, age only: no command line, no mounts, no ports)."""
+    rc, txt = _run(["docker", "ps", "--no-trunc", "--format", "{{json .}}"])
+    if rc != 0:
+        return {"ok": False, "error": txt[:300], "containers": []}
+    rows = []
+    for line in txt.splitlines():
+        try:
+            c = json.loads(line)
+        except ValueError:
+            continue
+        rows.append({"id": c.get("ID", "")[:12], "image": c.get("Image"), "names": c.get("Names"),
+                     "status": c.get("Status"), "running_for": c.get("RunningFor")})
+    return {"ok": True, "n_running": len(rows), "containers": rows}
 
 
 def docker_image(image: str) -> dict:

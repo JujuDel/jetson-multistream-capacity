@@ -151,7 +151,7 @@
     "steady_end": 1797254444.4685004,
     "worker_exit": 1797254450.170552
   },
-  "worker_cmd": "/home/user/code/jetson-multistream-capacity/docker/run.sh python3 bench/worker_trtexec.py --engine data/engines/rfdetr-nano_b1_op17_fp32_trt10.16.engine --warmup-s 10 --duration-s 60 --min-iters 1000 --out results/bench/20261214-141902_25W_jc_fp32_trtexec/rep0",
+  "worker_cmd": "./docker/run.sh python3 bench/worker_trtexec.py --engine data/engines/rfdetr-nano_b1_op17_fp32_trt10.16.engine --warmup-s 10 --duration-s 60 --min-iters 1000 --out results/bench/20261214-141902_25W_jc_fp32_trtexec/rep0",
   "worker": {
     "kind": "trtexec_gpu_only",
     "definition": "GPU compute time of the engine only: CUDA graph launch, no H2D/D2H (--noDataTransfers), queries back to back (throughput regime, 1 execution context, batch 1).",

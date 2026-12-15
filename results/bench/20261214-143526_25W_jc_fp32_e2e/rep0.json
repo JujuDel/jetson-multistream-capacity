@@ -151,7 +151,7 @@
     "steady_end": 1797255437.8348975,
     "worker_exit": 1797255440.6898077
   },
-  "worker_cmd": "/home/user/code/jetson-multistream-capacity/docker/run.sh python3 bench/worker_e2e.py --engine data/engines/rfdetr-nano_b1_op17_fp32_trt10.16.engine --warmup-s 10 --duration-s 60 --min-iters 1000 --out results/bench/20261214-143526_25W_jc_fp32_e2e/rep0 --input-hw 1080x1920 --images data/coco/val2017_dl/val2017/*.jpg --limit 16",
+  "worker_cmd": "./docker/run.sh python3 bench/worker_e2e.py --engine data/engines/rfdetr-nano_b1_op17_fp32_trt10.16.engine --warmup-s 10 --duration-s 60 --min-iters 1000 --out results/bench/20261214-143526_25W_jc_fp32_e2e/rep0 --input-hw 1080x1920 --images data/coco/val2017_dl/val2017/*.jpg --limit 16",
   "worker": {
     "kind": "e2e",
     "definition": {
