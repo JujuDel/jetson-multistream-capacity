@@ -177,12 +177,83 @@ def container_metadata() -> dict:
     return info
 
 
+# --- host activity (background load that could disturb a measurement) -------------------------------------------
+VSCODE_MARKERS = (".vscode-server", "vscode-server")
+AGENT_COMMS = ("node", "claude")
+
+
+def _proc_snapshot() -> dict[int, dict]:
+    page = os.sysconf("SC_PAGE_SIZE")
+    out = {}
+    for d in glob.glob("/proc/[0-9]*"):
+        try:
+            pid = int(d.rsplit("/", 1)[1])
+            stat = Path(f"{d}/stat").read_text()
+            comm = stat[stat.index("(") + 1: stat.rindex(")")]
+            f = stat[stat.rindex(")") + 2:].split()
+            ticks = int(f[11]) + int(f[12])  # utime + stime
+            rss = int(Path(f"{d}/statm").read_text().split()[1]) * page
+            cmd = Path(f"{d}/cmdline").read_bytes().replace(b"\0", b" ").decode(errors="replace")
+        except (OSError, ValueError, IndexError):
+            continue
+        out[pid] = {"comm": comm, "ticks": ticks, "rss": rss, "cmd": cmd}
+    return out
+
+
+def _cpu_total_ticks() -> tuple[int, int]:
+    f = [int(x) for x in Path("/proc/stat").read_text().splitlines()[0].split()[1:]]
+    idle = f[3] + f[4]  # idle + iowait
+    return sum(f), idle
+
+
+def host_activity(sample_s: float = 1.0, top_n: int = 10) -> dict:
+    """Load average, top processes by CPU (measured over sample_s) and by RSS, VS Code server / agent presence.
+
+    Privacy: only process names (comm) are stored, never command lines (they may hold paths or secrets); command
+    lines are read only to detect markers. CPU % is per core (100 = one core busy) over the sample window.
+    """
+    hz = os.sysconf("SC_CLK_TCK")
+    t0, i0 = _cpu_total_ticks()
+    a = _proc_snapshot()
+    time.sleep(sample_s)
+    t1, i1 = _cpu_total_ticks()
+    b = _proc_snapshot()
+    procs = []
+    for pid, p in b.items():
+        cpu = 100.0 * (p["ticks"] - a[pid]["ticks"]) / hz / sample_s if pid in a else None
+        procs.append({"pid": pid, "comm": p["comm"], "cpu_pct": None if cpu is None else round(cpu, 1),
+                      "rss_mb": round(p["rss"] / 2**20, 1), "_cmd": p["cmd"]})
+
+    def group(pred) -> dict:
+        g = [p for p in procs if pred(p)]
+        return {"present": bool(g), "n_procs": len(g), "comms": sorted({p["comm"] for p in g}),
+                "cpu_pct": round(sum(p["cpu_pct"] or 0 for p in g), 1), "rss_mb": round(sum(p["rss_mb"] for p in g), 1)}
+
+    vscode = group(lambda p: any(m in p["_cmd"] for m in VSCODE_MARKERS))
+    agent = group(lambda p: p["comm"] in AGENT_COMMS or "claude" in p["_cmd"].split(" ")[0].lower())
+    clean = [{k: v for k, v in p.items() if k != "_cmd"} for p in procs]
+    la = Path("/proc/loadavg").read_text().split()
+    return {
+        "loadavg": {"1m": float(la[0]), "5m": float(la[1]), "15m": float(la[2]), "running_total": la[3]},
+        "cpu_busy_pct_all_cores": round(100.0 * (1 - (i1 - i0) / max(t1 - t0, 1)), 1),
+        "sample_s": sample_s,
+        "n_processes": len(procs),
+        "top_cpu": sorted(clean, key=lambda p: -(p["cpu_pct"] or 0))[:top_n],
+        "top_rss": sorted(clean, key=lambda p: -p["rss_mb"])[:top_n],
+        "vscode_server": vscode,
+        "agent_node_or_claude": agent,
+        "privacy": "process names only; command lines read for marker detection, not stored",
+    }
+
+
 if __name__ == "__main__":
     import json
     import sys
 
     if len(sys.argv) > 1 and sys.argv[1] == "--container":
         print(json.dumps(container_metadata(), indent=2))
+    elif len(sys.argv) > 1 and sys.argv[1] == "--activity":
+        print(json.dumps(host_activity(), indent=2))
     else:
         print(json.dumps(host_metadata(Path(__file__).resolve().parents[1], "jmc:r39.2-trt10.16-torch2.14.1"),
                          indent=2))

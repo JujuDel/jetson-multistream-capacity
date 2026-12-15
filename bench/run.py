@@ -1,7 +1,8 @@
 """Host-side benchmark orchestrator (stdlib only; run with the host python3 from the repo root).
 
 One invocation = one (engine, kind) configuration, N repetitions. Each repetition:
-  1. host metadata snapshot (bench/sysinfo.py), nvpmodel mode asserted (never changed here)
+  1. host metadata snapshot (bench/sysinfo.py), nvpmodel mode asserted (never changed here); host activity (load
+     average, top 10 processes by CPU and RSS, VS Code server / node-claude agent presence) at rep start and end
   2. tegrastats sampler started (host)
   3. IDLE window: nothing launched, --idle-s seconds
   4. worker launched in the container (docker/run.sh): bench/worker_trtexec.py or bench/worker_e2e.py; it warms up,
@@ -35,14 +36,14 @@ PRECISION_LABEL = {"fp32": "FP32 (TF32)", "fp16": "FP16", "int8": "INT8 (Q/DQ, r
 WORKER = {"trtexec": "bench/worker_trtexec.py", "e2e": "bench/worker_e2e.py"}
 
 
-def engine_record(engine: Path) -> dict:
-    rec_path = REPO / "results/engines" / f"{engine.stem}.json"
+def engine_record(engine: Path, rec_path: Path | None = None, label: str | None = None) -> dict:
+    rec_path = REPO / (rec_path or Path("results/engines") / f"{engine.stem}.json")
     rec = json.loads(rec_path.read_text())
     sha = hashlib.sha256((REPO / engine).read_bytes()).hexdigest()
     if sha != rec["engine_sha256"]:
         raise SystemExit(f"{engine}: sha256 {sha[:12]} != build record {rec['engine_sha256'][:12]} ({rec_path})")
     return {"record": str(rec_path.relative_to(REPO)), "precision": rec["precision"],
-            "label": PRECISION_LABEL[rec["precision"]], "engine_sha256": sha, "onnx": rec["onnx"],
+            "label": label or PRECISION_LABEL[rec["precision"]], "engine_sha256": sha, "onnx": rec["onnx"],
             "trtexec_version": rec["trtexec_version"]}
 
 
@@ -69,6 +70,7 @@ def check_clocks(expect: str, state: dict, when: str) -> None:
 def run_rep(args, run_dir: Path, k: int, worker_extra: list[str]) -> dict:
     cool = wait_cool(args.cooldown_max_tj, args.cooldown_timeout_s)
     meta0 = sysinfo.host_metadata(REPO, IMAGE)
+    meta0["host_activity"] = sysinfo.host_activity()  # before tegrastats/idle: background load at rep start
     if meta0["nvpmodel"]["mode"] != args.expect_mode:
         raise SystemExit(f"power mode is {meta0['nvpmodel']['mode']}, expected {args.expect_mode}: not changing it")
     check_clocks(args.expect_clocks, meta0["jetson_clocks"], "start")
@@ -95,7 +97,7 @@ def run_rep(args, run_dir: Path, k: int, worker_extra: list[str]) -> dict:
     win = (w["window_start_unix"], w["window_end_unix"])
     power = tegrastats.power_report(samples, (idle_a, idle_b), win, w["n_images"])
     meta1 = {"time_unix": time.time(), "temperatures_c": sysinfo.temperatures_c(), **sysinfo.clocks_snapshot(),
-             "nvpmodel": sysinfo.nvpmodel()}
+             "nvpmodel": sysinfo.nvpmodel(), "host_activity": sysinfo.host_activity()}
     check_clocks(args.expect_clocks, meta1["jetson_clocks"], "end")
     checks = {
         "expect_clocks": args.expect_clocks,
@@ -141,10 +143,12 @@ def main() -> None:
     ap.add_argument("--cooldown-max-tj", type=float, default=None, help="wait until tj <= this before each rep")
     ap.add_argument("--cooldown-timeout-s", type=float, default=600)
     ap.add_argument("--tag", default="", help="free suffix for the run id")
+    ap.add_argument("--engine-record", default=None, help="build record JSON (default results/engines/<stem>.json)")
+    ap.add_argument("--label", default=None, help="table label (default from the precision)")
     ap.add_argument("--out-root", default="results/bench")
     args, worker_extra = ap.parse_known_args()
 
-    eng = engine_record(Path(args.engine))
+    eng = engine_record(Path(args.engine), Path(args.engine_record) if args.engine_record else None, args.label)
     mode = sysinfo.nvpmodel()["mode"]
     if mode != args.expect_mode:
         raise SystemExit(f"power mode is {mode}, expected {args.expect_mode}: not changing it")

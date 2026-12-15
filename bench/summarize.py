@@ -40,7 +40,20 @@ def rep_row(run: dict, rep: dict) -> dict:
         "tj_max_C": rs["temp_max_C"]["tj_C"],
         "checks_ok": all(v for k, v in c.items() if isinstance(v, bool)),
         "jetson_clocks_inferred_active": rep["host_metadata_start"]["jetson_clocks"].get("inferred_active"),
+        **host_activity_cols(rep),
     }
+
+
+def host_activity_cols(rep: dict) -> dict:
+    """Load / VS Code / agent at rep start and end (empty for runs recorded before host activity existed)."""
+    out = {}
+    for when, meta in (("start", rep["host_metadata_start"]), ("end", rep["host_metadata_end"])):
+        a = meta.get("host_activity")
+        out[f"loadavg1_{when}"] = a["loadavg"]["1m"] if a else ""
+        out[f"cpu_busy_pct_{when}"] = a["cpu_busy_pct_all_cores"] if a else ""
+        out[f"vscode_server_{when}"] = a["vscode_server"]["present"] if a else ""
+        out[f"agent_{when}"] = a["agent_node_or_claude"]["present"] if a else ""
+    return out
 
 
 AGG = ["throughput_img_s", "lat_p50_ms", "lat_p90_ms", "lat_p99_ms", "VDD_IN_idle_mW", "VDD_IN_run_mW",

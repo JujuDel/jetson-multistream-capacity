@@ -1,0 +1,19 @@
+kind,precision,metric,reference,control,delta_pct,threshold_pct,verdict,reference_run,control_run
+trtexec,FP16,lat_p50_ms_median,6.371,6.383,0.19,2.0,ok,20261214-142429_25W_jc_fp16_trtexec,20261215-101628_25W_jc_fp16_trtexec_headless
+trtexec,FP16,lat_p99_ms_median,6.383,6.402,0.3,2.0,ok,20261214-142429_25W_jc_fp16_trtexec,20261215-101628_25W_jc_fp16_trtexec_headless
+trtexec,FP16,throughput_img_s_median,156.92,156.73,-0.12,2.0,ok,20261214-142429_25W_jc_fp16_trtexec,20261215-101628_25W_jc_fp16_trtexec_headless
+trtexec,FP16,VDD_IN_idle_mW_median,6581.0,6514.0,-1.02,2.0,ok,20261214-142429_25W_jc_fp16_trtexec,20261215-101628_25W_jc_fp16_trtexec_headless
+trtexec,FP16,VDD_IN_run_mW_median,18597.0,18478.0,-0.64,2.0,ok,20261214-142429_25W_jc_fp16_trtexec,20261215-101628_25W_jc_fp16_trtexec_headless
+trtexec,FP16,VDD_IN_mJ_per_img_total_median,118.51,117.9,-0.51,2.0,ok,20261214-142429_25W_jc_fp16_trtexec,20261215-101628_25W_jc_fp16_trtexec_headless
+trtexec,FP16,VDD_IN_mJ_per_img_incr_median,76.6,76.25,-0.46,2.0,ok,20261214-142429_25W_jc_fp16_trtexec,20261215-101628_25W_jc_fp16_trtexec_headless
+trtexec,FP16,tj_start_C_median,62.843,60.406,-3.88,2.0,info (temperature),20261214-142429_25W_jc_fp16_trtexec,20261215-101628_25W_jc_fp16_trtexec_headless
+trtexec,FP16,tj_end_C_median,66.656,65.031,-2.44,2.0,info (temperature),20261214-142429_25W_jc_fp16_trtexec,20261215-101628_25W_jc_fp16_trtexec_headless
+e2e,FP16,lat_p50_ms_median,11.798,11.751,-0.4,2.0,ok,20261214-144111_25W_jc_fp16_e2e,20261215-102204_25W_jc_fp16_e2e_headless
+e2e,FP16,lat_p99_ms_median,12.086,12.03,-0.46,2.0,ok,20261214-144111_25W_jc_fp16_e2e,20261215-102204_25W_jc_fp16_e2e_headless
+e2e,FP16,throughput_img_s_median,84.39,84.69,0.36,2.0,ok,20261214-144111_25W_jc_fp16_e2e,20261215-102204_25W_jc_fp16_e2e_headless
+e2e,FP16,VDD_IN_idle_mW_median,6552.0,6509.0,-0.66,2.0,ok,20261214-144111_25W_jc_fp16_e2e,20261215-102204_25W_jc_fp16_e2e_headless
+e2e,FP16,VDD_IN_run_mW_median,15464.0,15460.0,-0.03,2.0,ok,20261214-144111_25W_jc_fp16_e2e,20261215-102204_25W_jc_fp16_e2e_headless
+e2e,FP16,VDD_IN_mJ_per_img_total_median,183.23,182.54,-0.38,2.0,ok,20261214-144111_25W_jc_fp16_e2e,20261215-102204_25W_jc_fp16_e2e_headless
+e2e,FP16,VDD_IN_mJ_per_img_incr_median,105.62,105.67,0.05,2.0,ok,20261214-144111_25W_jc_fp16_e2e,20261215-102204_25W_jc_fp16_e2e_headless
+e2e,FP16,tj_start_C_median,59.75,58.656,-1.83,2.0,info (temperature),20261214-144111_25W_jc_fp16_e2e,20261215-102204_25W_jc_fp16_e2e_headless
+e2e,FP16,tj_end_C_median,62.843,61.75,-1.74,2.0,info (temperature),20261214-144111_25W_jc_fp16_e2e,20261215-102204_25W_jc_fp16_e2e_headless
