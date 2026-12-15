@@ -82,6 +82,8 @@ The main matrix ran with an IDE and a coding agent connected; an FP16 control ru
 within 1.02 % of it on every gated metric (threshold 2 %, full table in
 Appendix A).
 
+[H] The container image was later rebuilt from the same pinned base and lock file (the main-matrix image `a299c7d6644d` is no longer available; all 109 pinned package versions of the lock file match the rebuilt image, `results/env/image_lock_check.json`). Pending: an FP16 control run on the rebuilt image.
+
 ## 3. Table v1 (25 W, jetson_clocks on, batch 1)
 
 | Precision | GPU-only p50 (ms) | GPU-only p99 (ms) | GPU-only img/s | GPU-only mJ/img (VDD_IN) | E2E p50 (ms) | E2E p99 (ms) | E2E img/s | E2E mJ/img total (VDD_IN) | AP eval (%) | AP deploy (%) |
@@ -284,6 +286,7 @@ Incremental energy (run minus idle) is secondary, because it depends on what "id
 - No sustained regime: each measurement window lasts 60 s and the junction temperature at the end of a window
   reaches at most 67.7 °C (median over repetitions, main matrix). Thermal throttling over minutes is not
   covered; v2 adds a 10-minute run.
+- Image rebuilt from the same pinned base and lock file after the main matrix; control run on the rebuilt image pending.
 - E2E input = COCO images resized to 1080x1920, not camera frames; decode excluded.
 - tegrastats rails: VDD_CPU_GPU_CV is one rail (no separate GPU rail on this board).
   [H] The INA3221 reading is representative of the ~100 ms between samples.
@@ -330,8 +333,8 @@ tmux -L jmc new -d -s step5 'scripts/step5_single_stream.sh 2>&1 | tee logs/step
 # 6. INT8 diagnosis: per-layer profile, ablation A/B, bisection C/D (jetson_clocks on)
 tmux -L jmc new -d -s ablation 'scripts/int8_ablation.sh'
 tmux -L jmc new -d -s bisect 'scripts/int8_bisect.sh'
-# 7. control without IDE (over plain SSH), preprocessing micro-benchmark, note
-scripts/control_headless.sh
+# 7. control without IDE (over plain SSH; "rebuilt": same control on a rebuilt image), micro-benchmark, note
+scripts/control_headless.sh            # or: scripts/control_headless.sh rebuilt
 ./docker/run.sh python3 bench/preprocess_variants.py --engine data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine \
     --images 'data/coco/val2017_dl/val2017/*.jpg' --limit 16 --input-hw 1080x1920
 python3 docs/render_v1.py
@@ -373,3 +376,7 @@ within 2 %; temperatures are informative only.
 | e2e | VDD_IN_mJ_per_img_incr_median | 105.62 | 105.67 | 0.05 | ok |
 | e2e | tj_start_C_median | 59.75 | 58.66 | -1.83 | info (temperature) |
 | e2e | tj_end_C_median | 62.84 | 61.75 | -1.74 | info (temperature) |
+
+Control on the rebuilt image (FP16, over plain SSH, jetson_clocks on, same protocol):
+
+*Pending: `scripts/control_headless.sh rebuilt`.*

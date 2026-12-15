@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import time
@@ -32,7 +33,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 from bench import sysinfo, tegrastats  # noqa: E402
 
-IMAGE = "jmc:r39.2-trt10.16-torch2.14.1"
+IMAGE = "jmc:r39.2-trt10.16-torch2.14.1"  # measurement tag; smoke tests build jmc:smoke-* (scripts/smoke_clone.sh)
 PRECISION_LABEL = {"fp32": "FP32 (TF32)", "fp16": "FP16", "int8": "INT8 (Q/DQ, rest FP16)"}
 WORKER = {"trtexec": "bench/worker_trtexec.py", "e2e": "bench/worker_e2e.py"}
 
@@ -81,9 +82,18 @@ def check_no_container(when: str) -> dict:
     return ps
 
 
+def check_image_env() -> None:
+    """docker/run.sh honours JMC_IMAGE (smoke tests); measurements always use the measurement tag."""
+    if os.environ.get("JMC_IMAGE", IMAGE) != IMAGE:
+        raise SystemExit(f"JMC_IMAGE={os.environ['JMC_IMAGE']} set: measurements use {IMAGE} only (unset JMC_IMAGE)")
+
+
 def run_rep(args, run_dir: Path, k: int, worker_extra: list[str]) -> dict:
     cool = wait_cool(args.cooldown_max_tj, args.cooldown_timeout_s)
     meta0 = sysinfo.host_metadata(REPO, IMAGE)
+    check_image_env()
+    if meta0["docker_image"]["id"] is None:
+        raise SystemExit(f"image {IMAGE} not found")
     meta0["docker_ps"] = check_no_container(f"rep {k} start")
     meta0["host_activity"] = sysinfo.host_activity()  # before tegrastats/idle: background load at rep start
     if meta0["nvpmodel"]["mode"] != args.expect_mode:
@@ -114,7 +124,7 @@ def run_rep(args, run_dir: Path, k: int, worker_extra: list[str]) -> dict:
     power = tegrastats.power_report(samples, (idle_a, idle_b), win, w["n_images"])
     meta1 = {"time_unix": time.time(), "temperatures_c": sysinfo.temperatures_c(), **sysinfo.clocks_snapshot(),
              "nvpmodel": sysinfo.nvpmodel(), "host_activity": sysinfo.host_activity(),
-             "docker_ps": sysinfo.docker_ps()}
+             "docker_ps": sysinfo.docker_ps(), "docker_image": sysinfo.docker_image(IMAGE)}
     check_clocks(args.expect_clocks, meta1["jetson_clocks"], "end")
     checks = {
         "expect_clocks": args.expect_clocks,
@@ -124,6 +134,7 @@ def run_rep(args, run_dir: Path, k: int, worker_extra: list[str]) -> dict:
         "steady_window_ge_required": w["window_s"] >= args.duration_s,
         "n_images_ge_min_iters": w["n_images"] >= args.min_iters,
         "power_mode_unchanged": meta1["nvpmodel"]["mode"] == args.expect_mode,
+        "image_id_unchanged": meta1["docker_image"]["id"] == meta0["docker_image"]["id"],
         "no_oc_events_in_window": not any(power["run_stats"].get("oc_event_cnt_delta", {}).values()),
         "gpu_freq_constant_in_window": (power["run_stats"]["gpu_hz"]["min"] == power["run_stats"]["gpu_hz"]["max"]),
         "tegrastats_max_gap_s": power["run_stats"]["sample_period_s"]["max"],
@@ -170,6 +181,7 @@ def main() -> None:
     if mode != args.expect_mode:
         raise SystemExit(f"power mode is {mode}, expected {args.expect_mode}: not changing it")
     check_clocks(args.expect_clocks, sysinfo.clocks_snapshot()["jetson_clocks"], "launch")
+    check_image_env()
     check_no_container("launch")
     clk = {"on": "jc", "off": "dvfs", "any": "anyclk"}[args.expect_clocks]
     run_id = "_".join(x for x in (time.strftime("%Y%m%d-%H%M%S"), args.expect_mode, clk, eng["precision"],

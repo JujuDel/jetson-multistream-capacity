@@ -1,0 +1,16 @@
+{
+  "time_iso": "2026-12-15T19:59:05+0100",
+  "image": {
+    "name": "jmc:r39.2-trt10.16-torch2.14.1",
+    "id": "sha256:cb2c35c477e3b0ad2864f7fc0292f81ccfe7bacba698eeade998de6bb55e3560",
+    "repo_digests": [
+      "jmc@sha256:cb2c35c477e3b0ad2864f7fc0292f81ccfe7bacba698eeade998de6bb55e3560"
+    ],
+    "created": "2026-12-15T18:19:27.917069817+01:00"
+  },
+  "base_image_file": "jc1576fix:r39.2.tegra-aarch64-cu132-24.04-cudastack_standard sha256:e5242fd87675171f5cfb9d056b9477e039e18bd4e8a05190b509e0741ac90cac",
+  "n_pinned_in_lock": 109,
+  "n_installed": 109,
+  "mismatches": [],
+  "all_pins_match": true
+}

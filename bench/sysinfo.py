@@ -138,8 +138,13 @@ def docker_ps() -> dict:
 
 
 def docker_image(image: str) -> dict:
-    rc, txt = _run(["docker", "image", "inspect", "-f", "{{.Id}}", image])
-    return {"name": image, "id": txt if rc == 0 else None}
+    """Identity of the image a tag points to NOW: id (= manifest digest with the containerd image store),
+    repo digests, creation time. A rebuild that moves the tag changes the id."""
+    rc, txt = _run(["docker", "image", "inspect", "-f", "{{json .Id}}|{{json .RepoDigests}}|{{json .Created}}", image])
+    if rc != 0:
+        return {"name": image, "id": None, "repo_digests": None, "created": None}
+    i, d, c = (json.loads(x) for x in txt.split("|", 2))
+    return {"name": image, "id": i, "repo_digests": d, "created": c}
 
 
 def clocks_snapshot() -> dict:

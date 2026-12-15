@@ -27,7 +27,7 @@ def bench_row(csv_path: Path, precision_label: str, kind: str = "trtexec", clock
         return None
     rows = [r for r in csv.DictReader(open(csv_path))
             if r["precision"] == precision_label and r["kind"] == kind and r["clocks"] == clocks
-            and not r["run_id"].endswith("_headless")]  # step-5 reference runs, not the control runs
+            and not r["run_id"].endswith(("_headless", "_rebuilt"))]  # step-5 reference runs, not the control runs
     return rows[-1] if rows else None
 
 

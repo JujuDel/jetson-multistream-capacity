@@ -128,7 +128,8 @@ def stacked_svg(rows: list[tuple[str, dict]], path: Path) -> None:
 
 def main() -> None:
     runs = rcsv("results/bench/summary.csv")
-    step5 = [r for r in runs if not r["run_id"].endswith("_headless")]
+    CONTROL_SUFFIXES = ("_headless", "_rebuilt")  # control runs, not part of the main matrix
+    step5 = [r for r in runs if not r["run_id"].endswith(CONTROL_SUFFIXES)]
 
     def run(prec: str, kind: str, clocks: str = "jc") -> dict:
         m = [r for r in step5 if r["precision"] == prec and r["kind"] == kind and r["clocks"] == clocks]
@@ -273,6 +274,45 @@ def main() -> None:
                               r["verdict"]] for r in ctl])
     V.update(control_max_abs_pct=f(max(abs(float(r["delta_pct"])) for r in gated)),
              control_threshold_pct=f(float(gated[0]["threshold_pct"]), 0))
+
+    # --- control on the rebuilt image (same pinned base + lock file); pending until the run exists ---
+    main_img = rjson(f"results/bench/{run('FP16', 'e2e')['run_id']}/rep0.json")["host_metadata_start"]["docker_image"]["id"]
+    lk = rjson("results/env/image_lock_check.json")
+    lock_txt = (f"all {lk['n_pinned_in_lock']} pinned package versions of the lock file match the rebuilt image"
+                if lk["all_pins_match"] else f"{len(lk['mismatches'])} of {lk['n_pinned_in_lock']} pins differ")
+    V["main_image_id"] = main_img.split(":")[-1][:12]
+    rb = REPO / "results/bench/control_rebuilt_vs_main.csv"
+    if rb.exists():
+        ctl_rb = rcsv(str(rb.relative_to(REPO)))
+        g_rb = [r for r in ctl_rb if r["verdict"] in ("ok", "EXCEEDS")]
+        rb_imgs = {rjson(f"results/bench/{r['control_run']}/rep{k}.json")["host_metadata_start"]["docker_image"]["id"]
+                   for r in ctl_rb for k in range(3)}
+        if len(rb_imgs) != 1 or main_img in rb_imgs:
+            raise SystemExit(f"rebuilt-image control: expected one image id different from {main_img}, got {rb_imgs}")
+        rb_max = f(max(abs(float(r["delta_pct"])) for r in g_rb))
+        n_exc = sum(r["verdict"] == "EXCEEDS" for r in g_rb)
+        V["rebuilt_image_id"] = rb_imgs.pop().split(":")[-1][:12]
+        V["rebuilt_control_sentence"] = (
+            f"[M] The container image was later rebuilt from the same pinned base and lock file (id "
+            f"`{V['rebuilt_image_id']}` vs `{V['main_image_id']}` for the main matrix; {lock_txt}, "
+            f"`results/env/image_lock_check.json`). An FP16 control run on the rebuilt image, same protocol, stays within {rb_max} % of the "
+            f"main matrix on every gated metric" + (f" ({n_exc} metric(s) above the threshold)" if n_exc else "")
+            + f" (threshold {f(float(g_rb[0]['threshold_pct']), 0)} %, Appendix A).")
+        V["rebuilt_limit_sentence"] = (
+            f"- Image rebuilt from the same pinned base and lock file after the main matrix; control run on the rebuilt "
+            f"image within {rb_max} % of the main matrix (2.4).")
+        T["control_rebuilt"] = md_table(["Kind", "Metric", "Main matrix", "Rebuilt image", "delta (%)", "verdict (2 %)"],
+                                        [[r["kind"], r["metric"], f(r["reference"]), f(r["control"]), f(r["delta_pct"]),
+                                          r["verdict"]] for r in ctl_rb])
+    else:
+        V["rebuilt_image_id"] = "n/a"
+        V["rebuilt_control_sentence"] = (
+            f"[H] The container image was later rebuilt from the same pinned base and lock file (the main-matrix image "
+            f"`{V['main_image_id']}` is no longer available; {lock_txt}, `results/env/image_lock_check.json`). "
+            f"Pending: an FP16 control run on the rebuilt image.")
+        V["rebuilt_limit_sentence"] = ("- Image rebuilt from the same pinned base and lock file after the main matrix; "
+                                       "control run on the rebuilt image pending.")
+        T["control_rebuilt"] = "*Pending: `scripts/control_headless.sh rebuilt`.*"
 
     # --- INT8 profile ---
     pr = rcsv("results/profile/fp16_vs_int8.csv")

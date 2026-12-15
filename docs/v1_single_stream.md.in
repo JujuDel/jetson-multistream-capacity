@@ -80,6 +80,8 @@ The main matrix ran with an IDE and a coding agent connected; an FP16 control ru
 within {{control_max_abs_pct}} % of it on every gated metric (threshold {{control_threshold_pct}} %, full table in
 Appendix A).
 
+{{rebuilt_control_sentence}}
+
 ## 3. Table v1 (25 W, jetson_clocks on, batch 1)
 
 {{table:v1}}
@@ -226,6 +228,7 @@ Incremental energy (run minus idle) is secondary, because it depends on what "id
 - No sustained regime: each measurement window lasts 60 s and the junction temperature at the end of a window
   reaches at most {{tj_end_max_c}} °C (median over repetitions, main matrix). Thermal throttling over minutes is not
   covered; v2 adds a 10-minute run.
+{{rebuilt_limit_sentence}}
 - E2E input = COCO images resized to {{e2e_input}}, not camera frames; decode excluded.
 - tegrastats rails: VDD_CPU_GPU_CV is one rail (no separate GPU rail on this board).
   [H] The INA3221 reading is representative of the ~100 ms between samples.
@@ -272,8 +275,8 @@ tmux -L jmc new -d -s step5 'scripts/step5_single_stream.sh 2>&1 | tee logs/step
 # 6. INT8 diagnosis: per-layer profile, ablation A/B, bisection C/D (jetson_clocks on)
 tmux -L jmc new -d -s ablation 'scripts/int8_ablation.sh'
 tmux -L jmc new -d -s bisect 'scripts/int8_bisect.sh'
-# 7. control without IDE (over plain SSH), preprocessing micro-benchmark, note
-scripts/control_headless.sh
+# 7. control without IDE (over plain SSH; "rebuilt": same control on a rebuilt image), micro-benchmark, note
+scripts/control_headless.sh            # or: scripts/control_headless.sh rebuilt
 ./docker/run.sh python3 bench/preprocess_variants.py --engine data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine \
     --images 'data/coco/val2017_dl/val2017/*.jpg' --limit 16 --input-hw 1080x1920
 python3 docs/render_v1.py
@@ -296,3 +299,7 @@ FP16, same protocol as the main matrix, over plain SSH with no IDE or coding age
 within {{control_threshold_pct}} %; temperatures are informative only.
 
 {{table:control}}
+
+Control on the rebuilt image (FP16, over plain SSH, jetson_clocks on, same protocol):
+
+{{table:control_rebuilt}}

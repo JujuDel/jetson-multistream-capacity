@@ -8,11 +8,12 @@ if [ "$(id -u)" -eq 0 ]; then
   echo "docker/run.sh: refusing to run as root (files in the repo would be root-owned)" >&2
   exit 1
 fi
+IMAGE="${JMC_IMAGE:-jmc:r39.2-trt10.16-torch2.14.1}"  # JMC_IMAGE: smoke tests only (bench/run.py refuses it)
 rc=0
 docker run --rm --runtime nvidia --ipc=host --user "$(id -u):$(id -g)" \
   -v "$REPO":/workspace -w /workspace \
   -e HOME=/workspace/data/home \
-  jmc:r39.2-trt10.16-torch2.14.1 "$@" || rc=$?
+  "$IMAGE" "$@" || rc=$?
 # Post-run guard: nothing in the repo may belong to another user.
 foreign="$(find "$REPO" ! -user "$(id -u)" -print -quit 2>/dev/null || true)"
 if [ -n "$foreign" ]; then
