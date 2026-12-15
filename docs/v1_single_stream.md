@@ -2,11 +2,24 @@
 
 # RF-DETR Nano on Jetson Orin Nano Super — v1: one stream, measured
 
-*Status: v1 skeleton (single stream). Every number below is rendered from `results/` by `docs/render_v1.py`.*
+*Status: v1, single stream. Every number below is rendered from `results/` by `docs/render_v1.py`.*
 
 Each claim is tagged:
 **[M]** measured (a results file holds the number), **[D]** deduced from measurements (the reasoning is given),
 **[H]** hypothesis (not verified yet; how to verify is stated).
+
+## TL;DR
+
+- [M] **FP16 is the default precision.** Same accuracy as FP32 (-0.03 AP pts) at
+  2.45x lower GPU latency (1.84x end to end).
+- [M] **INT8 post-training quantization loses at batch 1.** INT8 (Q/DQ, rest FP16) costs
+  -4.60 AP pts vs FP16 and is 5.8 % slower end to end; no partial-quantization
+  variant tried here is faster than FP16 (section 4.2).
+- [D] **trtexec overestimates single-stream throughput by x1.86** (FP16:
+  156.9 img/s GPU-only vs 84.4 img/s end to end).
+- [M] **38.1 % of a frame's end-to-end time is spent outside inference** (FP16, stage timers
+  inside the pipeline): preprocessing 2.40 ms, postprocessing 1.20 ms, host copy
+  0.73 ms (section 4.3).
 
 ## Headline: where one frame's time goes
 
@@ -60,35 +73,14 @@ inferred from sysfs: GPU and CPU min = max frequency). Comparison rows at defaul
   repetitions.
 - Power: tegrastats every ~100 ms on the host, joined to the steady-state window on a shared clock.
   mJ/image total = VDD_IN energy / images; incremental = (run mean - idle mean) x window / images.
-- Accuracy: COCO val2017 bbox AP (5000 images, pycocotools) with two preprocessings (section 4.4).
+- Accuracy: COCO val2017 bbox AP (5000 images, pycocotools) with two preprocessings (section 4.5).
   FP32 cross-check against Roboflow's published 48.4 AP: gap 0.02 pts (gate 0.5).
 
 ### 2.4 Control without IDE [M]
 
-The step-5 matrix ran with VS Code and a coding agent connected. An FP16 control run over plain SSH, without them,
-stays within 1.02 % of step 5 on every gated metric (threshold 2 %).
-Host activity (load, top processes, IDE/agent presence) is recorded per repetition from now on.
-
-| Kind | Metric | Step 5 | Headless | delta (%) | verdict (2 %) |
-|---|---|---|---|---|---|
-| trtexec | lat_p50_ms_median | 6.37 | 6.38 | 0.19 | ok |
-| trtexec | lat_p99_ms_median | 6.38 | 6.40 | 0.30 | ok |
-| trtexec | throughput_img_s_median | 156.92 | 156.73 | -0.12 | ok |
-| trtexec | VDD_IN_idle_mW_median | 6581.00 | 6514.00 | -1.02 | ok |
-| trtexec | VDD_IN_run_mW_median | 18597.00 | 18478.00 | -0.64 | ok |
-| trtexec | VDD_IN_mJ_per_img_total_median | 118.51 | 117.90 | -0.51 | ok |
-| trtexec | VDD_IN_mJ_per_img_incr_median | 76.60 | 76.25 | -0.46 | ok |
-| trtexec | tj_start_C_median | 62.84 | 60.41 | -3.88 | info (temperature) |
-| trtexec | tj_end_C_median | 66.66 | 65.03 | -2.44 | info (temperature) |
-| e2e | lat_p50_ms_median | 11.80 | 11.75 | -0.40 | ok |
-| e2e | lat_p99_ms_median | 12.09 | 12.03 | -0.46 | ok |
-| e2e | throughput_img_s_median | 84.39 | 84.69 | 0.36 | ok |
-| e2e | VDD_IN_idle_mW_median | 6552.00 | 6509.00 | -0.66 | ok |
-| e2e | VDD_IN_run_mW_median | 15464.00 | 15460.00 | -0.03 | ok |
-| e2e | VDD_IN_mJ_per_img_total_median | 183.23 | 182.54 | -0.38 | ok |
-| e2e | VDD_IN_mJ_per_img_incr_median | 105.62 | 105.67 | 0.05 | ok |
-| e2e | tj_start_C_median | 59.75 | 58.66 | -1.83 | info (temperature) |
-| e2e | tj_end_C_median | 62.84 | 61.75 | -1.74 | info (temperature) |
+The main matrix ran with an IDE and a coding agent connected; an FP16 control run over plain SSH without them stays
+within 1.02 % of it on every gated metric (threshold 2 %, full table in
+Appendix A).
 
 ## 3. Table v1 (25 W, jetson_clocks on, batch 1)
 
@@ -158,7 +150,7 @@ Accuracy recovery attempts (same calibration set; variants A, B, C, D):
 - [M] No variant is faster than FP16 GPU-only (6.371 ms): C 6.930 ms, D 6.672 ms,
   with 42 and 10 INT8 boundary layers respectively.
 - [H] Recovering accuracy would need per-layer sensitivity analysis (or QAT); at batch 1 it would not buy latency
-  anyway (4.2). Proposal (owner to decide): revisit INT8 only if batch N changes the latency picture (v2).
+  anyway (4.2). Whether to revisit INT8 if batch N changes the latency picture (v2) is left to a later decision.
 
 ### 4.3 Where end-to-end time goes: two definitions
 
@@ -181,7 +173,45 @@ Two different "outside inference" shares, both valid, answering different questi
 - [D] Consequence for v2: N-stream capacity cannot be extrapolated from trtexec throughput; the CPU
   postprocessing and the preprocessing compete with other streams.
 
-### 4.4 Evaluation vs deployment preprocessing
+### 4.4 What the preprocessing stage does
+
+The `pre` stage is timed with CUDA events on the pipeline's stream, from the host-to-device copy to the engine input
+being filled (`bench/worker_e2e.py`, `Pipeline.preprocess_gpu`). For one 1080x1920 frame, in order:
+
+1. H2D copy of the uint8 HWC frame (6.2 MB) from the pinned staging buffer;
+2. uint8 -> float32 and division by 255 at full resolution (24.9 MB of float32 written, then read back);
+3. bilinear resize to 384x384, no antialias;
+4. ImageNet normalization `(x - mean) / std` (two elementwise ops);
+5. copy into the TensorRT input buffer.
+
+- [M] This is 6 CUDA kernels and one H2D memcpy per frame (torch.profiler); the H2D copy takes
+  about 0.26 ms of it in a profiled run (`results/preprocess/variants.json`).
+- [D] The 2.40 ms are a property of this implementation (PyTorch eager, one kernel per operation,
+  full-resolution float intermediates), not of the model.
+- [M] Micro-benchmark of the same span, same inputs, three variants interleaved (3000 calls each,
+  jetson_clocks on, asserted at start and end):
+
+| Variant | Order of operations | CUDA kernels / frame | p50 (ms) | p99 (ms) | vs current (%) | max abs diff vs current |
+|---|---|---|---|---|---|---|
+| current | H2D; uint8->float32 /255 at input resolution; resize 384 bilinear no antialias; (x-mean)/std; copy into engine input (= main matrix) | 6 | 2.09 | 2.13 | 0.0 | 0.0e+00 |
+| float_resize | H2D; uint8->float32 at input resolution; resize 384; fused affine into engine input (mathematically identical to current) | 3 | 1.44 | 1.48 | -30.9 | 9.5e-07 |
+| uint8_resize | H2D; resize 384 on uint8 (rounded to uint8); uint8->float32 at 384x384; fused affine into engine input (not identical: rounding) | 6 | 1.56 | 1.60 | -25.2 | 8.8e-03 |
+
+- [M] Resizing before normalizing, with the scaling and normalization fused into one affine kernel that writes the
+  engine input (`float_resize`, same maths, max difference 1e-06), takes 1.44 ms instead of
+  2.09 ms (-31 %) with 3 kernels instead of 6.
+- [M] Resizing the uint8 tensor first (`uint8_resize`) is also faster (1.56 ms, -25 %) but less
+  so: torchvision's CUDA bilinear resize converts uint8 to float internally and rounds back
+  (6 kernels), and the rounding changes the input (max difference 0.0088 after
+  normalization).
+- [D] The micro-benchmark runs without inference between calls, so its absolute times differ from the in-pipeline
+  stage (2.09 vs 2.40 ms); compare variants within the table only.
+- [H] Levers for v2/v3, to be measured end to end: the `float_resize` order in the pipeline; a single fused kernel
+  (uint8 HWC in, normalized 384x384 CHW float out) or the VIC hardware scaler for the resize; zero-copy input
+  (CPU and GPU share DRAM on Jetson: a mapped pinned or unified-memory buffer removes the host copy,
+  0.73 ms, and the H2D part of `pre`).
+
+### 4.5 Evaluation vs deployment preprocessing
 
 | Precision | AP eval preprocessing (%) | AP deploy preprocessing (%) | deploy - eval (pts) |
 |---|---|---|---|
@@ -194,7 +224,7 @@ Two different "outside inference" shares, both valid, answering different questi
   protocol (FP16).
 - [D] Published accuracy is not exactly the accuracy of a `predict()`-style deployment; report both.
 
-### 4.5 Energy per image
+### 4.6 Energy per image
 
 Total energy per image (VDD_IN, whole module) is the primary figure:
 
@@ -219,10 +249,10 @@ Incremental energy (run minus idle) is secondary, because it depends on what "id
 
 - [M] Idle VDD_IN changes by -16.8 % between jetson_clocks and default DVFS, so incremental
   mJ/image moves by 10.9 % while total moves by -0.8 %.
-- [M] Why idle differs: see 4.6 (EMC pinning).
+- [M] Why idle differs: see 4.7 (EMC pinning).
 - [D] Use total mJ/image to compare configurations; use incremental only with the idle definition stated.
 
-### 4.6 jetson_clocks is not needed for one stream
+### 4.7 jetson_clocks is not needed for one stream
 
 | Precision | Metric | jetson_clocks | default DVFS | delta (%) |
 |---|---|---|---|---|
@@ -241,16 +271,19 @@ Incremental energy (run minus idle) is secondary, because it depends on what "id
 
 - [M] FP16 E2E p50 changes by 0.4 % at default DVFS.
 - [M] At default DVFS in 25 W the GPU governor is already `performance`: the GPU ran at
-  918-918 MHz during the window. EMC idles at 2133 MHz and
+  918 MHz (min = max) during the window. EMC idles at 2133 MHz and
   rises to 3199 MHz (mean) under load; jetson_clocks keeps it at 3199 MHz even idle.
 - [D] jetson_clocks changes little for one stream in 25 W because the GPU is already at its maximum; the idle-power
-  difference comes mostly from EMC pinning, which is why incremental energy is the fragile figure (4.5).
+  difference comes mostly from EMC pinning, which is why incremental energy is the fragile figure (4.6).
 - [H] Holds for one stream; under N streams with CPU-bound stages, CPU frequency pinning may matter (v2).
 
 ## 5. Limits
 
 - One stream, one image in flight, batch 1: no pipelining, no concurrency (v2).
-- 25 W only; 15 W and MAXN_SUPER not measured yet (power-mode changes need a reboot and the owner's OK).
+- 25 W only; 15 W and MAXN_SUPER not measured yet (power-mode changes need a reboot).
+- No sustained regime: each measurement window lasts 60 s and the junction temperature at the end of a window
+  reaches at most 67.7 °C (median over repetitions, main matrix). Thermal throttling over minutes is not
+  covered; v2 adds a 10-minute run.
 - E2E input = COCO images resized to 1080x1920, not camera frames; decode excluded.
 - tegrastats rails: VDD_CPU_GPU_CV is one rail (no separate GPU rail on this board).
   [H] The INA3221 reading is representative of the ~100 ms between samples.
@@ -263,5 +296,80 @@ Incremental energy (run minus idle) is secondary, because it depends on what "id
 - Non-inference share under N streams: CPU postprocessing and GPU preprocessing contention; CUDA graph in the
   E2E path; GPU postprocessing.
 - N-stream capacity under the SLO (15 fps/camera, p99 < 100 ms), with decode (NVDEC) in the loop.
-- Power modes 15 W and MAXN_SUPER (with the owner's OK).
+- Power modes 15 W and MAXN_SUPER.
+- Sustained regime: one 10-minute run per configuration retained (latency drift, temperature, throttling).
 - One comparison row with the host TensorRT 11.4.
+
+## 7. How to reproduce
+
+Requires a Jetson Orin Nano Super with JetPack 7.2.2 and Docker with the NVIDIA runtime. Every container runs through
+`docker/run.sh` (as the calling user, never root); long jobs belong in tmux with a log. The scripts never change the
+power mode or clocks: they wait for `sudo jetson_clocks` / `sudo jetson_clocks --restore` and assert the state.
+
+```bash
+# 1. image (base pinned in docker/BASE_IMAGE; Python packages pinned in docker/requirements.lock.txt)
+docker/build.sh
+# 2. data. The COCO bucket rate-limits (HTTP 503 "SlowDown"): -f so an error page is never saved as the file.
+COCO=http://images.cocodataset.org
+mkdir -p data/coco/val2017_dl data/samples
+curl -fL --retry 5 --retry-delay 15 -o data/coco/annotations_trainval2017.zip $COCO/annotations/annotations_trainval2017.zip
+unzip -q data/coco/annotations_trainval2017.zip -d data/coco                # -> data/coco/annotations/
+curl -fL --retry 5 --retry-delay 15 -o data/coco/val2017_dl/val2017.zip $COCO/zips/val2017.zip
+unzip -q data/coco/val2017_dl/val2017.zip -d data/coco/val2017_dl          # -> data/coco/val2017_dl/val2017/
+curl -fL --retry 5 --retry-delay 15 -o data/samples/000000039769.jpg $COCO/val2017/000000039769.jpg  # export trace input
+# 3. ONNX export (sha256 must equal onnx_sha256 in results/export/rfdetr-nano_b1_op17.json)
+./docker/run.sh python3 export/export_onnx.py
+# 4. INT8: the 500 calibration images listed with their sha256 in results/calib/*.csv (seeded sample of COCO
+#    train2017), fetched one by one and verified (no full train2017 download); then preprocessing, Q/DQ, engines
+python3 export/fetch_calib.py
+./docker/run.sh python3 export/prepare_calib.py      # same seeded sample; images already in place
+./docker/run.sh python3 export/quantize_int8.py
+export/build_engines.sh
+# 5. main matrix + mAP + default-DVFS rows (prompts for sudo jetson_clocks, then --restore)
+tmux -L jmc new -d -s step5 'scripts/step5_single_stream.sh 2>&1 | tee logs/step5.log'
+# 6. INT8 diagnosis: per-layer profile, ablation A/B, bisection C/D (jetson_clocks on)
+tmux -L jmc new -d -s ablation 'scripts/int8_ablation.sh'
+tmux -L jmc new -d -s bisect 'scripts/int8_bisect.sh'
+# 7. control without IDE (over plain SSH), preprocessing micro-benchmark, note
+scripts/control_headless.sh
+./docker/run.sh python3 bench/preprocess_variants.py --engine data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine \
+    --images 'data/coco/val2017_dl/val2017/*.jpg' --limit 16 --input-hw 1080x1920
+python3 docs/render_v1.py
+```
+
+Durations observed on this board (wall time, from the result files and tracked logs; downloads and the image
+build not timed): engine builds 6 min; main matrix 33 min with jetson_clocks plus
+12 min at default DVFS; mAP 37 min for 6 evaluations (5000 images each, container
+start included, `results/bench/step5_single_stream.log`); INT8 ablation 71 min; bisection 67 min; control 11 min;
+preprocessing micro-benchmark 23 s of timed calls.
+
+## 8. How this was built
+
+Code written with Claude Code under my direction. I framed the question, chose the protocol and the methods, reviewed
+the results and every design decision, and can defend every number in this note.
+
+## Appendix A. Control run without IDE
+
+FP16, same protocol as the main matrix, over plain SSH with no IDE or coding agent connected. Gated metrics must stay
+within 2 %; temperatures are informative only.
+
+| Kind | Metric | Main matrix | Headless | delta (%) | verdict (2 %) |
+|---|---|---|---|---|---|
+| trtexec | lat_p50_ms_median | 6.37 | 6.38 | 0.19 | ok |
+| trtexec | lat_p99_ms_median | 6.38 | 6.40 | 0.30 | ok |
+| trtexec | throughput_img_s_median | 156.92 | 156.73 | -0.12 | ok |
+| trtexec | VDD_IN_idle_mW_median | 6581.00 | 6514.00 | -1.02 | ok |
+| trtexec | VDD_IN_run_mW_median | 18597.00 | 18478.00 | -0.64 | ok |
+| trtexec | VDD_IN_mJ_per_img_total_median | 118.51 | 117.90 | -0.51 | ok |
+| trtexec | VDD_IN_mJ_per_img_incr_median | 76.60 | 76.25 | -0.46 | ok |
+| trtexec | tj_start_C_median | 62.84 | 60.41 | -3.88 | info (temperature) |
+| trtexec | tj_end_C_median | 66.66 | 65.03 | -2.44 | info (temperature) |
+| e2e | lat_p50_ms_median | 11.80 | 11.75 | -0.40 | ok |
+| e2e | lat_p99_ms_median | 12.09 | 12.03 | -0.46 | ok |
+| e2e | throughput_img_s_median | 84.39 | 84.69 | 0.36 | ok |
+| e2e | VDD_IN_idle_mW_median | 6552.00 | 6509.00 | -0.66 | ok |
+| e2e | VDD_IN_run_mW_median | 15464.00 | 15460.00 | -0.03 | ok |
+| e2e | VDD_IN_mJ_per_img_total_median | 183.23 | 182.54 | -0.38 | ok |
+| e2e | VDD_IN_mJ_per_img_incr_median | 105.62 | 105.67 | 0.05 | ok |
+| e2e | tj_start_C_median | 59.75 | 58.66 | -1.83 | info (temperature) |
+| e2e | tj_end_C_median | 62.84 | 61.75 | -1.74 | info (temperature) |

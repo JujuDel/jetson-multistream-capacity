@@ -1,0 +1,224 @@
+{
+  "what": "GPU preprocessing stage (same span as worker_e2e 'pre'): H2D uint8 copy -> engine input filled",
+  "variants": {
+    "current": "H2D; uint8->float32 /255 at input resolution; resize 384 bilinear no antialias; (x-mean)/std; copy into engine input (= main matrix)",
+    "float_resize": "H2D; uint8->float32 at input resolution; resize 384; fused affine into engine input (mathematically identical to current)",
+    "uint8_resize": "H2D; resize 384 on uint8 (rounded to uint8); uint8->float32 at 384x384; fused affine into engine input (not identical: rounding)"
+  },
+  "input_hw": [
+    1080,
+    1920
+  ],
+  "n_images": 16,
+  "iters_per_variant": 3000,
+  "warmup_per_variant": 300,
+  "duration_s": 22.9,
+  "latency_ms": {
+    "current": {
+      "n": 3000,
+      "mean": 2.0920730879306793,
+      "std": 0.01223076504745783,
+      "min": 2.059743881225586,
+      "max": 2.1663999557495117,
+      "p50": 2.0900800228118896,
+      "p90": 2.1085119247436523,
+      "p99": 2.1276807022094726
+    },
+    "float_resize": {
+      "n": 3000,
+      "mean": 1.4464623160362244,
+      "std": 0.011763299335604105,
+      "min": 1.4124159812927246,
+      "max": 1.5243200063705444,
+      "p50": 1.4444160461425781,
+      "p90": 1.462499237060547,
+      "p99": 1.480162878036499
+    },
+    "uint8_resize": {
+      "n": 3000,
+      "mean": 1.5652579521338146,
+      "std": 0.012676416843199914,
+      "min": 1.5355199575424194,
+      "max": 1.866976022720337,
+      "p50": 1.5632959604263306,
+      "p90": 1.5804512262344361,
+      "p99": 1.5991043663024902
+    }
+  },
+  "max_abs_diff_vs_current": {
+    "current": 0.0,
+    "float_resize": 9.5367431640625e-07,
+    "uint8_resize": 0.00875401496887207
+  },
+  "cuda_ops": {
+    "current": {
+      "kernels_per_call": 6.0,
+      "memcpy_per_call": 1.0,
+      "kernel_names": [
+        "void at::native::(anonymous namespace)::upsample_bilinear2d_out_frame<float, float>(int, float, float, bool, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, long>, at::detail::IndexBoundsCheck<4ul, long>, float const, 4ul, torch::headeronly::DefaultPtrTraits, long>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float, 3ul, torch::headeronly::DefaultPtrTraits, long>, at::detail::IndexBoundsCheck<4ul, long>, float, 4ul, torch::headeronly::DefaultPtrTraits, long>)",
+        "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::DivFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::DivFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::DivFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::DivFunctor<float> > const&)::{lambda(int)#1})",
+        "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1})",
+        "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1} const&)::{lambda(int)#1})",
+        "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "void at::native::vectorized_elementwise_kernel<4, at::native::BUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 2ul>, false>(int, at::native::BUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 2ul>)"
+      ],
+      "memcpy_names": [
+        "Memcpy HtoD (Pinned -> Device)"
+      ],
+      "h2d_us_per_call": 255.4677500000007,
+      "kernels_us_per_call": 1702.0252999999998
+    },
+    "float_resize": {
+      "kernels_per_call": 3.0,
+      "memcpy_per_call": 1.0,
+      "kernel_names": [
+        "void at::native::(anonymous namespace)::upsample_bilinear2d_out_frame<float, float>(int, float, float, bool, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, long>, at::detail::IndexBoundsCheck<4ul, long>, float const, 4ul, torch::headeronly::DefaultPtrTraits, long>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float, 3ul, torch::headeronly::DefaultPtrTraits, long>, at::detail::IndexBoundsCheck<4ul, long>, float, 4ul, torch::headeronly::DefaultPtrTraits, long>)",
+        "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::addcmul_cuda_kernel(at::TensorIteratorBase&, c10::Scalar const&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float, float, float)#1}>(at::TensorIteratorBase&, at::native::addcmul_cuda_kernel(at::TensorIteratorBase&, c10::Scalar const&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float, float, float)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::addcmul_cuda_kernel(at::TensorIteratorBase&, c10::Scalar const&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float, float, float)#1}>(at::TensorIteratorBase&, at::native::addcmul_cuda_kernel(at::TensorIteratorBase&, c10::Scalar const&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float, float, float)#1} const&)::{lambda(int)#1})",
+        "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)"
+      ],
+      "memcpy_names": [
+        "Memcpy HtoD (Pinned -> Device)"
+      ],
+      "h2d_us_per_call": 255.60054999999988,
+      "kernels_us_per_call": 1075.1827500000006
+    },
+    "uint8_resize": {
+      "kernels_per_call": 6.0,
+      "memcpy_per_call": 1.0,
+      "kernel_names": [
+        "void at::native::(anonymous namespace)::upsample_bilinear2d_out_frame<float, float>(int, float, float, bool, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float const, 3ul, torch::headeronly::DefaultPtrTraits, long>, at::detail::IndexBoundsCheck<4ul, long>, float const, 4ul, torch::headeronly::DefaultPtrTraits, long>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, float, 3ul, torch::headeronly::DefaultPtrTraits, long>, at::detail::IndexBoundsCheck<4ul, long>, float, 4ul, torch::headeronly::DefaultPtrTraits, long>)",
+        "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::addcmul_cuda_kernel(at::TensorIteratorBase&, c10::Scalar const&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float, float, float)#1}>(at::TensorIteratorBase&, at::native::addcmul_cuda_kernel(at::TensorIteratorBase&, c10::Scalar const&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float, float, float)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::addcmul_cuda_kernel(at::TensorIteratorBase&, c10::Scalar const&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float, float, float)#1}>(at::TensorIteratorBase&, at::native::addcmul_cuda_kernel(at::TensorIteratorBase&, c10::Scalar const&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float, float, float)#1} const&)::{lambda(int)#1})",
+        "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#1}::operator()() const::{lambda(unsigned char)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#1}::operator()() const::{lambda(unsigned char)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "void at::native::vectorized_elementwise_kernel<4, at::native::round_kernel_cuda(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::round_kernel_cuda(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)"
+      ],
+      "memcpy_names": [
+        "Memcpy HtoD (Pinned -> Device)"
+      ],
+      "h2d_us_per_call": 258.51259999999974,
+      "kernels_us_per_call": 1188.4387999999992
+    }
+  },
+  "clocks_start": {
+    "gpu_governor": "performance",
+    "gpu_min_hz": "918000000",
+    "gpu_max_hz": "918000000",
+    "gpu_cur_hz": "918000000",
+    "cpu0_min_khz": "1344000",
+    "cpu0_max_khz": "1344000"
+  },
+  "clocks_end": {
+    "gpu_governor": "performance",
+    "gpu_min_hz": "918000000",
+    "gpu_max_hz": "918000000",
+    "gpu_cur_hz": "918000000",
+    "cpu0_min_khz": "1344000",
+    "cpu0_max_khz": "1344000"
+  },
+  "expect_clocks": "on",
+  "jetson_clocks_inferred_active_start_end": [
+    true,
+    true
+  ],
+  "clocks_snapshot_start": {
+    "gpu_devfreq": {
+      "cur_freq": 918000000,
+      "min_freq": 918000000,
+      "max_freq": 918000000,
+      "governor": "performance"
+    },
+    "emc_devfreq": {
+      "cur_freq": 3199000000,
+      "min_freq": 3199000000,
+      "max_freq": 3199000000,
+      "governor": "bpmp-bwmgr"
+    },
+    "cpu_policies": [
+      {
+        "policy": "policy0",
+        "cpus": "0 1 2 3",
+        "governor": "performance",
+        "cur_khz": 1344000,
+        "min_khz": 1344000,
+        "max_khz": 1344000,
+        "hw_max_khz": 1728000
+      },
+      {
+        "policy": "policy4",
+        "cpus": "4 5",
+        "governor": "performance",
+        "cur_khz": 1344000,
+        "min_khz": 1344000,
+        "max_khz": 1344000,
+        "hw_max_khz": 1728000
+      }
+    ],
+    "cpus_online": "0-5",
+    "jetson_clocks": {
+      "source": "inferred from sysfs (jetson_clocks --show needs root)",
+      "rule": "active <=> GPU devfreq min_freq == max_freq AND every CPU policy scaling_min == scaling_max",
+      "gpu_min_eq_max": true,
+      "cpu_min_eq_max": true,
+      "inferred_active": true
+    }
+  },
+  "clocks_snapshot_end": {
+    "gpu_devfreq": {
+      "cur_freq": 918000000,
+      "min_freq": 918000000,
+      "max_freq": 918000000,
+      "governor": "performance"
+    },
+    "emc_devfreq": {
+      "cur_freq": 3199000000,
+      "min_freq": 3199000000,
+      "max_freq": 3199000000,
+      "governor": "bpmp-bwmgr"
+    },
+    "cpu_policies": [
+      {
+        "policy": "policy0",
+        "cpus": "0 1 2 3",
+        "governor": "performance",
+        "cur_khz": 1344000,
+        "min_khz": 1344000,
+        "max_khz": 1344000,
+        "hw_max_khz": 1728000
+      },
+      {
+        "policy": "policy4",
+        "cpus": "4 5",
+        "governor": "performance",
+        "cur_khz": 1344000,
+        "min_khz": 1344000,
+        "max_khz": 1344000,
+        "hw_max_khz": 1728000
+      }
+    ],
+    "cpus_online": "0-5",
+    "jetson_clocks": {
+      "source": "inferred from sysfs (jetson_clocks --show needs root)",
+      "rule": "active <=> GPU devfreq min_freq == max_freq AND every CPU policy scaling_min == scaling_max",
+      "gpu_min_eq_max": true,
+      "cpu_min_eq_max": true,
+      "inferred_active": true
+    }
+  },
+  "container": {
+    "python": "3.12.16",
+    "tensorrt": "10.16.1.11",
+    "torch": "2.14.1+cu132",
+    "torch_cuda": "13.2",
+    "device": "Orin",
+    "cuda_toolkit": "13.2.1",
+    "nvidia_driver": "595.113",
+    "trtexec_version": "101601",
+    "env_CUDA_MODULE_LOADING": null
+  },
+  "engine": "data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine",
+  "p50_ratio_vs_current": {
+    "current": 1.0,
+    "float_resize": 0.6910816956182054,
+    "uint8_resize": 0.7479598596053514
+  }
+}

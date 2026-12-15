@@ -235,7 +235,9 @@ def main() -> None:
                 "run_gpu_max": pw["run_stats"]["gpu_hz"]["max"] / 1e6,
                 "idle_emc": pw["idle_stats"]["emc_hz"]["mean"] / 1e6, "run_emc": pw["run_stats"]["emc_hz"]["mean"] / 1e6}
     cj, cd = clk_state(a["run_id"]), clk_state(b["run_id"])
-    V.update(dvfs_gpu_governor=cd["gov"], dvfs_run_gpu_mhz=f(cd["run_gpu"], 0), dvfs_run_gpu_max_mhz=f(cd["run_gpu_max"], 0),
+    gpu_rng = (f"{f(cd['run_gpu'], 0)} MHz (min = max)" if round(cd["run_gpu"]) == round(cd["run_gpu_max"])
+               else f"{f(cd['run_gpu'], 0)}-{f(cd['run_gpu_max'], 0)} MHz")
+    V.update(dvfs_gpu_governor=cd["gov"], dvfs_run_gpu_range=gpu_rng,
              dvfs_idle_emc_mhz=f(cd["idle_emc"], 0), dvfs_run_emc_mhz=f(cd["run_emc"], 0),
              jc_idle_emc_mhz=f(cj["idle_emc"], 0))
 
@@ -266,7 +268,7 @@ def main() -> None:
     # --- control without IDE ---
     ctl = rcsv("results/bench/control_headless_vs_step5.csv")
     gated = [r for r in ctl if r["verdict"] in ("ok", "EXCEEDS")]
-    T["control"] = md_table(["Kind", "Metric", "Step 5", "Headless", "delta (%)", "verdict (2 %)"],
+    T["control"] = md_table(["Kind", "Metric", "Main matrix", "Headless", "delta (%)", "verdict (2 %)"],
                             [[r["kind"], r["metric"], f(r["reference"]), f(r["control"]), f(r["delta_pct"]),
                               r["verdict"]] for r in ctl])
     V.update(control_max_abs_pct=f(max(abs(float(r["delta_pct"])) for r in gated)),
@@ -290,6 +292,66 @@ def main() -> None:
              prof_profiled_delta_ms=f(by[("total", "TOTAL profiled run (sum of layers)")]["delta_ms"]),
              prof_reformat_delta_ms=f(by[("layer_type", "Reformat")]["delta_ms"]),
              prof_myelin_delta_ms=f(by[("category", "myelin")]["delta_ms"]))
+
+    # --- TL;DR: capacity overestimate of trtexec for one stream ---
+    g16r, e16r = run("FP16", "trtexec"), run("FP16", "e2e")
+    V.update(fp16_gpu_img_s=f(g16r["throughput_img_s_median"], 1), fp16_e2e_img_s=f(e16r["throughput_img_s_median"], 1),
+             trtexec_overestimate_x=f(float(g16r["throughput_img_s_median"]) / float(e16r["throughput_img_s_median"])))
+
+    # --- sustained regime: temperatures reached in the main matrix ---
+    main_jc = [r for r in step5 if r["clocks"] == "jc"]
+    V.update(tj_end_max_c=f(max(float(r["tj_end_C_median"]) for r in main_jc), 1))
+
+    # --- preprocessing micro-benchmark ---
+    pv = rjson("results/preprocess/variants.json")
+    lat, ops = pv["latency_ms"], pv["cuda_ops"]
+    hh, ww = pv["input_hw"]
+    V.update(pre_mb_input=f(hh * ww * 3 / 1e6, 1), pre_mb_float=f(hh * ww * 3 * 4 / 1e6, 1),
+             pre_bench_iters=str(pv["iters_per_variant"]),
+             pre_cur_p50=f(lat["current"]["p50"]), pre_cur_p99=f(lat["current"]["p99"]),
+             pre_fr_p50=f(lat["float_resize"]["p50"]), pre_u8_p50=f(lat["uint8_resize"]["p50"]),
+             pre_fr_pct=f(100 * (pv["p50_ratio_vs_current"]["float_resize"] - 1), 0),
+             pre_u8_pct=f(100 * (pv["p50_ratio_vs_current"]["uint8_resize"] - 1), 0),
+             pre_cur_kernels=f(ops["current"]["kernels_per_call"], 0),
+             pre_fr_kernels=f(ops["float_resize"]["kernels_per_call"], 0),
+             pre_u8_kernels=f(ops["uint8_resize"]["kernels_per_call"], 0),
+             pre_h2d_ms=f(ops["current"]["h2d_us_per_call"] / 1e3),
+             pre_fr_maxdiff=f"{pv['max_abs_diff_vs_current']['float_resize']:.0e}",
+             pre_u8_maxdiff=f(pv["max_abs_diff_vs_current"]["uint8_resize"], 4),
+             pre_clocks=("jetson_clocks on, asserted at start and end"
+                         if pv.get("expect_clocks") == "on" and all(pv["jetson_clocks_inferred_active_start_end"])
+                         else "jetson_clocks state not asserted"))
+    T["preprocess"] = md_table(
+        ["Variant", "Order of operations", "CUDA kernels / frame", "p50 (ms)", "p99 (ms)", "vs current (%)",
+         "max abs diff vs current"],
+        [[n, pv["variants"][n].replace("|", "\\|"), f(ops[n]["kernels_per_call"], 0), f(lat[n]["p50"]),
+          f(lat[n]["p99"]), f(100 * (pv["p50_ratio_vs_current"][n] - 1), 1),
+          f"{pv['max_abs_diff_vs_current'][n]:.1e}"] for n in ("current", "float_resize", "uint8_resize")])
+
+    # --- how to reproduce: durations observed on this board, from result files and tracked logs ---
+    def span_min(run_id: str) -> float:
+        reps = [rjson(str(Path(p).relative_to(REPO)))
+                for p in sorted(glob.glob(str(REPO / f"results/bench/{run_id}/rep*.json")))]
+        return (reps[-1]["timeline_unix"]["worker_exit"] - reps[0]["timeline_unix"]["idle_start"]) / 60
+
+    def log_span_min(path: str, start_re: str, end_re: str | None = None) -> float:
+        """Wall time between the last line matching start_re and the next line matching end_re (default: last line)."""
+        ts = [m for m in re.findall(r"^\[\w+ (\d\d):(\d\d):(\d\d)\] (.*)$", (REPO / path).read_text(), re.M)]
+        sec = [int(h) * 3600 + int(mi) * 60 + int(se) for h, mi, se, _ in ts]
+        i0 = max(i for i, t in enumerate(ts) if re.search(start_re, t[3]))  # last (re)start
+        i1 = len(ts) - 1 if end_re is None else min(i for i, t in enumerate(ts) if i > i0 and re.search(end_re, t[3]))
+        return (sec[i1] - sec[i0]) / 60
+
+    builds = [rjson(f"results/engines/rfdetr-nano_b1_op17_{s_}_trt10.16.json")["build_seconds_wall"]
+              for s_ in ("fp32", "fp16", "int8")]
+    V.update(dur_builds_min=f(sum(builds) / 60, 0),
+             dur_matrix_jc_min=f(sum(span_min(r["run_id"]) for r in main_jc), 0),
+             dur_matrix_dvfs_min=f(sum(span_min(r["run_id"]) for r in step5 if r["clocks"] == "dvfs"), 0),
+             dur_map_min=f(log_span_min("results/bench/step5_single_stream.log", r"phase B", r"phase C"), 0),
+             dur_ablation_min=f(log_span_min("results/int8_ablation/run.log", r"reference sha256"), 0),
+             dur_bisect_min=f(log_span_min("results/int8_ablation/run_bisect.log", r"reference sha256"), 0),
+             dur_control_min=f(sum(span_min(r["run_id"]) for r in runs if r["run_id"].endswith("_headless")), 0),
+             dur_preprocess_s=f(pv["duration_s"], 0))
 
     # --- INT8 ablation / bisection ---
     ab = rcsv("results/int8_ablation/summary.csv")

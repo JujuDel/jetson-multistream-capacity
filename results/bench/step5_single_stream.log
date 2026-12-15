@@ -1,0 +1,298 @@
+[step5 14:08:25] phase A: matrix, jetson_clocks on
+[step5 14:08:25] WAITING for jetson_clocks=on (sudo jetson_clocks)
+[step5 14:13:28] WAITING for jetson_clocks=on (sudo jetson_clocks)
+[step5 14:18:31] WAITING for jetson_clocks=on (sudo jetson_clocks)
+[step5 14:19:01] jetson_clocks=on detected
+[bench] 20261214-141902_25W_jc_fp32_trtexec: FP32 (TF32) trtexec, 3 reps -> results/bench/20261214-141902_25W_jc_fp32_trtexec
+[bench] rep0: n=3859 window=60.0s p50=15.555 p99=15.576 ms  VDD_IN 20634 mW (idle 6474)  321.0 mJ/img total, 220.3 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0318, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10654520988464355}
+[bench] rep1: n=3846 window=60.0s p50=15.605 p99=15.625 ms  VDD_IN 20615 mW (idle 6548)  321.7 mJ/img total, 219.5 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0198, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10579609870910645}
+[bench] rep2: n=3846 window=60.0s p50=15.605 p99=15.629 ms  VDD_IN 20688 mW (idle 6587)  322.9 mJ/img total, 220.1 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0228, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10601329803466797}
+[bench] done: results/bench/20261214-141902_25W_jc_fp32_trtexec
+[bench] 20261214-142429_25W_jc_fp16_trtexec: FP16 trtexec, 3 reps -> results/bench/20261214-142429_25W_jc_fp16_trtexec
+[bench] rep0: n=9417 window=60.0s p50=6.371 p99=6.383 ms  VDD_IN 18615 mW (idle 6594)  118.6 mJ/img total, 76.6 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0106, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.1062777042388916}
+[bench] rep1: n=9424 window=60.0s p50=6.367 p99=6.379 ms  VDD_IN 18588 mW (idle 6581)  118.4 mJ/img total, 76.5 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0135, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10585856437683105}
+[bench] rep2: n=9417 window=60.0s p50=6.371 p99=6.383 ms  VDD_IN 18597 mW (idle 6571)  118.5 mJ/img total, 76.6 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.011, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10596179962158203}
+[bench] done: results/bench/20261214-142429_25W_jc_fp16_trtexec
+[bench] 20261214-142958_25W_jc_int8_trtexec: INT8 (Q/DQ, rest FP16) trtexec, 3 reps -> results/bench/20261214-142958_25W_jc_int8_trtexec
+[bench] rep0: n=8899 window=60.0s p50=6.742 p99=6.758 ms  VDD_IN 15831 mW (idle 6585)  106.8 mJ/img total, 62.3 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0092, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10580301284790039}
+[bench] rep1: n=8890 window=60.0s p50=6.750 p99=6.766 ms  VDD_IN 15844 mW (idle 6548)  107.0 mJ/img total, 62.8 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.018, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10590600967407227}
+[bench] rep2: n=8900 window=60.0s p50=6.742 p99=6.754 ms  VDD_IN 15809 mW (idle 6538)  106.6 mJ/img total, 62.5 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0091, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10643911361694336}
+[bench] done: results/bench/20261214-142958_25W_jc_int8_trtexec
+[bench] 20261214-143526_25W_jc_fp32_e2e: FP32 (TF32) e2e, 3 reps -> results/bench/20261214-143526_25W_jc_fp32_e2e
+[bench] rep0: n=2763 window=60.0s p50=21.705 p99=21.915 ms  VDD_IN 18220 mW (idle 6545)  395.8 mJ/img total, 253.6 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.021029472351074, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10649490356445312}
+[bench] rep1: n=2768 window=60.0s p50=21.660 p99=21.872 ms  VDD_IN 18237 mW (idle 6570)  395.4 mJ/img total, 252.9 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.00799751281738, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10651445388793945}
+[bench] rep2: n=2765 window=60.0s p50=21.686 p99=21.921 ms  VDD_IN 18271 mW (idle 6571)  396.6 mJ/img total, 253.9 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.017476320266724, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10660266876220703}
+[bench] done: results/bench/20261214-143526_25W_jc_fp32_e2e
+[bench] 20261214-144111_25W_jc_fp16_e2e: FP16 e2e, 3 reps -> results/bench/20261214-144111_25W_jc_fp16_e2e
+[bench] rep0: n=5074 window=60.0s p50=11.775 p99=12.067 ms  VDD_IN 15464 mW (idle 6581)  182.9 mJ/img total, 105.1 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.00942420959473, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10644650459289551}
+[bench] rep1: n=5064 window=60.0s p50=11.798 p99=12.086 ms  VDD_IN 15467 mW (idle 6552)  183.3 mJ/img total, 105.6 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.006526708602905, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10659527778625488}
+[bench] rep2: n=5056 window=60.0s p50=11.821 p99=12.120 ms  VDD_IN 15438 mW (idle 6539)  183.2 mJ/img total, 105.6 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.010125398635864, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10647821426391602}
+[bench] done: results/bench/20261214-144111_25W_jc_fp16_e2e
+[bench] 20261214-144656_25W_jc_int8_e2e: INT8 (Q/DQ, rest FP16) e2e, 3 reps -> results/bench/20261214-144656_25W_jc_int8_e2e
+[bench] rep0: n=4805 window=60.0s p50=12.440 p99=12.690 ms  VDD_IN 13931 mW (idle 6536)  174.0 mJ/img total, 92.3 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.00918531417847, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.11549687385559082}
+[bench] rep1: n=4790 window=60.0s p50=12.479 p99=12.705 ms  VDD_IN 13843 mW (idle 6519)  173.4 mJ/img total, 91.7 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.00394940376282, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10660243034362793}
+[bench] rep2: n=4782 window=60.0s p50=12.500 p99=12.732 ms  VDD_IN 13819 mW (idle 6519)  173.4 mJ/img total, 91.6 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.01013994216919, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10653877258300781}
+[bench] done: results/bench/20261214-144656_25W_jc_int8_e2e
+wrote results/bench/summary_reps.csv (18 rows)
+wrote results/bench/summary.csv (6 rows)
+[step5 14:52:40] phase B: mAP FP32
+loading annotations into memory...
+Done (t=0.69s)
+creating index...
+index created!
+/opt/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[map] 64/5000 images, 1 s
+[map] 704/5000 images, 15 s
+[map] 1344/5000 images, 29 s
+[map] 1984/5000 images, 43 s
+[map] 2624/5000 images, 57 s
+[map] 3264/5000 images, 71 s
+[map] 3904/5000 images, 85 s
+[map] 4544/5000 images, 99 s
+Loading and preparing results...
+Converting ndarray to lists...
+(1500000, 7)
+0/1500000
+1000000/1500000
+DONE (t=15.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=135.81s).
+Accumulating evaluation results...
+DONE (t=32.74s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.484
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.675
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.518
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.253
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.536
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.713
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.371
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.600
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.653
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.405
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.731
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.892
+{"label": "FP32 (TF32)", "preprocess": "eval", "n_images": 5000, "AP_pct": 48.42}
+loading annotations into memory...
+Done (t=0.70s)
+creating index...
+index created!
+[map] 64/5000 images, 1 s
+[map] 704/5000 images, 15 s
+[map] 1344/5000 images, 28 s
+[map] 1984/5000 images, 41 s
+[map] 2624/5000 images, 54 s
+[map] 3264/5000 images, 67 s
+[map] 3904/5000 images, 80 s
+[map] 4544/5000 images, 94 s
+Loading and preparing results...
+Converting ndarray to lists...
+(1500000, 7)
+0/1500000
+1000000/1500000
+DONE (t=14.90s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=135.99s).
+Accumulating evaluation results...
+DONE (t=32.67s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.480
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.671
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.511
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.250
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.531
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.709
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.370
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.597
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.651
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.403
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.723
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.892
+{"label": "FP32 (TF32)", "preprocess": "deploy", "n_images": 5000, "AP_pct": 48.03}
+{"result": "results/map/rfdetr-nano_fp32_trt10.16_eval.json", "measured_AP_pct": 48.42, "label": "FP32 (TF32)", "preprocess": "eval", "n_images": 5000, "reference": "results/map/reference_roboflow.json", "reference_AP_pct": 48.4, "gap_pts": 0.02, "max_gap_pts": 0.5, "pass": true}
+[step5 15:06:03] gate PASS: mAP FP16 and INT8
+loading annotations into memory...
+Done (t=0.71s)
+creating index...
+index created!
+/opt/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[map] 64/5000 images, 1 s
+[map] 704/5000 images, 9 s
+[map] 1344/5000 images, 17 s
+[map] 1984/5000 images, 25 s
+[map] 2624/5000 images, 33 s
+[map] 3264/5000 images, 41 s
+[map] 3904/5000 images, 49 s
+[map] 4544/5000 images, 57 s
+Loading and preparing results...
+Converting ndarray to lists...
+(1500000, 7)
+0/1500000
+1000000/1500000
+DONE (t=15.07s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=136.08s).
+Accumulating evaluation results...
+DONE (t=32.77s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.484
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.675
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.517
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.253
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.536
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.713
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.371
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.599
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.653
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.407
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.731
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.890
+{"label": "FP16", "preprocess": "eval", "n_images": 5000, "AP_pct": 48.39}
+loading annotations into memory...
+Done (t=0.70s)
+creating index...
+index created!
+[map] 64/5000 images, 1 s
+[map] 704/5000 images, 8 s
+[map] 1344/5000 images, 15 s
+[map] 1984/5000 images, 21 s
+[map] 2624/5000 images, 28 s
+[map] 3264/5000 images, 35 s
+[map] 3904/5000 images, 42 s
+[map] 4544/5000 images, 49 s
+Loading and preparing results...
+Converting ndarray to lists...
+(1500000, 7)
+0/1500000
+1000000/1500000
+DONE (t=14.74s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=136.30s).
+Accumulating evaluation results...
+DONE (t=32.51s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.481
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.671
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.510
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.250
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.531
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.709
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.370
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.597
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.651
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.403
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.724
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.894
+{"label": "FP16", "preprocess": "deploy", "n_images": 5000, "AP_pct": 48.05}
+loading annotations into memory...
+Done (t=0.70s)
+creating index...
+index created!
+/opt/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[map] 64/5000 images, 1 s
+[map] 704/5000 images, 9 s
+[map] 1344/5000 images, 17 s
+[map] 1984/5000 images, 25 s
+[map] 2624/5000 images, 33 s
+[map] 3264/5000 images, 42 s
+[map] 3904/5000 images, 50 s
+[map] 4544/5000 images, 58 s
+Loading and preparing results...
+Converting ndarray to lists...
+(1500000, 7)
+0/1500000
+1000000/1500000
+DONE (t=14.92s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=138.25s).
+Accumulating evaluation results...
+DONE (t=33.38s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.438
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.638
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.464
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.200
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.483
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.679
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.344
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.561
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.615
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.344
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.690
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.878
+{"label": "INT8 (Q/DQ, rest FP16)", "preprocess": "eval", "n_images": 5000, "AP_pct": 43.79}
+loading annotations into memory...
+Done (t=0.71s)
+creating index...
+index created!
+[map] 64/5000 images, 1 s
+[map] 704/5000 images, 8 s
+[map] 1344/5000 images, 15 s
+[map] 1984/5000 images, 22 s
+[map] 2624/5000 images, 29 s
+[map] 3264/5000 images, 36 s
+[map] 3904/5000 images, 43 s
+[map] 4544/5000 images, 50 s
+Loading and preparing results...
+Converting ndarray to lists...
+(1500000, 7)
+0/1500000
+1000000/1500000
+DONE (t=14.78s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=138.18s).
+Accumulating evaluation results...
+DONE (t=33.29s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.435
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.637
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.458
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.195
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.482
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.677
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.345
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.558
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.611
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.340
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.688
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.874
+{"label": "INT8 (Q/DQ, rest FP16)", "preprocess": "deploy", "n_images": 5000, "AP_pct": 43.45}
+[step5 15:29:52] phase C: e2e FP16 / INT8 at default DVFS
+[step5 15:29:52] WAITING for jetson_clocks=off (sudo jetson_clocks --restore)
+[step5 15:34:55] WAITING for jetson_clocks=off (sudo jetson_clocks --restore)
+[step5 15:39:58] WAITING for jetson_clocks=off (sudo jetson_clocks --restore)
+[step5 15:43:30] jetson_clocks=off detected
+[bench] 20261214-154330_25W_dvfs_fp16_e2e: FP16 e2e, 3 reps -> results/bench/20261214-154330_25W_dvfs_fp16_e2e
+[bench] rep0: n=5031 window=60.0s p50=11.872 p99=12.177 ms  VDD_IN 15234 mW (idle 5452)  181.7 mJ/img total, 116.7 incremental  checks={'expect_clocks': 'off', 'jetson_clocks_inferred_active_start_end': [False, False], 'steady_window_s': 60.00261211395264, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10707616806030273}
+[bench] rep1: n=5043 window=60.0s p50=11.843 p99=12.140 ms  VDD_IN 15278 mW (idle 5430)  181.8 mJ/img total, 117.2 incremental  checks={'expect_clocks': 'off', 'jetson_clocks_inferred_active_start_end': [False, False], 'steady_window_s': 60.00347852706909, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10719156265258789}
+[bench] rep2: n=5064 window=60.0s p50=11.792 p99=12.072 ms  VDD_IN 15361 mW (idle 5450)  182.0 mJ/img total, 117.4 incremental  checks={'expect_clocks': 'off', 'jetson_clocks_inferred_active_start_end': [False, False], 'steady_window_s': 60.007874965667725, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10676813125610352}
+[bench] done: results/bench/20261214-154330_25W_dvfs_fp16_e2e
+[bench] 20261214-154918_25W_dvfs_int8_e2e: INT8 (Q/DQ, rest FP16) e2e, 3 reps -> results/bench/20261214-154918_25W_dvfs_int8_e2e
+[bench] rep0: n=4801 window=60.0s p50=12.453 p99=12.684 ms  VDD_IN 13804 mW (idle 5467)  172.5 mJ/img total, 104.2 incremental  checks={'expect_clocks': 'off', 'jetson_clocks_inferred_active_start_end': [False, False], 'steady_window_s': 60.00869965553284, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10687756538391113}
+[bench] rep1: n=4806 window=60.0s p50=12.437 p99=12.681 ms  VDD_IN 13830 mW (idle 5454)  172.7 mJ/img total, 104.6 incremental  checks={'expect_clocks': 'off', 'jetson_clocks_inferred_active_start_end': [False, False], 'steady_window_s': 60.00659108161926, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10780930519104004}
+[bench] rep2: n=4812 window=60.0s p50=12.423 p99=12.661 ms  VDD_IN 13862 mW (idle 5464)  172.9 mJ/img total, 104.7 incremental  checks={'expect_clocks': 'off', 'jetson_clocks_inferred_active_start_end': [False, False], 'steady_window_s': 60.0035879611969, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.13323140144348145}
+[bench] done: results/bench/20261214-154918_25W_dvfs_int8_e2e
+wrote results/bench/summary_reps.csv (24 rows)
+wrote results/bench/summary.csv (8 rows)
+[step5 15:55:05] DONE
