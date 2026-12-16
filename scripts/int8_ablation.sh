@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # INT8 diagnosis + recovery ablation (host-side, run in tmux; log -> results/int8_ablation/run.log):
-#   tmux -L jmc new -d -s ablation 'scripts/int8_ablation.sh'
+#   tmux new -d -s ablation 'scripts/int8_ablation.sh'
 # 0. per-layer profile of the reference FP16 and INT8 engines (results/profile/), needs jetson_clocks on
 # For each variant (same calibration set: 500 COCO train2017 images, seed 0):
 #   A: entropy calibration, encoder output / query selection (enc_out*, enc_output*, TopK) and the final class +

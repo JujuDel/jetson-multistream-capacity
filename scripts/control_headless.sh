@@ -2,7 +2,7 @@
 # Control run WITHOUT VS Code / agent on the host: FP16 trtexec + FP16 e2e (3 reps, jetson_clocks on, 25W),
 # same settings as step 5, then a comparison with the step-5 FP16 runs (threshold 2 %).
 # Launch over plain SSH (VS Code closed), after `sudo jetson_clocks`:
-#   tmux -L jmc new -d -s control 'scripts/control_headless.sh'      # log: logs/control_headless.log
+#   tmux new -d -s control 'scripts/control_headless.sh'      # log: logs/control_headless.log
 # Refuses to run if a VS Code server or node/claude agent process is present (override: FORCE=1).
 # Optional argument = run tag and output name (default: headless -> control_headless_vs_step5.csv).
 #   scripts/control_headless.sh rebuilt   -> runs tagged _rebuilt, results/bench/control_rebuilt_vs_main.csv

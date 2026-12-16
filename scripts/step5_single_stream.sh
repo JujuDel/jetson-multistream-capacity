@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Step 5: single-stream measurements at 25W + COCO val2017 mAP. Host-side, run in tmux:
-#   tmux -L jmc new -d -s step5 'scripts/step5_single_stream.sh 2>&1 | tee logs/step5.log'
+#   tmux new -d -s step5 'scripts/step5_single_stream.sh 2>&1 | tee logs/step5.log'
 # The script never changes clocks or power mode itself; it WAITS for the user's sudo commands:
 #   phase A needs `sudo jetson_clocks` (checked: bench/run.py --expect-clocks on),
 #   phase C needs `sudo jetson_clocks --restore` (default DVFS, --expect-clocks off).

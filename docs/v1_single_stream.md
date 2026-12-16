@@ -12,11 +12,13 @@ Each claim is tagged:
 
 - [M] **FP16 is the default precision.** Same accuracy as FP32 (-0.03 AP pts) at
   2.45x lower GPU latency (1.84x end to end).
-- [M] **INT8 post-training quantization loses at batch 1.** INT8 (Q/DQ, rest FP16) costs
-  -4.60 AP pts vs FP16 and is 5.8 % slower end to end; no partial-quantization
-  variant tried here is faster than FP16 (section 4.2).
-- [D] **trtexec overestimates single-stream throughput by x1.86** (FP16:
-  156.9 img/s GPU-only vs 84.4 img/s end to end).
+- [M] **With this PTQ recipe, INT8 loses at batch 1.** INT8 (Q/DQ, rest FP16) costs
+  -4.60 AP pts vs FP16 and is 5.8 % slower end to end; it uses 5.4 % less energy per image end to end (9.9 % less GPU-only; VDD_IN total).
+  No partial-quantization variant tried here is faster than FP16 (section 4.2).
+- [D] **trtexec overestimates single-stream throughput by x1.86** for a serial pipeline with
+  one image in flight (FP16: 156.9 img/s GPU-only vs 84.4 img/s end to end). Overlapping
+  frames would raise the bound to about 103 img/s (GPU busy 9.71 ms per frame,
+  section 4.3).
 - [M] **38.1 % of a frame's end-to-end time is spent outside inference** (FP16, stage timers
   inside the pipeline): preprocessing 2.40 ms, postprocessing 1.20 ms, host copy
   0.73 ms (section 4.3).
@@ -52,6 +54,8 @@ The N-stream question is v2.
 | TensorRT / CUDA / driver | 10.16.1.11 / 13.2.1 / 595.113 (container) |
 | PyTorch (export, preprocessing) | 2.14.1+cu132 |
 
+[M] The kernel is a real-time build (`6.8.12-1029-rt-tegra`, `#1 SMP PREEMPT_RT Thu Nov 12 22:20:43 PST 2026`). [H] Its effect on latency and throughput was not measured (no run on a non-RT kernel).
+
 Model: RF-DETR Nano (rfdetr 1.13.2, Apache-2.0), ONNX opset 17, static batch 1, input 384x384.
 Engines: FP32 (TF32 on, the TensorRT 10.16 default), FP16 (`--fp16`, weakly typed), INT8 = ModelOpt explicit
 Q/DQ PTQ (entropy, 500 COCO train2017 images, seed 0) built strongly typed, labelled "INT8 (Q/DQ, rest FP16)".
@@ -74,7 +78,9 @@ inferred from sysfs: GPU and CPU min = max frequency). Comparison rows at defaul
 - Power: tegrastats every ~100 ms on the host, joined to the steady-state window on a shared clock.
   mJ/image total = VDD_IN energy / images; incremental = (run mean - idle mean) x window / images.
 - Accuracy: COCO val2017 bbox AP (5000 images, pycocotools) with two preprocessings (section 4.5).
-  FP32 cross-check against Roboflow's published 48.4 AP: gap 0.02 pts (gate 0.5).
+  FP32 cross-check against Roboflow's published 48.4 AP (README, docs, blog): gap 0.02 pts
+  (gate 0.5). The RF-DETR paper (arXiv 2511.09554) reports 48.0 AP for the Nano model: gap
+  0.42 pts to that figure (both in `results/map/reference_roboflow.json`).
 
 ### 2.4 Control without IDE [M]
 
@@ -100,11 +106,16 @@ Appendix A).
 - [M] AP difference FP16 - FP32: -0.03 pts (eval preprocessing).
 - [D] FP16 is the reference precision for v2: same accuracy, about half the latency.
 
-### 4.2 INT8 loses at batch 1, and why
+### 4.2 INT8 (this PTQ recipe) loses at batch 1, and why
+
+The PTQ recipe: ModelOpt 0.49 explicit Q/DQ with its default quantization choices, entropy calibration on 500 COCO
+train2017 images (seed 0), engine built strongly typed. Conclusions below hold for this recipe, not for INT8 in
+general.
 
 - [M] INT8 (Q/DQ, rest FP16) is 5.8 % slower than FP16 GPU-only and
   5.8 % end to end, and loses -4.60 AP pts (eval) /
   -4.60 (deploy).
+- [M] Energy per image (VDD_IN total), INT8 vs FP16: 106.8 vs 118.5 mJ GPU-only (-9.9 %), 173.4 vs 183.2 mJ end to end (-5.4 %). [D] The INT8 engine draws less power (E2E VDD_IN 13843 vs 15464 mW), which outweighs its lower throughput.
 - [M] Per-layer profile (separate profiled run): 209 -> 272 layers;
   Reformat layers 1 -> 19; Myelin `fusion` layers
   34 -> 9; the INT8 MLP GEMMs run in about the same time as the FP16 fused
@@ -113,8 +124,13 @@ Appendix A).
   Myelin blocks 0.30 ms in the profiled run (total +0.80 ms, inflated by
   per-layer profiler overhead that grows with the layer count). The INT8 boundaries and the lost FP16 fusions cost
   more than INT8 arithmetic saves at this size and batch.
-- [D] End to end, without CUDA graph, the INT8 inference stage is 7.95 ms vs
-  7.30 ms: more layers means more launches.
+- [H] The lost fusions are not attributable to quantization alone: the FP16 engine is weakly typed (`--fp16`) and the
+  INT8 engine strongly typed, and the typing mode itself can change what Myelin fuses. Control (v2): an FP16 engine
+  built strongly typed, profiled the same way.
+- [M] End to end (no CUDA graph), the INT8 inference stage is 7.95 ms vs
+  7.30 ms for FP16.
+- [H] More layers means more kernel launches, which a CUDA graph hides in trtexec but not in the pipeline. Not
+  verified: control (v2) = trtexec without `--useCudaGraph` on both engines.
 - [H] At batch 1 this model is not compute-bound enough for INT8 GEMMs to pay off; batch N may change that (v2).
 
 | Dimension | Group | FP16 n | FP16 ms | INT8 n | INT8 ms | delta ms |
@@ -152,7 +168,7 @@ Accuracy recovery attempts (same calibration set; variants A, B, C, D):
 - [M] No variant is faster than FP16 GPU-only (6.371 ms): C 6.930 ms, D 6.672 ms,
   with 42 and 10 INT8 boundary layers respectively.
 - [H] Recovering accuracy would need per-layer sensitivity analysis (or QAT); at batch 1 it would not buy latency
-  anyway (4.2). Whether to revisit INT8 if batch N changes the latency picture (v2) is left to a later decision.
+  anyway (4.2). INT8 is worth revisiting only if batch N changes the latency picture (v2).
 
 ### 4.3 Where end-to-end time goes: two definitions
 
@@ -169,9 +185,16 @@ Two different "outside inference" shares, both valid, answering different questi
   1.20 ms). This is the decomposition shown in the headline figure.
 - [M] **Versus the GPU-only benchmark**: 46.0 % of FP16 E2E p50 is not seen by trtexec
   (6.37 ms GPU-only, CUDA graph, no transfers). This is the error made by sizing a system from
-  trtexec numbers.
-- [D] The gap between the two (0.93 ms) is inference overhead without CUDA graph: E2E inference
-  stage 7.30 ms vs 6.37 ms GPU-only.
+  trtexec numbers: trtexec throughput is x1.86 the measured E2E throughput for a serial
+  pipeline, one image in flight.
+- [D] Bound with overlap: if successive frames overlapped perfectly (CPU stages of one frame during the GPU work of
+  another), the GPU would still be busy for pre + infer = 9.71 ms per frame, about
+  103 img/s for FP16 (the CPU stages, copy + post = 1.93 ms, are shorter).
+  Not measured; an upper bound that ignores contention.
+- [H] The gap between the two (0.93 ms: E2E inference stage 7.30 ms vs
+  6.37 ms GPU-only) is attributed to running the engine without CUDA graph (one launch per
+  kernel). Not verified: control (v2) = trtexec without
+  `--useCudaGraph` on the same engine.
 - [D] Consequence for v2: N-stream capacity cannot be extrapolated from trtexec throughput; the CPU
   postprocessing and the preprocessing compete with other streams.
 
@@ -290,12 +313,18 @@ Incremental energy (run minus idle) is secondary, because it depends on what "id
 - E2E input = COCO images resized to 1080x1920, not camera frames; decode excluded.
 - tegrastats rails: VDD_CPU_GPU_CV is one rail (no separate GPU rail on this board).
   [H] The INA3221 reading is representative of the ~100 ms between samples.
+- FP16 is built weakly typed (`--fp16`) and INT8 strongly typed (`--stronglyTyped`): the FP16 vs INT8 comparison
+  mixes quantization with the typing mode (4.2).
+- PREEMPT_RT kernel: its effect on latency and throughput is not measured (2.1).
 - Per-layer times come from a profiled run (per-layer synchronisation); only their differences are interpreted.
 - [H] The published 48.4 AP was obtained with the same weights as rfdetr 1.13.2 downloads.
 
 ## 6. To verify in v2
 
 - INT8 at batch N: does INT8 GEMM throughput overtake the boundary/fusion cost?
+- FP16 built strongly typed, profiled like the INT8 engine: how much of the fusion loss comes from the typing mode.
+- trtexec without `--useCudaGraph` on the FP16 and INT8 engines: does it account for the gap between the GPU-only
+  benchmark and the E2E inference stage (4.3) and for the INT8 inference-stage penalty (4.2)?
 - Non-inference share under N streams: CPU postprocessing and GPU preprocessing contention; CUDA graph in the
   E2E path; GPU postprocessing.
 - N-stream capacity under the SLO (15 fps/camera, p99 < 100 ms), with decode (NVDEC) in the loop.
@@ -309,8 +338,19 @@ Requires a Jetson Orin Nano Super with JetPack 7.2.2 and Docker with the NVIDIA 
 `docker/run.sh` (as the calling user, never root); long jobs belong in tmux with a log. The scripts never change the
 power mode or clocks: they wait for `sudo jetson_clocks` / `sudo jetson_clocks --restore` and assert the state.
 
+The base image is a local jetson-containers build (not on a registry), with the TensorRT fix of
+<https://github.com/dusty-nv/jetson-containers/pull/1776>; `docker/README.md` gives its provenance. A clean-clone smoke
+test (image build, COCO annotations, ONNX export with identical sha256) ran on this board with the base image already
+present locally; building the base image from scratch was not part of it.
+
 ```bash
-# 1. image (base pinned in docker/BASE_IMAGE; Python packages pinned in docker/requirements.lock.txt)
+# 1. images and log folder. Base: jetson-containers, fork branch fix/1576-trt-builder-resource (PR #1776),
+#    commit 7967576e (docker/README.md); id of the original build in docker/BASE_IMAGE.
+mkdir -p logs
+git clone https://github.com/JujuDel/jetson-containers.git ../jetson-containers
+(cd ../jetson-containers && git checkout 7967576ea33eea3720cf5794e4d99aa67fd107d7 && bash install.sh \
+  && LSB_RELEASE=24.04 jetson-containers build --name jc1576fix cudastack:standard)
+#    measurement image (Python packages pinned in docker/requirements.lock.txt)
 docker/build.sh
 # 2. data. The COCO bucket rate-limits (HTTP 503 "SlowDown"): -f so an error page is never saved as the file.
 COCO=http://images.cocodataset.org
@@ -329,10 +369,10 @@ python3 export/fetch_calib.py
 ./docker/run.sh python3 export/quantize_int8.py
 export/build_engines.sh
 # 5. main matrix + mAP + default-DVFS rows (prompts for sudo jetson_clocks, then --restore)
-tmux -L jmc new -d -s step5 'scripts/step5_single_stream.sh 2>&1 | tee logs/step5.log'
+tmux new -d -s step5 'scripts/step5_single_stream.sh 2>&1 | tee logs/step5.log'
 # 6. INT8 diagnosis: per-layer profile, ablation A/B, bisection C/D (jetson_clocks on)
-tmux -L jmc new -d -s ablation 'scripts/int8_ablation.sh'
-tmux -L jmc new -d -s bisect 'scripts/int8_bisect.sh'
+tmux new -d -s ablation 'scripts/int8_ablation.sh'    # log: results/int8_ablation/run.log
+tmux new -d -s bisect 'scripts/int8_bisect.sh'        # log: results/int8_ablation/run_bisect.log
 # 7. control without IDE (over plain SSH; "rebuilt": same control on a rebuilt image), micro-benchmark, note
 scripts/control_headless.sh            # or: scripts/control_headless.sh rebuilt
 ./docker/run.sh python3 bench/preprocess_variants.py --engine data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine \

@@ -1,5 +1,5 @@
 # Base: jetson-containers build for L4T R39.2 / CUDA 13.2 / TensorRT 10.16.1 / Python 3.12.
-# Image id recorded in docker/BASE_IMAGE (local build, not on a registry).
+# Image id recorded in docker/BASE_IMAGE (local build, not on a registry: how to build it in docker/README.md).
 ARG BASE=jc1576fix:r39.2.tegra-aarch64-cu132-24.04-cudastack_standard
 FROM ${BASE}
 

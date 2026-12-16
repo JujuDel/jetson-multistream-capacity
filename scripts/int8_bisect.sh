@@ -2,7 +2,7 @@
 # INT8 bisection (same protocol as scripts/int8_ablation.sh: scratch-copy quantization with source sha check,
 # entropy calibration, same 500-image calibration set, strongly typed build, test-image sanity, trtexec GPU-only
 # 3 reps with jetson_clocks asserted, per-layer profile, mAP eval + deploy). Log: results/int8_ablation/run_bisect.log
-#   tmux -L jmc new -d -s bisect 'scripts/int8_bisect.sh'
+#   tmux new -d -s bisect 'scripts/int8_bisect.sh'
 #   C: only backbone (+ projector) quantized: every node outside /backbone/ excluded
 #      (transformer/decoder, enc_out, TopK, heads, top-level box decode)
 #   D: only transformer/decoder quantized: everything outside /transformer/ excluded (backbone, projector, heads)
