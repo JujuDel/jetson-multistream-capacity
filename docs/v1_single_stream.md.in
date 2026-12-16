@@ -293,6 +293,14 @@ preprocessing micro-benchmark {{dur_preprocess_s}} s of timed calls.
 Code written with Claude Code under my direction. I framed the question, chose the protocol and the methods, reviewed
 the results and every design decision, and can defend every number in this note.
 
+## 9. License and credits
+
+Code: Apache License 2.0. RF-DETR (Roboflow, Apache-2.0, <https://github.com/roboflow/rf-detr>): architecture,
+pretrained weights (downloaded by `rfdetr`, not redistributed) and export code. COCO 2017 (Lin et al., ECCV 2014,
+<https://cocodataset.org>): annotations CC BY 4.0, images under their Flickr authors' licenses; no image is
+redistributed, only ids, file names and hashes (`results/calib/`). The {{ap_ref}} AP reference is Roboflow's published
+figure for RF-DETR Nano (`results/map/reference_roboflow.json`).
+
 ## Appendix A. Control run without IDE
 
 FP16, same protocol as the main matrix, over plain SSH with no IDE or coding agent connected. Gated metrics must stay

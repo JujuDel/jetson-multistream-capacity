@@ -41,3 +41,15 @@ The power mode is asserted (`--expect-mode`), never changed by the tool.
 python3 -m bench.run --kind e2e --engine data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine --expect-mode 25W
 tmux -L jmc new -d -s bench 'bench/run_matrix.sh 25W 2>&1 | tee logs/bench_25W.log'
 ```
+
+## License and credits
+
+- Code in this repository: Apache License 2.0 (`LICENSE`).
+- **RF-DETR** (Roboflow, Apache-2.0, <https://github.com/roboflow/rf-detr>): model architecture, pretrained
+  weights and export code used through the `rfdetr` package. The weights are downloaded by `rfdetr` at export time
+  and are not redistributed here; no ONNX model or TensorRT engine is versioned.
+- **COCO 2017** (Lin et al., "Microsoft COCO: Common Objects in Context", ECCV 2014, <https://cocodataset.org>):
+  val2017 for accuracy and latency inputs, 500 train2017 images for INT8 calibration. Annotations are CC BY 4.0;
+  images belong to their Flickr authors under their own licenses. No COCO image or annotation file is versioned:
+  `results/calib/` lists only image ids, file names and SHA-256 hashes, and `export/fetch_calib.py` downloads them
+  from the COCO site.

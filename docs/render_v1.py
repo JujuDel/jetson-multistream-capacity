@@ -295,12 +295,15 @@ def main() -> None:
         V["rebuilt_control_sentence"] = (
             f"[M] The container image was later rebuilt from the same pinned base and lock file (id "
             f"`{V['rebuilt_image_id']}` vs `{V['main_image_id']}` for the main matrix; {lock_txt}, "
-            f"`results/env/image_lock_check.json`). An FP16 control run on the rebuilt image, same protocol, stays within {rb_max} % of the "
-            f"main matrix on every gated metric" + (f" ({n_exc} metric(s) above the threshold)" if n_exc else "")
-            + f" (threshold {f(float(g_rb[0]['threshold_pct']), 0)} %, Appendix A).")
+            f"`results/env/image_lock_check.json`). An FP16 control run on the rebuilt image (GPU-only trtexec and E2E, same "
+            f"protocol) stays within {rb_max} % of the main matrix on every gated metric"
+            + (f" ({n_exc} metric(s) above the threshold)" if n_exc else "")
+            + f" (threshold {f(float(g_rb[0]['threshold_pct']), 0)} %, temperatures excluded, Appendix A). "
+            f"Scope: FP16 only; FP32, INT8 and mAP were not re-run on the rebuilt image.")
         V["rebuilt_limit_sentence"] = (
             f"- Image rebuilt from the same pinned base and lock file after the main matrix; control run on the rebuilt "
-            f"image within {rb_max} % of the main matrix (2.4).")
+            f"image within {rb_max} % of the main matrix (2.4), for FP16 only (GPU-only and E2E); FP32, INT8 and mAP "
+            f"not re-run on the rebuilt image.")
         T["control_rebuilt"] = md_table(["Kind", "Metric", "Main matrix", "Rebuilt image", "delta (%)", "verdict (2 %)"],
                                         [[r["kind"], r["metric"], f(r["reference"]), f(r["control"]), f(r["delta_pct"]),
                                           r["verdict"]] for r in ctl_rb])

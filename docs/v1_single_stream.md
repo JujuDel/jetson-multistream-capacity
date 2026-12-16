@@ -82,7 +82,7 @@ The main matrix ran with an IDE and a coding agent connected; an FP16 control ru
 within 1.02 % of it on every gated metric (threshold 2 %, full table in
 Appendix A).
 
-[H] The container image was later rebuilt from the same pinned base and lock file (the main-matrix image `a299c7d6644d` is no longer available; all 109 pinned package versions of the lock file match the rebuilt image, `results/env/image_lock_check.json`). Pending: an FP16 control run on the rebuilt image.
+[M] The container image was later rebuilt from the same pinned base and lock file (id `cb2c35c477e3` vs `a299c7d6644d` for the main matrix; all 109 pinned package versions of the lock file match the rebuilt image, `results/env/image_lock_check.json`). An FP16 control run on the rebuilt image (GPU-only trtexec and E2E, same protocol) stays within 1.10 % of the main matrix on every gated metric (threshold 2 %, temperatures excluded, Appendix A). Scope: FP16 only; FP32, INT8 and mAP were not re-run on the rebuilt image.
 
 ## 3. Table v1 (25 W, jetson_clocks on, batch 1)
 
@@ -286,7 +286,7 @@ Incremental energy (run minus idle) is secondary, because it depends on what "id
 - No sustained regime: each measurement window lasts 60 s and the junction temperature at the end of a window
   reaches at most 67.7 °C (median over repetitions, main matrix). Thermal throttling over minutes is not
   covered; v2 adds a 10-minute run.
-- Image rebuilt from the same pinned base and lock file after the main matrix; control run on the rebuilt image pending.
+- Image rebuilt from the same pinned base and lock file after the main matrix; control run on the rebuilt image within 1.10 % of the main matrix (2.4), for FP16 only (GPU-only and E2E); FP32, INT8 and mAP not re-run on the rebuilt image.
 - E2E input = COCO images resized to 1080x1920, not camera frames; decode excluded.
 - tegrastats rails: VDD_CPU_GPU_CV is one rail (no separate GPU rail on this board).
   [H] The INA3221 reading is representative of the ~100 ms between samples.
@@ -351,6 +351,14 @@ preprocessing micro-benchmark 23 s of timed calls.
 Code written with Claude Code under my direction. I framed the question, chose the protocol and the methods, reviewed
 the results and every design decision, and can defend every number in this note.
 
+## 9. License and credits
+
+Code: Apache License 2.0. RF-DETR (Roboflow, Apache-2.0, <https://github.com/roboflow/rf-detr>): architecture,
+pretrained weights (downloaded by `rfdetr`, not redistributed) and export code. COCO 2017 (Lin et al., ECCV 2014,
+<https://cocodataset.org>): annotations CC BY 4.0, images under their Flickr authors' licenses; no image is
+redistributed, only ids, file names and hashes (`results/calib/`). The 48.4 AP reference is Roboflow's published
+figure for RF-DETR Nano (`results/map/reference_roboflow.json`).
+
 ## Appendix A. Control run without IDE
 
 FP16, same protocol as the main matrix, over plain SSH with no IDE or coding agent connected. Gated metrics must stay
@@ -379,4 +387,23 @@ within 2 %; temperatures are informative only.
 
 Control on the rebuilt image (FP16, over plain SSH, jetson_clocks on, same protocol):
 
-*Pending: `scripts/control_headless.sh rebuilt`.*
+| Kind | Metric | Main matrix | Rebuilt image | delta (%) | verdict (2 %) |
+|---|---|---|---|---|---|
+| trtexec | lat_p50_ms_median | 6.37 | 6.39 | 0.25 | ok |
+| trtexec | lat_p99_ms_median | 6.38 | 6.40 | 0.23 | ok |
+| trtexec | throughput_img_s_median | 156.92 | 156.54 | -0.24 | ok |
+| trtexec | VDD_IN_idle_mW_median | 6581.00 | 6513.00 | -1.03 | ok |
+| trtexec | VDD_IN_run_mW_median | 18597.00 | 18422.00 | -0.94 | ok |
+| trtexec | VDD_IN_mJ_per_img_total_median | 118.51 | 117.68 | -0.70 | ok |
+| trtexec | VDD_IN_mJ_per_img_incr_median | 76.60 | 76.07 | -0.69 | ok |
+| trtexec | tj_start_C_median | 62.84 | 61.22 | -2.59 | info (temperature) |
+| trtexec | tj_end_C_median | 66.66 | 65.31 | -2.02 | info (temperature) |
+| e2e | lat_p50_ms_median | 11.80 | 11.85 | 0.41 | ok |
+| e2e | lat_p99_ms_median | 12.09 | 12.12 | 0.31 | ok |
+| e2e | throughput_img_s_median | 84.39 | 84.02 | -0.44 | ok |
+| e2e | VDD_IN_idle_mW_median | 6552.00 | 6515.00 | -0.56 | ok |
+| e2e | VDD_IN_run_mW_median | 15464.00 | 15294.00 | -1.10 | ok |
+| e2e | VDD_IN_mJ_per_img_total_median | 183.23 | 182.12 | -0.61 | ok |
+| e2e | VDD_IN_mJ_per_img_incr_median | 105.62 | 104.48 | -1.08 | ok |
+| e2e | tj_start_C_median | 59.75 | 59.19 | -0.94 | info (temperature) |
+| e2e | tj_end_C_median | 62.84 | 62.38 | -0.74 | info (temperature) |
