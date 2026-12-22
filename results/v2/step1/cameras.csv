@@ -1,0 +1,15 @@
+run,rep,cam,n_due,n_processed,p50_ms,p99_ms,max_ms,backlog_window_start,backlog_window_end,backlog_median_first_third,backlog_median_last_third,served,p99_below_limit,processed_999_per_1000,backlog_not_growing,cpu_core_mean_pct
+results/v2/nstream/20261222-203735_25W_jc_fp16_nstream_n8_serial,0,0,900,592,17429.2824995,,,45,318,91,273,False,False,False,False,1.0 0.8 100.0 0.8 0.1 1.9
+results/v2/nstream/20261222-203735_25W_jc_fp16_nstream_n8_serial,0,1,900,592,17441.262422,,,45,318,91,273,False,False,False,False,1.0 0.8 100.0 0.8 0.1 1.9
+results/v2/nstream/20261222-203735_25W_jc_fp16_nstream_n8_serial,0,2,900,592,17453.2104235,,,45,318,92,273,False,False,False,False,1.0 0.8 100.0 0.8 0.1 1.9
+results/v2/nstream/20261222-203735_25W_jc_fp16_nstream_n8_serial,0,3,900,592,17465.264027999998,,,46,318,92,274,False,False,False,False,1.0 0.8 100.0 0.8 0.1 1.9
+results/v2/nstream/20261222-203735_25W_jc_fp16_nstream_n8_serial,0,4,900,592,17477.2629745,,,46,319,92,274,False,False,False,False,1.0 0.8 100.0 0.8 0.1 1.9
+results/v2/nstream/20261222-203735_25W_jc_fp16_nstream_n8_serial,0,5,900,592,17489.165535,,,46,319,92,274,False,False,False,False,1.0 0.8 100.0 0.8 0.1 1.9
+results/v2/nstream/20261222-203735_25W_jc_fp16_nstream_n8_serial,0,6,900,592,17501.157457499998,,,46,319,92,274,False,False,False,False,1.0 0.8 100.0 0.8 0.1 1.9
+results/v2/nstream/20261222-203735_25W_jc_fp16_nstream_n8_serial,0,7,900,592,17513.228054,,,46,319,92,274,False,False,False,False,1.0 0.8 100.0 0.8 0.1 1.9
+results/v2/nstream/20261222-203936_25W_jc_fp16_nstream_n1_gen,0,0,900,900,12.0579365,12.36314559,12.953911,0,0,0,0,True,True,True,True,3.5 0.5 13.3 2.7 0.2 0.1
+results/v2/nstream/20261222-203936_25W_jc_fp16_nstream_n1_gen,1,0,900,900,12.027249000000001,12.322624379999999,12.918992,0,0,0,0,True,True,True,True,3.5 5.2 1.9 9.0 0.2 0.0
+results/v2/nstream/20261222-203936_25W_jc_fp16_nstream_n1_gen,2,0,900,900,12.0342275,12.33268017,12.456811,0,0,0,0,True,True,True,True,0.9 0.7 8.5 10.4 0.2 0.1
+results/v2/nstream/20261222-204535_25W_jc_fp16_nstream_n1_virtual,0,0,900,900,12.101979499999999,12.39531782,13.267738,0,0,0,0,True,True,True,True,3.8 0.6 9.0 6.3 0.2 0.0
+results/v2/nstream/20261222-204535_25W_jc_fp16_nstream_n1_virtual,1,0,900,900,12.088653,12.369027560000001,13.112417,0,0,0,0,True,True,True,True,4.7 3.1 2.8 9.1 0.2 0.1
+results/v2/nstream/20261222-204535_25W_jc_fp16_nstream_n1_virtual,2,0,900,900,12.0627295,12.383969819999999,13.045608,0,0,0,0,True,True,True,True,4.4 2.2 8.4 5.8 0.1 0.1

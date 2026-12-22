@@ -1,0 +1,55 @@
+[v2n1 2026-12-22 20:29:51] jetson_clocks on; 935004308f9b02ce89c0629dab1be075e7f8d42531249323cc909cb45c314b41  docs/v2_protocol.md
+[bench] 20261222-202951_25W_jc_fp16_nstream_n1_closed: FP16 nstream, 3 reps -> results/v2/nstream/20261222-202951_25W_jc_fp16_nstream_n1_closed
+[bench] rep0: N=1 serial/closed p50=11.911 p99=12.224 ms valid=True  CPU per core (%) [1.8, 1.8, 49.1, 52.8, 0.3, 0.3]  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.011957451, 'steady_window_ge_required': True, 'nstream_run_valid': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.11255407333374023}
+[bench] rep1: N=1 serial/closed p50=11.869 p99=12.154 ms valid=True  CPU per core (%) [1.1, 2.4, 56.3, 42.7, 0.2, 0.1]  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.00800734, 'steady_window_ge_required': True, 'nstream_run_valid': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10652279853820801}
+[bench] rep2: N=1 serial/closed p50=11.855 p99=12.122 ms valid=True  CPU per core (%) [0.8, 11.8, 14.3, 75.6, 0.2, 0.1]  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.002420124, 'steady_window_ge_required': True, 'nstream_run_valid': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10653424263000488}
+[bench] done: results/v2/nstream/20261222-202951_25W_jc_fp16_nstream_n1_closed
+           pass  closed loop, N=1: throughput: 83.689 (-0.8 %)  [84.391 +/- 1.688 img/s (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: total: 11.869 (+0.6 %)  [11.798 +/- 0.236 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: copy: 0.749 (+3.0 %)  [0.727 +/- 0.050 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: pre: 2.429 (+1.0 %)  [2.405 +/- 0.050 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: infer: 7.323 (+0.3 %)  [7.302 +/- 0.146 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: d2h: 0.014 (+1.2 %)  [0.014 +/- 0.050 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: launch_to_sync: 9.881 (+0.3 %)  [9.851 +/- 0.197 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: post: 1.222 (+1.9 %)  [1.199 +/- 0.050 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+[bench] 20261222-203547_25W_jc_fp16_nstream_n8_null: FP16 nstream, 1 reps -> results/v2/nstream/20261222-203547_25W_jc_fp16_nstream_n8_null
+[bench] rep0: N=8 null/gen valid=True  CPU per core (%) [0.4, 0.3, 0.4, 0.5, 0.2, 0.2]  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0, 'steady_window_ge_required': True, 'nstream_run_valid': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10556411743164062}
+[bench] done: results/v2/nstream/20261222-203547_25W_jc_fp16_nstream_n8_null
+[bench] 20261222-203735_25W_jc_fp16_nstream_n8_serial: FP16 nstream, 1 reps -> results/v2/nstream/20261222-203735_25W_jc_fp16_nstream_n8_serial
+[bench] rep0: N=8 serial/gen served=False worst p99=infinite, 2464 frames unprocessed (camera 7) valid=True  CPU per core (%) [1.0, 0.8, 100.0, 0.8, 0.1, 1.9]  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0, 'steady_window_ge_required': True, 'nstream_run_valid': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10654282569885254}
+[bench] done: results/v2/nstream/20261222-203735_25W_jc_fp16_nstream_n8_serial
+[bench] 20261222-203936_25W_jc_fp16_nstream_n1_gen: FP16 nstream, 3 reps -> results/v2/nstream/20261222-203936_25W_jc_fp16_nstream_n1_gen
+[bench] rep0: N=1 serial/gen served=True worst p99=12.36 ms (camera 0) valid=True  CPU per core (%) [3.5, 0.5, 13.3, 2.7, 0.2, 0.1]  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0, 'steady_window_ge_required': True, 'nstream_run_valid': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10644006729125977}
+[bench] rep1: N=1 serial/gen served=True worst p99=12.32 ms (camera 0) valid=True  CPU per core (%) [3.5, 5.2, 1.9, 9.0, 0.2, 0.0]  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0, 'steady_window_ge_required': True, 'nstream_run_valid': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.1064612865447998}
+[bench] rep2: N=1 serial/gen served=True worst p99=12.33 ms (camera 0) valid=True  CPU per core (%) [0.9, 0.7, 8.5, 10.4, 0.2, 0.1]  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0, 'steady_window_ge_required': True, 'nstream_run_valid': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.1066904067993164}
+[bench] done: results/v2/nstream/20261222-203936_25W_jc_fp16_nstream_n1_gen
+[bench] 20261222-204535_25W_jc_fp16_nstream_n1_virtual: FP16 nstream, 3 reps -> results/v2/nstream/20261222-204535_25W_jc_fp16_nstream_n1_virtual
+[bench] rep0: N=1 serial/virtual served=True worst p99=12.40 ms (camera 0) valid=True  CPU per core (%) [3.8, 0.6, 9.0, 6.3, 0.2, 0.0]  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0, 'steady_window_ge_required': True, 'nstream_run_valid': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10649895668029785}
+[bench] rep1: N=1 serial/virtual served=True worst p99=12.37 ms (camera 0) valid=True  CPU per core (%) [4.7, 3.1, 2.8, 9.1, 0.2, 0.1]  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0, 'steady_window_ge_required': True, 'nstream_run_valid': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10654401779174805}
+[bench] rep2: N=1 serial/virtual served=True worst p99=12.38 ms (camera 0) valid=True  CPU per core (%) [4.4, 2.2, 8.4, 5.8, 0.1, 0.1]  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0, 'steady_window_ge_required': True, 'nstream_run_valid': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10642123222351074}
+[bench] done: results/v2/nstream/20261222-204535_25W_jc_fp16_nstream_n1_virtual
+wrote results/v2/step1/validation_n1.csv
+wrote results/v2/step1/cameras.csv
+           pass  closed loop, N=1: throughput: 83.689 (-0.8 %)  [84.391 +/- 1.688 img/s (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: total: 11.869 (+0.6 %)  [11.798 +/- 0.236 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: copy: 0.749 (+3.0 %)  [0.727 +/- 0.050 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: pre: 2.429 (+1.0 %)  [2.405 +/- 0.050 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: infer: 7.323 (+0.3 %)  [7.302 +/- 0.146 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: d2h: 0.014 (+1.2 %)  [0.014 +/- 0.050 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: launch_to_sync: 9.881 (+0.3 %)  [9.851 +/- 0.197 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: post: 1.222 (+1.9 %)  [1.199 +/- 0.050 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  n1_closed: run valid: 3 rep  [every check of every repetition]
+           pass  n8_null: run valid: 1 rep  [every check of every repetition]
+           pass  n8_serial: run valid: 1 rep  [every check of every repetition]
+           pass  n1_gen: run valid: 3 rep  [every check of every repetition]
+           pass  n1_virtual: run valid: 3 rep  [every check of every repetition]
+           pass  detections equal to v1: 0 different out of 29887  [0 different]
+           pass  generator p99 lateness at N=8, loaded - alone: 0.074 - 0.066 = +0.008 ms  [|gap| < 0.2 ms]
+           pass  n8_null: generator lateness: p99 0.066, p99.9 0.617, max 0.744 ms (worst rep)  [p99 < 0.5, p99.9 < 2, max <= 10 ms]
+           pass  n8_serial: generator lateness: p99 0.074, p99.9 0.089, max 0.285 ms (worst rep)  [p99 < 0.5, p99.9 < 2, max <= 10 ms]
+           pass  n1_gen: generator lateness: p99 0.025, p99.9 0.033, max 0.034 ms (worst rep)  [p99 < 0.5, p99.9 < 2, max <= 10 ms]
+           pass  N=8 in series breaks: served=[False]  [not served]
+result, no gate  N=1 at 15 fps: latency: p50 12.03, p99 per rep 12.36 / 12.32 / 12.33 ms  [12 ms (protocol, section 5)]
+result, no gate  N=1 at 15 fps: service time vs closed loop: 11.99 vs 11.87 ms (+1.1 %)  [a little longer [H]]
+result, no gate  cost of generator + pipe at N=1 (gen - virtual), p50: -0.054 ms  []
+[v2n1 2026-12-22 20:51:34] DONE

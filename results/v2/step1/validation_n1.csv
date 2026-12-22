@@ -1,0 +1,23 @@
+check,expected,measured,verdict,source
+"closed loop, N=1: throughput",84.391 +/- 1.688 img/s (v1: results/bench/20261214-144111_25W_jc_fp16_e2e),83.689 (-0.8 %),pass,results/v2/nstream/20261222-202951_25W_jc_fp16_nstream_n1_closed
+"closed loop, N=1: total",11.798 +/- 0.236 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e),11.869 (+0.6 %),pass,results/v2/nstream/20261222-202951_25W_jc_fp16_nstream_n1_closed
+"closed loop, N=1: copy",0.727 +/- 0.050 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e),0.749 (+3.0 %),pass,results/v2/nstream/20261222-202951_25W_jc_fp16_nstream_n1_closed
+"closed loop, N=1: pre",2.405 +/- 0.050 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e),2.429 (+1.0 %),pass,results/v2/nstream/20261222-202951_25W_jc_fp16_nstream_n1_closed
+"closed loop, N=1: infer",7.302 +/- 0.146 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e),7.323 (+0.3 %),pass,results/v2/nstream/20261222-202951_25W_jc_fp16_nstream_n1_closed
+"closed loop, N=1: d2h",0.014 +/- 0.050 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e),0.014 (+1.2 %),pass,results/v2/nstream/20261222-202951_25W_jc_fp16_nstream_n1_closed
+"closed loop, N=1: launch_to_sync",9.851 +/- 0.197 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e),9.881 (+0.3 %),pass,results/v2/nstream/20261222-202951_25W_jc_fp16_nstream_n1_closed
+"closed loop, N=1: post",1.199 +/- 0.050 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e),1.222 (+1.9 %),pass,results/v2/nstream/20261222-202951_25W_jc_fp16_nstream_n1_closed
+n1_closed: run valid,every check of every repetition,3 rep,pass,results/v2/nstream/20261222-202951_25W_jc_fp16_nstream_n1_closed
+n8_null: run valid,every check of every repetition,1 rep,pass,results/v2/nstream/20261222-203547_25W_jc_fp16_nstream_n8_null
+n8_serial: run valid,every check of every repetition,1 rep,pass,results/v2/nstream/20261222-203735_25W_jc_fp16_nstream_n8_serial
+n1_gen: run valid,every check of every repetition,3 rep,pass,results/v2/nstream/20261222-203936_25W_jc_fp16_nstream_n1_gen
+n1_virtual: run valid,every check of every repetition,3 rep,pass,results/v2/nstream/20261222-204535_25W_jc_fp16_nstream_n1_virtual
+detections equal to v1,0 different,0 different out of 29887,pass,results/v2/nstream
+"generator p99 lateness at N=8, loaded - alone",|gap| < 0.2 ms,0.074 - 0.066 = +0.008 ms,pass,results/v2/nstream/20261222-203735_25W_jc_fp16_nstream_n8_serial; results/v2/nstream/20261222-203547_25W_jc_fp16_nstream_n8_null
+n8_null: generator lateness,"p99 < 0.5, p99.9 < 2, max <= 10 ms","p99 0.066, p99.9 0.617, max 0.744 ms (worst rep)",pass,results/v2/nstream/20261222-203547_25W_jc_fp16_nstream_n8_null
+n8_serial: generator lateness,"p99 < 0.5, p99.9 < 2, max <= 10 ms","p99 0.074, p99.9 0.089, max 0.285 ms (worst rep)",pass,results/v2/nstream/20261222-203735_25W_jc_fp16_nstream_n8_serial
+n1_gen: generator lateness,"p99 < 0.5, p99.9 < 2, max <= 10 ms","p99 0.025, p99.9 0.033, max 0.034 ms (worst rep)",pass,results/v2/nstream/20261222-203936_25W_jc_fp16_nstream_n1_gen
+N=8 in series breaks,not served,served=[False],pass,results/v2/nstream/20261222-203735_25W_jc_fp16_nstream_n8_serial
+N=1 at 15 fps: latency,"12 ms (protocol, section 5)","p50 12.03, p99 per rep 12.36 / 12.32 / 12.33 ms","result, no gate",results/v2/nstream/20261222-203936_25W_jc_fp16_nstream_n1_gen
+N=1 at 15 fps: service time vs closed loop,a little longer [H],11.99 vs 11.87 ms (+1.1 %),"result, no gate",results/v2/nstream/20261222-203936_25W_jc_fp16_nstream_n1_gen
+"cost of generator + pipe at N=1 (gen - virtual), p50",,-0.054 ms,"result, no gate",results/v2/nstream/20261222-203936_25W_jc_fp16_nstream_n1_gen; results/v2/nstream/20261222-204535_25W_jc_fp16_nstream_n1_virtual

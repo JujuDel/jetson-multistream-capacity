@@ -1,0 +1,37 @@
+{
+  "run_id": "20261222-210055_25W_jc_fp16st_trtexec_round3",
+  "kind": "trtexec",
+  "engine": "data/engines/rfdetr-nano_b1_op17_fp16st_trt10.16.engine",
+  "engine_info": {
+    "record": "results/v2/engines/rfdetr-nano_b1_op17_fp16st_trt10.16.json",
+    "precision": "fp16st",
+    "label": "FP16 (strongly typed)",
+    "engine_sha256": "932451654de839a60b254c6ae0a94cdeef0ece64459fd35845e17b7c983dd4e0",
+    "onnx": "data/models/rfdetr-nano_b1_op17_fp16explicit.onnx",
+    "trtexec_version": "101601"
+  },
+  "power_mode": "25W",
+  "clocks": "jc",
+  "args": {
+    "kind": "trtexec",
+    "engine": "data/engines/rfdetr-nano_b1_op17_fp16st_trt10.16.engine",
+    "expect_mode": "25W",
+    "expect_clocks": "on",
+    "reps": 1,
+    "idle_s": 30,
+    "warmup_s": 10,
+    "duration_s": 60,
+    "min_iters": 1000,
+    "tegrastats_ms": 100,
+    "cooldown_max_tj": null,
+    "cooldown_timeout_s": 600,
+    "tag": "round3",
+    "engine_record": "results/v2/engines/rfdetr-nano_b1_op17_fp16st_trt10.16.json",
+    "label": null,
+    "out_root": "results/v2/int8_vs_base"
+  },
+  "worker_extra_args": [],
+  "reps": [
+    "rep0.json"
+  ]
+}
