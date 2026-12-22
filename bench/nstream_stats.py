@@ -102,14 +102,24 @@ def durations_ms(r: dict) -> dict:
 
 
 def utilization(rows: list[dict], w0: int, w1: int) -> dict:
-    """Share of the window, over the frames whose GPU work ended in it. The wait for the GPU spins (as in v1): its CPU
-    time is reported apart, it is not work."""
+    """Share of the window, over the frames whose GPU work ended in it. stream_occupied = pre + infer + d2h between CUDA
+    events: the stream had a frame in progress. It includes the kernel-by-kernel launches, so it is not the load of the
+    GPU (tegrastats GR3D is reported next to it). The wait for the GPU spins (as in v1): its CPU time is not work."""
     win = [r for r in rows if r["synced_ns"] is not None and w0 <= r["synced_ns"] < w1]
     ns = w1 - w0
     share = lambda c, k=1.0: 100 * k * sum(r[c] for r in win) / ns  # noqa: E731
-    return {"n_frames": len(win), "gpu_busy_pct": sum(share(c, 1e6) for c in ("pre_ms", "infer_ms", "d2h_ms")),
-            "gpu_idle_between_frames_pct": share("gpu_gap_ms", 1e6), "cpu_copy_and_launch_pct": share("cpu_submit_ns"),
+    return {"n_frames": len(win), "stream_occupied_pct": sum(share(c, 1e6) for c in ("pre_ms", "infer_ms", "d2h_ms")),
+            "stream_idle_between_frames_pct": share("gpu_gap_ms", 1e6), "cpu_copy_and_launch_pct": share("cpu_submit_ns"),
             "cpu_post_pct": share("cpu_post_ns"), "cpu_spin_wait_pct": share("cpu_wait_ns")}
+
+
+def avoidable_idle(rows: list[dict], w0: float, w1: float) -> dict:
+    """Idle time of the stream before frames that had already been emitted when it became free (protocol, A10): an upper
+    bound of what one more slot could recover. `rows` in processing order; any time unit, as long as it is the same."""
+    done = [r for r in rows if r["synced_ns"] is not None]
+    gaps = [r["gpu_gap_ms"] for p, r in zip(done, done[1:]) if w0 <= r["synced_ns"] < w1 and r["emit_ns"] <= p["synced_ns"]]
+    return {"n": len(gaps), "total_ms": sum(gaps), "p50_ms": pct_inf(sorted(gaps), 50) if gaps else 0.0,
+            "max_ms": max(gaps, default=0.0)}
 
 
 def analyze(rows: list[dict], n_cams: int, w0: int, w1: int, deadline: int, n_expected_per_cam: int | None) -> dict:

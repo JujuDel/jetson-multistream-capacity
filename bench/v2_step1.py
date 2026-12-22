@@ -38,9 +38,9 @@ def row(check: str, expected: str, measured: str, ok: bool | None, source) -> di
             "verdict": "result, no gate" if ok is None else "pass" if ok else "FAIL", "source": str(source)}
 
 
-def closed_checks(root: Path) -> list[dict]:
+def closed_checks(root: Path, tag: str = "n1_closed") -> list[dict]:
     ref_src, ref = v1()
-    d, reps = load(root, "n1_closed")
+    d, reps = load(root, tag)
     ws = [r["worker"] for r in reps]
     got = {"throughput": med(w["throughput_img_s"] for w in ws),
            **{s: med(w["processed_frames_ms"][s]["p50"] for w in ws) for s in ("total", *STAGES)}}
@@ -97,11 +97,12 @@ def all_checks(root: Path) -> tuple[list[dict], list[dict]]:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--gate-closed", action="store_true")
+    ap.add_argument("--closed-tag", default="n1_closed", help="with --gate-closed: tag of the run to check")
     ap.add_argument("--root", type=Path, default=Path("results/v2/nstream"))
     ap.add_argument("--out", type=Path, default=Path("results/v2/step1"))
     a = ap.parse_args()
     if a.gate_closed:
-        rows = closed_checks(a.root)
+        rows = closed_checks(a.root, a.closed_tag)
     else:
         rows, cams = all_checks(a.root)
         write_csv(a.out / "validation_n1.csv", rows)

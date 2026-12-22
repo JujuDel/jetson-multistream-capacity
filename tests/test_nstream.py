@@ -214,6 +214,26 @@ class Faults(RealProcess):
         o = go("--n", "8", "--mode", "null")
         self.assertEqual((o["n_images"], o["generator"]["n"]), (600, 360))
 
+    def test_no_garbage_collection_during_the_run_and_memory_recorded(self):
+        import gc
+
+        seen = []
+        gc.callbacks.append(cb := lambda phase, info: seen.append(wk.now()))
+        try:
+            for source in ("gen", "closed"):
+                seen.clear()
+                o = go("--n", "1", "--mode", "serial", "--source", source)
+                self.assertTrue(o["gc_disabled"])
+                t0, t1 = o["window_start_unix"] - 1, o["window_end_unix"]
+                off = wk.time.time_ns() - wk.now()
+                self.assertEqual([t for t in seen if t0 < (t + off) / 1e9 < t1], [])
+                self.assertGreater(len(seen), 0)  # the collection before T0: the probe works
+                m = o["process_rss_mb"]
+                self.assertGreater(min(m["window_start"], m["window_end"]), 1)
+                self.assertTrue(gc.isenabled())
+        finally:
+            gc.callbacks.remove(cb)
+
     def test_generator_core_is_not_given_to_the_pipeline(self):
         o = go("--n", "1", "--mode", "null")
         self.assertEqual(o["generator"]["core"], 5)

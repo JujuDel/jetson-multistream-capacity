@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gc
 import gzip
 import json
 import os
@@ -158,6 +159,8 @@ class Runner:
         self.pipe, self.src, self.deadline, self.pause = pipe, src, deadline_ns, pause
         self.rows: list[dict] = []
         self.pause_done: tuple[int, int] | None = None
+        self.rss_at: list[int] = []  # when to read the memory of the process (start and end of the window)
+        self.rss_mb: list[float] = []
 
     def take(self) -> dict | None:
         """Next frame to process. Frames taken after the deadline are recorded as not processed."""
@@ -166,6 +169,9 @@ class Runner:
             r = dict.fromkeys(COLS)
             r["cam"], r["img"], r["k"], r["due_ns"], r["emit_ns"] = d
             self.rows.append(r)
+            if self.rss_at and t >= self.rss_at[0]:
+                self.rss_at.pop(0)
+                self.rss_mb.append(rss_mb())
             if self.deadline is not None and t >= self.deadline:
                 continue
             r["take_ns"] = t
@@ -230,6 +236,12 @@ class Runner:
             th.join()
         if err:
             raise err[0]
+
+
+def rss_mb() -> float:
+    """Resident memory of this process (/proc/self/statm). GPU buffers are not in it: see RAM in the tegrastats log."""
+    with open("/proc/self/statm") as f:
+        return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE") / 2**20
 
 
 def prewarm(run: Runner, n: int) -> None:
@@ -298,6 +310,9 @@ def run(a: argparse.Namespace) -> dict:
     r = Runner(pipe, src, None, None)
     if pipe:
         prewarm(r, a.prewarm)
+    gc.collect()  # no collector pause during the run, as in the generator (protocol, A10)
+    gc.freeze()
+    gc.disable()
     unix_minus_mono = time.time_ns() - now()
     t0 = src.start()
     w0 = t0 + round(a.warmup_s * NS)
@@ -306,7 +321,12 @@ def run(a: argparse.Namespace) -> dict:
     r.deadline = w1 + round(DRAIN_S * NS) if open_loop else None
     if a.inject_pause_ms:
         r.pause = (w0 + round(a.inject_at_s * NS), round(a.inject_pause_ms * 1e6))
+    r.rss_at = [w0, w1]
     {"serial": r.serial, "overlap": r.overlap, "null": r.null}[a.mode]()
+    r.rss_mb += [rss_mb() for _ in r.rss_at]  # closed loop: no frame is taken after the window
+    gc_off = not gc.isenabled()
+    gc.unfreeze()
+    gc.enable()
     if not open_loop:
         w0, w1 = src.window
     gen = src.finish()
@@ -322,12 +342,13 @@ def run(a: argparse.Namespace) -> dict:
         "threshold": a.threshold, "num_select": a.num_select, **meta,
         "cores": {"generator": a.gen_core if a.source == "gen" else None, "pipeline": cores},
         "window_start_unix": (w0 + unix_minus_mono) / 1e9, "window_end_unix": (w1 + unix_minus_mono) / 1e9,
-        "window_s": (w1 - w0) / 1e9, "generator": gen,
+        "window_s": (w1 - w0) / 1e9, "generator": gen, "gc_disabled": gc_off,
+        "process_rss_mb": {"window_start": r.rss_mb[0], "window_end": r.rss_mb[1], "growth": r.rss_mb[1] - r.rss_mb[0]},
         "fake_pipeline_ms": a.fake_ms, "injected_pause_ms": a.inject_pause_ms or None,
     }
     valid = {"all_frames_emitted": gen["status"] == "ok" and gen["n_emitted"] == gen["n_scheduled"],
              "all_frames_received": len(r.rows) == gen["n_emitted"], "no_fault_injected": not a.inject_pause_ms,
-             "real_pipeline": not a.fake_ms}
+             "real_pipeline": not a.fake_ms, "gc_disabled_all_along": gc_off}
     if a.source == "gen":
         out["generator"] |= generator_report(r.rows, w0, w1)
         valid["generator_on_time"] = out["generator"]["ok"]
@@ -360,6 +381,8 @@ def headline(o: dict) -> str:
     elif "processed_frames_ms" in o:
         t = o["processed_frames_ms"]["total"]
         s += f" p50={t['p50']:.3f} p99={t['p99']:.3f} ms"
+    if "utilization" in o:
+        s += f" stream occupied {o['utilization']['stream_occupied_pct']:.0f} %"
     return s + f" valid={o['valid']['ok']}" + ("" if o["valid"]["ok"] else f" {[k for k, v in o['valid'].items() if not v]}")
 
 

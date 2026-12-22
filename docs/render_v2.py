@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import random
 import re
+import statistics
 import sys
 from pathlib import Path
 
@@ -35,7 +36,8 @@ def worst_latency_random(seed: int, n: int, service_ms: float) -> float:
     return worst
 
 
-def values() -> dict[str, str]:
+def bounds() -> dict:
+    """Numbers behind section 5, from v1: throughput bound (img/s) and time per frame (ms) of each configuration."""
     b = v1_baselines()
     e2e = V1_RUNS["fp16"][1]
     row = next(r for r in rcsv("results/bench/summary.csv") if r["run_id"] == e2e)
@@ -45,6 +47,27 @@ def values() -> dict[str, str]:
     gain = 1 - pre["float_resize"]["p50"] / pre["current"]["p50"]
     gpu_ms = b["fp16"]["pre_p50_ms"] + b["fp16"]["infer_p50_ms"]
     fr_ms = b["fp16"]["pre_p50_ms"] * (1 - gain) + b["fp16"]["infer_p50_ms"]
+    cpu_ms = e2e_ms - gpu_ms  # copy, D2H, post and the residual: once per frame, outside the GPU
+    return {"b": b, "e2e_ms": e2e_ms, "jitter": jitter, "gain": gain, "gpu_ms": gpu_ms, "fr_ms": fr_ms, "cpu_ms": cpu_ms,
+            "ips": {"serial": serial, "overlap": 1000 / gpu_ms, "fr": 1000 / fr_ms}}
+
+
+def predicted_ms(B: dict, config: str, n: int, seed: int | None = None) -> float | None:
+    """Section 5: latency of the worst camera; None = break (load >= 1). seed None: synchronized phases. Random phases were
+    predicted in series only."""
+    if n * FPS >= B["ips"][config]:
+        return None
+    if seed is not None:
+        if config != "serial":
+            raise ValueError("no prediction for random phases outside series")
+        return worst_latency_random(seed, n, B["e2e_ms"])
+    return {"serial": n * B["e2e_ms"], "overlap": B["cpu_ms"] + n * B["gpu_ms"], "fr": B["cpu_ms"] + n * B["fr_ms"]}[config]
+
+
+def values() -> dict[str, str]:
+    B = bounds()
+    b, e2e_ms, jitter, gain, gpu_ms, fr_ms, cpu_ms = (B[k] for k in ("b", "e2e_ms", "jitter", "gain", "gpu_ms", "fr_ms", "cpu_ms"))
+    serial = B["ips"]["serial"]
     V = {"serial_ips": f(serial, 1), "overlap_ips": f(1000 / gpu_ms, 1), "fr_ips": f(1000 / fr_ms, 1),
          "gpu_ms": f(gpu_ms), "fr_gain": f(100 * gain, 0), "period": f(1000 / FPS, 1)}
     for k, ips, n in (("serial", serial, 5), ("overlap", 1000 / gpu_ms, 6), ("fr", 1000 / fr_ms, 7)):
@@ -53,16 +76,14 @@ def values() -> dict[str, str]:
         V[f"{p}_graph"], V[f"{p}_infer"] = f(b[p]["graph_p50_ms"]), f(b[p]["infer_p50_ms"])
         V[f"{p}_gap"] = f(b[p]["infer_p50_ms"] - b[p]["graph_p50_ms"])
         V[f"fus_{p}"] = str(b[p]["layers"]["fusion"])
-    cpu_ms = e2e_ms - gpu_ms  # copy, D2H, post and the residual: once per frame, outside the GPU
-    cols = {"serial": lambda n: n * e2e_ms, "overlap": lambda n: cpu_ms + n * gpu_ms, "fr": lambda n: cpu_ms + n * fr_ms}
-    ips = {"serial": serial, "overlap": 1000 / gpu_ms, "fr": 1000 / fr_ms}
 
     def cell(k: str, n: int) -> str:
-        load = n * FPS / ips[k]
-        return f(cols[k](n), 0) if load < 1 else f"break (load {f(100 * load, 0)} %)"
+        p = predicted_ms(B, k, n)
+        return f"break (load {f(100 * n * FPS / B['ips'][k], 0)} %)" if p is None else f(p, 0)
 
     def rnd(n: int) -> str:
-        return " / ".join(f(worst_latency_random(s, n, e2e_ms), 0) for s in (0, 1, 2)) if n * FPS < serial else "break"
+        p = [predicted_ms(B, "serial", n, s) for s in (0, 1, 2)]
+        return "break" if None in p else " / ".join(f(x, 0) for x in p)
 
     V["table_p99"] = md_table(["N", "Serial, synchronized", "Serial, random phases (seeds 0 / 1 / 2)",
                                "Overlap, synchronized", "Overlap + `float_resize`, synchronized"],
@@ -97,6 +118,9 @@ def amendments(b: dict, cpu_ms: float, fr_ms: float) -> dict[str, str]:
     V["gate"] = f(GATE_PCT, 0)
     row = next(r for r in rcsv("results/bench/summary.csv") if r["run_id"] == V1_RUNS["fp16"][1])
     V["e2e2"] = f(row["lat_p50_ms_median"])
+    closed = [rjson(str(p.relative_to(REPO)))["worker"]["processed_frames_ms"] for p in
+              sorted((REPO / "results/v2/nstream").glob("*_nstream_n1_closed/rep?.json"))]
+    V["slot_cpu"] = f(sum(statistics.median(r[k]["p50"] for r in closed) for k in ("post", "copy", "launch")), 1)
     return V
 
 

@@ -226,3 +226,28 @@ than in closed loop. The same runs without generator process and pipe give the c
 graph, 3 repetitions each. The net effect of the Q/DQ pairs at batch 1 is called close to zero if it is within
 {{gate}} %. "Net" matters: {{fus_lost}} fusions are lost and the input conversion costs more, so a net effect close to zero
 means that INT8 arithmetic makes up for it, not that Q/DQ pairs are free. The v1 text is corrected after that run.
+
+### 2026-12-22, evening, after the N = 1 validation and before rows 1 and 2
+
+Known when this was written: the N = 1 validation, one run at N = 8 in series, not served (`results/v2/step1/`), and A9: INT8
+is within {{gate}} % of its own FP16 base in each of the 3 rounds (`results/v2/int8_vs_base/`). No other N had been run.
+
+**A10. Worker and reading rules for rows 1 and 2.**
+
+- **Garbage collector.** After the first calls and before T0, the worker runs `gc.collect()`, `gc.freeze()` and
+  `gc.disable()`, as the generator already does. Reason: at a load of 96 % a pause is caught up slowly and could fail a
+  10-minute run by itself. A system in production would have to do the same. The resident memory of the process is recorded
+  at the start and at the end of the window. The worker has changed, so the blocking part of A8 is run again first.
+- **`gpu_busy_pct` becomes `stream_occupied_pct`.** It is pre + infer + d2h between CUDA events, and includes the
+  launches, kernel by kernel: the stream had a frame in progress, which does not mean that the GPU was computing. The GPU
+  load of tegrastats is reported next to it. Neither is enough to say that the GPU saturates: the intervention of section 2
+  is needed.
+- **Invalid runs.** An invalid run (generator late, frame missing, detections different from v1, clocks) is run again
+  once, and both stay in `results/`. An N that is not served is a result, not an invalid run. If a repetition has no valid
+  result after that, its N is "not served" if another repetition fails, and has no verdict otherwise.
+- **CPU contention (GIL).** The p50 of copy, launch and post in overlap is compared with series at the same N and phases.
+  More than 10 % longer counts as contention; post then moves to its own process, as an amendment.
+- **Are 2 slots enough?** The idle time of the stream before a frame counts as avoidable if that frame had already been
+  emitted when the stream became free. This is an upper bound of what a third slot could recover. 2 slots are enough if
+  it stays below {{gate}} % of the window at every N. [D] They should be: after a frame ends on the GPU, post, copy and launch of the
+  next one to enter take {{slot_cpu}} ms (`n1_closed`, p50), less than the {{gpu_ms}} ms of the frame that is then running.

@@ -39,6 +39,7 @@ IMAGE = "jmc:r39.2-trt10.16-torch2.14.1"  # measurement tag; smoke tests build j
 PRECISION_LABEL = {"fp32": "FP32 (TF32)", "fp16": "FP16", "int8": "INT8 (Q/DQ, rest FP16)",
                    "fp16st": "FP16 (strongly typed)"}
 WORKER = {"trtexec": "bench/worker_trtexec.py", "e2e": "bench/worker_e2e.py", "nstream": "bench/worker_nstream.py"}
+INVALID_RC = 3  # nstream: the run finished and is recorded, but a validity check failed (a camera not served is valid)
 
 
 def engine_record(engine: Path, rec_path: Path | None = None, label: str | None = None) -> dict:
@@ -169,6 +170,7 @@ def main() -> None:
     ap.add_argument("--expect-clocks", required=True, choices=["on", "off", "any"],
                     help="required jetson_clocks state (checked at the start and end of every rep)")
     ap.add_argument("--reps", type=int, default=3)
+    ap.add_argument("--first-rep", type=int, default=0, help="number of the first repetition (nstream: seed of its phases)")
     ap.add_argument("--idle-s", type=float, default=30)
     ap.add_argument("--warmup-s", type=float, default=10)
     ap.add_argument("--duration-s", type=float, default=60, help="minimum steady-state measurement window")
@@ -195,13 +197,15 @@ def main() -> None:
     run_dir = REPO / args.out_root / run_id
     run_dir.mkdir(parents=True, exist_ok=False)
     print(f"[bench] {run_id}: {eng['label']} {args.kind}, {args.reps} reps -> {run_dir.relative_to(REPO)}", flush=True)
-    reps = []
-    for k in range(args.reps):
+    reps, all_ok = [], True
+    for k in range(args.first_rep, args.first_rep + args.reps):
         r = run_rep(args, run_dir, k, worker_extra)
         reps.append(f"rep{k}.json")
         if args.kind == "nstream":
-            print(f"[bench] rep{k}: {headline(r['worker'])}  CPU per core (%) "
-                  f"{r['power']['run_stats']['cpu_core_mean_pct']}  checks={r['checks']}", flush=True)
+            rs, failed = r["power"]["run_stats"], [c for c, v in r["checks"].items() if v is False]
+            all_ok &= not failed
+            print(f"[bench] rep{k}: {headline(r['worker'])}  GR3D {rs['gr3d_pct']['mean']:.0f} %  CPU per core (%) "
+                  f"{rs['cpu_core_mean_pct']}" + (f"  FAILED CHECKS {failed}" if failed else ""), flush=True)
             continue
         lat = r["worker"].get("latency_ms", {}).get("total") or r["worker"]["gpu_compute_ms"]
         vin = r["power"]["rails"]["VDD_IN"]
@@ -213,6 +217,8 @@ def main() -> None:
            "power_mode": args.expect_mode, "clocks": clk, "args": vars(args), "worker_extra_args": worker_extra, "reps": reps}
     (run_dir / "run.json").write_text(json.dumps(run, indent=2))
     print(f"[bench] done: {run_dir.relative_to(REPO)}", flush=True)
+    if not all_ok:
+        sys.exit(INVALID_RC)
 
 
 if __name__ == "__main__":
