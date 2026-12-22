@@ -1,0 +1,173 @@
+{
+  "rules": "docs/v2_protocol.md section 6",
+  "thresholds": {
+    "gate_pct": 2.0,
+    "confirmed_share": 0.8,
+    "refuted_share": 0.2
+  },
+  "v1_baselines": {
+    "fp16": {
+      "graph_p50_ms": 6.37109,
+      "infer_p50_ms": 7.30182409286499,
+      "pre_p50_ms": 2.404576063156128,
+      "layers": {
+        "fusion": 34,
+        "gemm": 40,
+        "kgen": 100,
+        "Reformat": 1,
+        "total": 209,
+        "ms": {
+          "fusion": 2.7854716,
+          "gemm": 1.7535774999999998,
+          "kgen": 2.57187922,
+          "Reformat": 0.0503878,
+          "total": 7.7178276199999996
+        }
+      },
+      "source": [
+        "results/bench/20261214-142429_25W_jc_fp16_trtexec",
+        "results/bench/20261214-144111_25W_jc_fp16_e2e",
+        "results/profile/rfdetr-nano_b1_op17_fp16_trt10.16"
+      ]
+    },
+    "int8": {
+      "graph_p50_ms": 6.74219,
+      "infer_p50_ms": 7.954495906829834,
+      "pre_p50_ms": 2.42084801197052,
+      "layers": {
+        "fusion": 9,
+        "gemm": 70,
+        "kgen": 135,
+        "Reformat": 19,
+        "total": 272,
+        "ms": {
+          "fusion": 0.17339,
+          "gemm": 3.5668683000000003,
+          "kgen": 3.673034280000001,
+          "Reformat": 0.5761656,
+          "total": 8.516189780000001
+        }
+      },
+      "source": [
+        "results/bench/20261214-142958_25W_jc_int8_trtexec",
+        "results/bench/20261214-144656_25W_jc_int8_e2e",
+        "results/profile/rfdetr-nano_b1_op17_int8_trt10.16"
+      ]
+    }
+  },
+  "witness": {
+    "run": "results/v2/bench/20261222-184532_25W_jc_fp16_trtexec_witness",
+    "p50_ms": 6.38867,
+    "v1_p50_ms": 6.37109,
+    "delta_pct": 0.27593394536884475,
+    "threshold_pct": 2.0,
+    "pass": true
+  },
+  "control1": [
+    {
+      "engine": "FP16",
+      "graph_p50_ms_v1": 6.3711,
+      "infer_stage_p50_ms_v1": 7.3018,
+      "gap_ms": 0.9307,
+      "no_graph_p50_ms": 7.332,
+      "no_graph_p50_ms_min_rep": 7.3203,
+      "no_graph_p50_ms_max_rep": 7.3438,
+      "no_graph_p99_ms": 7.3672,
+      "no_graph_enqueue_p50_ms": 1.7,
+      "explained_share_pct": 103.2,
+      "explained_share_pct_vs_witness": 103.3,
+      "unexplained_ms": -0.0302,
+      "verdict": "confirmed",
+      "source": "results/v2/bench/20261222-185108_25W_jc_fp16_trtexec_nograph"
+    },
+    {
+      "engine": "INT8 (Q/DQ, rest FP16)",
+      "graph_p50_ms_v1": 6.7422,
+      "infer_stage_p50_ms_v1": 7.9545,
+      "gap_ms": 1.2123,
+      "no_graph_p50_ms": 7.9414,
+      "no_graph_p50_ms_min_rep": 7.9258,
+      "no_graph_p50_ms_max_rep": 7.9648,
+      "no_graph_p99_ms": 7.9785,
+      "no_graph_enqueue_p50_ms": 2.3,
+      "explained_share_pct": 98.9,
+      "explained_share_pct_vs_witness": "",
+      "unexplained_ms": 0.0131,
+      "verdict": "confirmed",
+      "source": "results/v2/bench/20261222-185644_25W_jc_int8_trtexec_nograph"
+    }
+  ],
+  "control2": {
+    "n_fusion_fp16st": 34,
+    "typing_share_pct": 0.0,
+    "quantization_share_pct": 100.0,
+    "cause": "quantization",
+    "p50_delta_pct_vs_v1_fp16": 6.928327805760093,
+    "p50_delta_pct_vs_witness": 6.634088159194329,
+    "more_than_2pct_faster_than_v1_fp16": false,
+    "verify": "PASS",
+    "verify_n_dets": [
+      4,
+      4
+    ],
+    "verify_min_iou": 0.9979,
+    "run": "results/v2/bench/20261222-190220_25W_jc_fp16st_trtexec",
+    "reformat": {
+      "n": {
+        "fp16": 1,
+        "fp16st": 18,
+        "int8": 19
+      },
+      "by_category": {
+        "fp16": {
+          "reformat_qdq": {
+            "n": 0,
+            "ms": 0
+          },
+          "reformat_other": {
+            "n": 1,
+            "ms": 0.0503878
+          }
+        },
+        "fp16st": {
+          "reformat_qdq": {
+            "n": 0,
+            "ms": 0
+          },
+          "reformat_other": {
+            "n": 18,
+            "ms": 0.3722725
+          }
+        },
+        "int8": {
+          "reformat_qdq": {
+            "n": 6,
+            "ms": 0.1678817
+          },
+          "reformat_other": {
+            "n": 13,
+            "ms": 0.40828390000000003
+          }
+        }
+      },
+      "ms_total": {
+        "fp16": 0.0503878,
+        "fp16st": 0.3722725,
+        "int8": 0.5761656
+      },
+      "positions": {
+        "fp16": 1,
+        "fp16st": 18,
+        "int8": 18
+      },
+      "positions_in_both_fp16st_and_int8": 18,
+      "of_which_same_category": 12,
+      "ms_at_common_positions": {
+        "fp16st": 0.3722,
+        "int8": 0.5762
+      },
+      "share_of_int8_extra_reformat_ms_already_in_fp16st_pct": 61.220671546040926,
+      "note": "same position does not prove same cause; strong typing and explicit casts are not separated"
+    }
+  }
+}

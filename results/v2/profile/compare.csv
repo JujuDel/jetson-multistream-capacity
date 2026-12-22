@@ -1,0 +1,2 @@
+engine,gpu_compute_mean_ms,sum_layers_profiled_ms,n_layers,reformat_qdq_n,reformat_qdq_ms,reformat_other_n,reformat_other_ms,myelin_n,myelin_ms,conv_n,conv_ms,sync_n,sync_ms,other_n,other_ms,int8_boundary_n,int8_boundary_ms,int8_boundary_reformat_n,int8_boundary_reformat_ms,dtype_boundary_n,dtype_boundary_ms
+rfdetr-nano_b1_op17_fp16st_trt10.16,6.81566,8.3779,237,0,0.0,18,0.3723,186,7.4457,9,0.56,24,0.0,0,0.0,0,0,0,0,40,0.9464

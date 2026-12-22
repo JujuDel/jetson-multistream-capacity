@@ -1,0 +1,11 @@
+engine,rank,avg_ms,pct,layer_type,category,module,in_dtypes,out_dtypes,name
+rfdetr-nano_b1_op17_fp16st_trt10.16,1,0.2058,2.46,CaskConvolution,conv,backbone.embeddings,FP16,FP16,/backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/projection/Conv
+rfdetr-nano_b1_op17_fp16st_trt10.16,2,0.1276,1.52,fusion,myelin,backbone.dinov2.layer04,FP16,FP16,__myl_Fc_myl3_39
+rfdetr-nano_b1_op17_fp16st_trt10.16,3,0.1176,1.4,fusion,myelin,backbone.dinov2.layer10,FP16,FP16,__myl_Fc_myl3_85
+rfdetr-nano_b1_op17_fp16st_trt10.16,4,0.1173,1.4,fusion,myelin,backbone.dinov2.layer05,FP16,FP16,__myl_Fc_myl3_46
+rfdetr-nano_b1_op17_fp16st_trt10.16,5,0.1169,1.4,fusion,myelin,backbone.dinov2.layer11,FP16,FP16,__myl_Fc_myl3_92
+rfdetr-nano_b1_op17_fp16st_trt10.16,6,0.1169,1.4,fusion,myelin,backbone.dinov2.layer06,FP16,FP16,__myl_Fc_myl3_53
+rfdetr-nano_b1_op17_fp16st_trt10.16,7,0.1166,1.39,fusion,myelin,backbone.dinov2.layer07,FP16,FP16,__myl_Fc_myl3_62
+rfdetr-nano_b1_op17_fp16st_trt10.16,8,0.1156,1.38,fusion,myelin,backbone.dinov2.layer09,FP16,FP16,__myl_Fc_myl3_76
+rfdetr-nano_b1_op17_fp16st_trt10.16,9,0.1154,1.38,fusion,myelin,backbone.dinov2.layer08,FP16,FP16,__myl_Fc_myl3_69
+rfdetr-nano_b1_op17_fp16st_trt10.16,10,0.1147,1.37,fusion,myelin,backbone.dinov2.layer03,FP16,FP16,__myl_Fc_myl3_30

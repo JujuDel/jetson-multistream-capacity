@@ -1,0 +1,4 @@
+engine,p50_ms_cuda_graph,n_fusion,n_gemm,n_kgen,n_Reformat,n_layers,ms_fusion,ms_gemm,ms_kgen,ms_Reformat,ms_profiled_total,n_out_FP16,n_out_FP32,n_out_INT8,source
+FP16,6.3711,34,40,100,1,209,2.7855,1.7536,2.5719,0.0504,7.7178,166,19,0,results/profile/rfdetr-nano_b1_op17_fp16_trt10.16
+FP16 (strongly typed),6.8125,34,40,112,18,237,2.7858,1.7448,2.9151,0.3723,8.3779,194,19,0,results/v2/profile/rfdetr-nano_b1_op17_fp16st_trt10.16
+"INT8 (Q/DQ, rest FP16)",6.7422,9,70,135,19,272,0.1734,3.5669,3.673,0.5762,8.5162,64,26,152,results/profile/rfdetr-nano_b1_op17_int8_trt10.16

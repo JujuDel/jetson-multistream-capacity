@@ -1,0 +1,66 @@
+{
+  "tag": "rfdetr-nano_b1_op17_fp16explicit",
+  "src_onnx": "data/models/rfdetr-nano_b1_op17.onnx",
+  "src_onnx_sha256": "2b3ed812bcbf099e34367034fa642ba069fea8ddb1f03a5936d2ba20acba8791",
+  "fp16_onnx": "data/models/rfdetr-nano_b1_op17_fp16explicit.onnx",
+  "fp16_onnx_sha256": "5c241bb84c45340f5fa4041ea609e37349eea5da70417df660d170a8090648e7",
+  "fp16_onnx_bytes": 54439663,
+  "converter": "modelopt.onnx.quantization.quantize(quantize_mode=int8, high_precision_dtype=fp16, nodes_to_exclude=['.*']) -> convert_to_f16, no Q/DQ inserted",
+  "convert_seconds": 44.3,
+  "types_source": {
+    "opset": {
+      "ai.onnx": 17
+    },
+    "ir_version": 8,
+    "n_nodes": 1422,
+    "initializer_dtypes": {
+      "FLOAT": 328
+    },
+    "cast_targets": {
+      "FLOAT": 31,
+      "INT64": 1,
+      "BOOL": 2
+    },
+    "io_dtypes": {
+      "input": "FLOAT",
+      "dets": "FLOAT",
+      "labels": "FLOAT"
+    }
+  },
+  "types_fp16": {
+    "opset": {
+      "ai.onnx": 19
+    },
+    "ir_version": 10,
+    "n_nodes": 1407,
+    "initializer_dtypes": {
+      "FLOAT16": 336
+    },
+    "cast_targets": {
+      "FLOAT16": 15,
+      "INT64": 1,
+      "FLOAT": 2
+    },
+    "io_dtypes": {
+      "input": "FLOAT",
+      "dets": "FLOAT",
+      "labels": "FLOAT"
+    }
+  },
+  "vs_int8_qdq_model": {
+    "model": "data/models/rfdetr-nano_b1_op17_int8qdq_entropy_hpfp16.onnx",
+    "sha256": "56957a7a8c6934567439141fd3a53b6fb0ee7d913b9bfe77a8950b35bc3bd706",
+    "definition": "INT8 Q/DQ model with every Q->DQ pair removed vs this FP16 model: node names, op types, attributes, input producers, initializer dtype/shape/sha256",
+    "n_qdq_pairs_removed": 388,
+    "n_nodes_fp16": 1407,
+    "n_nodes_int8_without_qdq": 1407,
+    "nodes_only_in_fp16": [],
+    "nodes_only_in_int8": [],
+    "n_common_nodes_that_differ": 0,
+    "common_nodes_that_differ": [],
+    "identical": true
+  },
+  "modelopt": "0.49.0",
+  "onnx": "1.21.0",
+  "onnxruntime": "1.24.4"
+}

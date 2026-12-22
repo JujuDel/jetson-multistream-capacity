@@ -1,0 +1,5 @@
+control,hypothesis,prediction,measured,verdict,tag,source
+witness,"today's setup reproduces v1 (FP16, CUDA graph)",p50 within 2 % of 6.37 ms,6.39 ms (+0.28 %),pass,M,results/v2/bench/20261222-184532_25W_jc_fp16_trtexec_witness
+"1 CUDA graph, FP16",the trtexec vs pipeline inference gap comes from the missing CUDA graph,7.30 ms without graph (100 % of a 0.93 ms gap),7.33 ms (103 % explained),confirmed,M,results/v2/step0/control1_cuda_graph.csv
+"1 CUDA graph, INT8 (Q/DQ, rest FP16)",the trtexec vs pipeline inference gap comes from the missing CUDA graph,7.95 ms without graph (100 % of a 1.21 ms gap),7.94 ms (99 % explained),confirmed,M,results/v2/step0/control1_cuda_graph.csv
+2 typing mode,part of the fusions lost in INT8 comes from strong typing,fusion layers strictly between 9 and 34 (share 20 to 80 %),"34 fusion layers (typing 0 %, quantization 100 %); p50 +6.9 % vs v1 FP16",refuted: quantization is the cause,M,results/v2/step0/control2_typing.csv

@@ -1,0 +1,17 @@
+quantity,value,unit,how,tag,source
+INT8 vs FP16 (v1 comparison),0.371,ms,INT8 p50 - FP16 p50,M,results/v2/step0/control2_typing.csv
+of which FP16 base of the INT8 engine,0.441,ms,strongly typed FP16 p50 - FP16 p50,D,results/v2/step0/control2_typing.csv
+of which Q/DQ,-0.07,ms,INT8 p50 - strongly typed FP16 p50 (runs of two sessions),D,results/v2/step0/control2_typing.csv
+INT8 vs strongly typed FP16,-1.032,%,"same, relative",D,results/v2/step0/control2_typing.csv
+profiled extra of strongly typed FP16,0.66,ms,"sum of layers, profiled runs",M,results/v2/step0/control2_typing.csv
+of which Reformat,0.322,ms,"sum of layers, profiled runs",M,results/v2/step0/control2_typing.csv
+of which kgen of the projector,0.229,ms,"sum of layers, profiled runs",M,results/profile/rfdetr-nano_b1_op17_fp16_trt10.16; results/v2/profile/rfdetr-nano_b1_op17_fp16st_trt10.16
+serial + CUDA graph: bound,91.583,img/s,protocol section 5 bound with the inference stage at its CUDA graph p50,D,results/v2/step0/control1_cuda_graph.csv; results/bench/summary.csv; results/preprocess/variants.json
+serial + CUDA graph: largest N below a load of 1,6,cameras,floor(bound / 15),D,results/v2/step0/control1_cuda_graph.csv
+serial + CUDA graph: load at that N,98.271,%,15 N / bound,D,results/v2/step0/control1_cuda_graph.csv
+overlap + CUDA graph: bound,113.951,img/s,protocol section 5 bound with the inference stage at its CUDA graph p50,D,results/v2/step0/control1_cuda_graph.csv; results/bench/summary.csv; results/preprocess/variants.json
+overlap + CUDA graph: largest N below a load of 1,7,cameras,floor(bound / 15),D,results/v2/step0/control1_cuda_graph.csv
+overlap + CUDA graph: load at that N,92.144,%,15 N / bound,D,results/v2/step0/control1_cuda_graph.csv
+overlap + float_resize + CUDA graph: bound,124.489,img/s,protocol section 5 bound with the inference stage at its CUDA graph p50,D,results/v2/step0/control1_cuda_graph.csv; results/bench/summary.csv; results/preprocess/variants.json
+overlap + float_resize + CUDA graph: largest N below a load of 1,8,cameras,floor(bound / 15),D,results/v2/step0/control1_cuda_graph.csv
+overlap + float_resize + CUDA graph: load at that N,96.394,%,15 N / bound,D,results/v2/step0/control1_cuda_graph.csv

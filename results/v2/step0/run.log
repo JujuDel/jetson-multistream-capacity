@@ -1,0 +1,126 @@
+[v2step0 2026-12-22 15:04:54] protocol sha256 before the first measurement: bb66917bb322eb7cc024f40daa497b5be76dfd404d378041dd42cb0c1f36812d  docs/v2_protocol.md
+[v2step0 2026-12-22 15:04:54] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:07:27] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:10:00] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:12:33] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:15:06] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:17:39] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:20:12] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:22:45] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:25:13] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:27:46] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:30:19] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:32:52] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:35:25] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:37:58] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:40:31] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:43:04] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:45:37] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:48:10] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:50:44] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:53:17] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:55:50] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 15:58:23] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:00:56] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:03:29] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:06:02] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:08:35] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:11:08] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:13:41] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:16:14] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:18:47] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:21:20] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:23:53] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:26:26] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:28:59] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:31:32] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:34:05] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:36:38] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:39:11] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:41:44] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:44:17] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:46:50] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:49:23] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:51:56] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:54:29] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:57:02] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 16:59:36] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:02:09] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:04:42] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:07:15] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:09:48] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:12:21] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:14:54] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:17:27] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:20:00] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:22:33] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:25:06] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:27:39] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:30:12] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:32:45] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:35:18] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:37:51] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:40:24] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:42:57] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:45:30] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:48:03] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:50:36] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:53:09] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:55:42] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 17:58:15] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 18:00:48] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 18:03:21] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 18:05:54] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 18:08:27] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 18:11:00] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 18:13:33] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 18:16:06] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 18:18:39] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 18:21:12] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 18:23:46] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 18:26:19] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 18:28:52] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 18:31:25] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 18:33:58] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 18:36:31] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 18:39:04] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 18:41:37] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 18:44:10] WAITING for jetson_clocks (sudo jetson_clocks)
+[v2step0 2026-12-22 18:45:31] jetson_clocks on
+[v2step0 2026-12-22 18:45:31] protocol sha256 before the first measurement: 8a032134e10891c32ed4324b159d5ff08434f42183b15c5e2cd3e68c4a1db6f3  docs/v2_protocol.md
+[bench] 20261222-184532_25W_jc_fp16_trtexec_witness: FP16 trtexec, 3 reps -> results/v2/bench/20261222-184532_25W_jc_fp16_trtexec_witness
+[bench] rep0: n=9380 window=60.0s p50=6.396 p99=6.410 ms  VDD_IN 18326 mW (idle 6477)  117.2 mJ/img total, 75.8 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0106, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10569596290588379}
+[bench] rep1: n=9409 window=60.0s p50=6.375 p99=6.398 ms  VDD_IN 18472 mW (idle 6514)  117.8 mJ/img total, 76.3 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0132, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10581731796264648}
+[bench] rep2: n=9391 window=60.0s p50=6.389 p99=6.402 ms  VDD_IN 18461 mW (idle 6545)  118.0 mJ/img total, 76.1 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0101, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10567212104797363}
+[bench] done: results/v2/bench/20261222-184532_25W_jc_fp16_trtexec_witness
+witness FP16 + CUDA graph: 6.389 ms vs v1 6.371 ms (+0.28 %, threshold 2.0 %): PASS
+[bench] 20261222-185108_25W_jc_fp16_trtexec_nograph: FP16, no CUDA graph trtexec, 3 reps -> results/v2/bench/20261222-185108_25W_jc_fp16_trtexec_nograph
+[bench] rep0: n=8170 window=60.0s p50=7.344 p99=7.382 ms  VDD_IN 17284 mW (idle 6554)  127.0 mJ/img total, 78.8 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.019, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10602259635925293}
+[bench] rep1: n=8196 window=60.0s p50=7.320 p99=7.357 ms  VDD_IN 17407 mW (idle 6545)  127.4 mJ/img total, 79.5 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0092, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10728859901428223}
+[bench] rep2: n=8184 window=60.0s p50=7.332 p99=7.367 ms  VDD_IN 17373 mW (idle 6540)  127.4 mJ/img total, 79.4 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0133, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10592460632324219}
+[bench] done: results/v2/bench/20261222-185108_25W_jc_fp16_trtexec_nograph
+[bench] 20261222-185644_25W_jc_int8_trtexec_nograph: INT8 (Q/DQ, rest FP16), no CUDA graph trtexec, 3 reps -> results/v2/bench/20261222-185644_25W_jc_int8_trtexec_nograph
+[bench] rep0: n=7571 window=60.0s p50=7.926 p99=7.963 ms  VDD_IN 14925 mW (idle 6547)  118.3 mJ/img total, 66.4 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0205, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.1059870719909668}
+[bench] rep1: n=7555 window=60.0s p50=7.941 p99=7.979 ms  VDD_IN 14892 mW (idle 6521)  118.3 mJ/img total, 66.5 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.015, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10595822334289551}
+[bench] rep2: n=7532 window=60.0s p50=7.965 p99=8.004 ms  VDD_IN 14816 mW (idle 6519)  118.1 mJ/img total, 66.1 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0118, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10603165626525879}
+[bench] done: results/v2/bench/20261222-185644_25W_jc_int8_trtexec_nograph
+[bench] 20261222-190220_25W_jc_fp16st_trtexec: FP16 (strongly typed) trtexec, 3 reps -> results/v2/bench/20261222-190220_25W_jc_fp16st_trtexec
+[bench] rep0: n=8809 window=60.0s p50=6.812 p99=6.824 ms  VDD_IN 18152 mW (idle 6516)  123.7 mJ/img total, 79.3 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0144, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10582280158996582}
+[bench] rep1: n=8813 window=60.0s p50=6.809 p99=6.820 ms  VDD_IN 18187 mW (idle 6547)  123.8 mJ/img total, 79.3 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0114, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.1058347225189209}
+[bench] rep2: n=8801 window=60.0s p50=6.816 p99=6.830 ms  VDD_IN 18192 mW (idle 6557)  124.1 mJ/img total, 79.3 incremental  checks={'expect_clocks': 'on', 'jetson_clocks_inferred_active_start_end': [True, True], 'steady_window_s': 60.0152, 'steady_window_ge_required': True, 'n_images_ge_min_iters': True, 'power_mode_unchanged': True, 'image_id_unchanged': True, 'no_oc_events_in_window': True, 'gpu_freq_constant_in_window': True, 'tegrastats_max_gap_s': 0.10582923889160156}
+[bench] done: results/v2/bench/20261222-190220_25W_jc_fp16st_trtexec
+[v2step0 2026-12-22 19:07:56] per-layer profile
+{"engine": "rfdetr-nano_b1_op17_fp16st_trt10.16", "gpu_compute_mean_ms": 6.81566, "sum_layers_profiled_ms": 8.3779, "n_layers": 237, "reformat_qdq_n": 0, "reformat_qdq_ms": 0.0, "reformat_other_n": 18, "reformat_other_ms": 0.3723, "myelin_n": 186, "myelin_ms": 7.4457, "conv_n": 9, "conv_ms": 0.56, "sync_n": 24, "sync_ms": 0.0, "other_n": 0, "other_ms": 0.0, "int8_boundary_n": 0, "int8_boundary_ms": 0, "int8_boundary_reformat_n": 0, "int8_boundary_reformat_ms": 0, "dtype_boundary_n": 40, "dtype_boundary_ms": 0.9464}
+wrote results/v2/bench/summary_reps.csv (12 rows)
+wrote results/v2/bench/summary.csv (4 rows)
+witness FP16 + CUDA graph: 6.389 ms vs v1 6.371 ms (+0.28 %, threshold 2.0 %): PASS
+wrote results/v2/step0/control1_cuda_graph.csv
+wrote results/v2/step0/control2_typing.csv
+wrote results/v2/step0/control2_reformat.csv
+wrote results/v2/step0/verdicts.csv
+witness: 6.39 ms (+0.28 %) -> pass
+1 CUDA graph, FP16: 7.33 ms (103 % explained) -> confirmed
+1 CUDA graph, INT8 (Q/DQ, rest FP16): 7.94 ms (99 % explained) -> confirmed
+2 typing mode: 34 fusion layers (typing 0 %, quantization 100 %); p50 +6.9 % vs v1 FP16 -> refuted: quantization is the cause
+reformat: {"n": {"fp16": 1, "fp16st": 18, "int8": 19}, "by_category": {"fp16": {"reformat_qdq": {"n": 0, "ms": 0}, "reformat_other": {"n": 1, "ms": 0.0503878}}, "fp16st": {"reformat_qdq": {"n": 0, "ms": 0}, "reformat_other": {"n": 18, "ms": 0.3722725}}, "int8": {"reformat_qdq": {"n": 6, "ms": 0.1678817}, "reformat_other": {"n": 13, "ms": 0.40828390000000003}}}, "ms_total": {"fp16": 0.0503878, "fp16st": 0.3722725, "int8": 0.5761656}, "positions": {"fp16": 1, "fp16st": 18, "int8": 18}, "positions_in_both_fp16st_and_int8": 18, "of_which_same_category": 12, "ms_at_common_positions": {"fp16st": 0.3722, "int8": 0.5762}, "share_of_int8_extra_reformat_ms_already_in_fp16st_pct": 61.220671546040926, "note": "same position does not prove same cause; strong typing and explicit casts are not separated"}
+[v2step0 2026-12-22 19:08:54] DONE

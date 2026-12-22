@@ -1,0 +1,24 @@
+module,rfdetr-nano_b1_op17_fp16st_trt10.16_n,rfdetr-nano_b1_op17_fp16st_trt10.16_ms
+backbone.dinov2.layer00,7,0.4055
+backbone.dinov2.layer01,8,0.4134
+backbone.dinov2.layer02,7,0.3843
+backbone.dinov2.layer03,7,0.4539
+backbone.dinov2.layer04,8,0.4409
+backbone.dinov2.layer05,7,0.3934
+backbone.dinov2.layer06,7,0.4611
+backbone.dinov2.layer07,8,0.4352
+backbone.dinov2.layer08,7,0.3958
+backbone.dinov2.layer09,7,0.4557
+backbone.dinov2.layer10,8,0.425
+backbone.dinov2.layer11,7,0.4058
+backbone.embeddings,3,0.2593
+backbone.other,11,0.2214
+backbone.projector,32,0.8818
+decoder.layer0,17,0.4946
+decoder.layer1,19,0.534
+decoder.other,3,0.0745
+heads,4,0.1033
+other,2,0.0216
+transformer.other,6,0.1003
+two_stage.enc_out+query_selection,6,0.1436
+unattributed (no ONNX metadata),46,0.4732

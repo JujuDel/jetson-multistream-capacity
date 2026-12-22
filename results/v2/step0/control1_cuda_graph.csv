@@ -1,0 +1,3 @@
+engine,graph_p50_ms_v1,infer_stage_p50_ms_v1,gap_ms,no_graph_p50_ms,no_graph_p50_ms_min_rep,no_graph_p50_ms_max_rep,no_graph_p99_ms,no_graph_enqueue_p50_ms,explained_share_pct,explained_share_pct_vs_witness,unexplained_ms,verdict,source
+FP16,6.3711,7.3018,0.9307,7.332,7.3203,7.3438,7.3672,1.7,103.2,103.3,-0.0302,confirmed,results/v2/bench/20261222-185108_25W_jc_fp16_trtexec_nograph
+"INT8 (Q/DQ, rest FP16)",6.7422,7.9545,1.2123,7.9414,7.9258,7.9648,7.9785,2.3,98.9,,0.0131,confirmed,results/v2/bench/20261222-185644_25W_jc_int8_trtexec_nograph

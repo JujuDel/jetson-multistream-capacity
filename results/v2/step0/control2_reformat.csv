@@ -1,0 +1,19 @@
+position,fp16_n,fp16_category,fp16_dtypes,fp16_ms,fp16st_n,fp16st_category,fp16st_dtypes,fp16st_ms,int8_n,int8_category,int8_dtypes,int8_ms
+network input,1,reformat_other,FP32->FP16,0.0504,1,reformat_other,FP32->FP16,0.0542,2,reformat_qdq+reformat_other,FP32->INT8+INT8->INT8,0.2172
+/backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/projection/Conv_output_0,0,,,0,1,reformat_other,FP16->FP16,0.0203,1,reformat_other,FP16->FP16,0.0204
+/backbone/backbone.0/projector/Concat_output_0,0,,,0,1,reformat_other,FP16->FP16,0.0606,1,reformat_qdq,FP16->INT8,0.0544
+/backbone/backbone.0/projector/stages.0/stages.0.0/cv1/conv/Conv_output_0,0,,,0,1,reformat_other,FP16->FP16,0.0171,1,reformat_other,FP16->FP16,0.0304
+/backbone/backbone.0/projector/stages.0/stages.0.0/Split_output_1,0,,,0,1,reformat_other,FP16->FP16,0.0164,1,reformat_other,FP16->FP16,0.0156
+/backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv1/conv/Conv_output_0,0,,,0,1,reformat_other,FP16->FP16,0.0136,1,reformat_other,FP16->FP16,0.0138
+/backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv1/act/Mul_output_0,0,,,0,1,reformat_other,FP16->FP16,0.0154,1,reformat_qdq,FP16->INT8,0.0154
+/backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv2/conv/Conv_output_0,0,,,0,1,reformat_other,FP16->FP16,0.0128,1,reformat_other,FP16->FP16,0.0207
+/backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv2/act/Mul_output_0,0,,,0,1,reformat_other,FP16->FP16,0.0155,1,reformat_other,FP16->FP16,0.0155
+/backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv1/conv/Conv_output_0,0,,,0,1,reformat_other,FP16->FP16,0.0134,1,reformat_other,FP16->FP16,0.0138
+/backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv1/act/Mul_output_0,0,,,0,1,reformat_other,FP16->FP16,0.0154,1,reformat_qdq,FP16->INT8,0.0154
+/backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv2/conv/Conv_output_0,0,,,0,1,reformat_other,FP16->FP16,0.0128,1,reformat_other,FP16->FP16,0.0207
+/backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv2/act/Mul_output_0,0,,,0,1,reformat_other,FP16->FP16,0.0154,1,reformat_other,FP16->FP16,0.0154
+/backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv1/conv/Conv_output_0,0,,,0,1,reformat_other,FP16->FP16,0.0134,1,reformat_other,FP16->FP16,0.0138
+/backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv1/act/Mul_output_0,0,,,0,1,reformat_other,FP16->FP16,0.0154,1,reformat_qdq,FP16->INT8,0.0154
+/backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv2/conv/Conv_output_0,0,,,0,1,reformat_other,FP16->FP16,0.0128,1,reformat_other,FP16->FP16,0.0208
+/backbone/backbone.0/projector/stages.0/stages.0.0/Concat_output_0,0,,,0,1,reformat_other,FP16->FP16,0.0311,1,reformat_qdq,FP16->INT8,0.0281
+/backbone/backbone.0/projector/stages.0/stages.0.0/cv2/conv/Conv_output_0,0,,,0,1,reformat_other,FP16->FP16,0.0166,1,reformat_other,FP16->FP16,0.0294

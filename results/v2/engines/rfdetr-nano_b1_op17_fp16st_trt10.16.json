@@ -1,0 +1,67 @@
+{
+  "tag": "rfdetr-nano_b1_op17_fp16st_trt10.16",
+  "precision": "fp16st",
+  "onnx": "data/models/rfdetr-nano_b1_op17_fp16explicit.onnx",
+  "engine": "data/engines/rfdetr-nano_b1_op17_fp16st_trt10.16.engine",
+  "engine_bytes": 59252508,
+  "engine_sha256": "932451654de839a60b254c6ae0a94cdeef0ece64459fd35845e17b7c983dd4e0",
+  "trtexec_cmd": "trtexec --onnx=data/models/rfdetr-nano_b1_op17_fp16explicit.onnx --saveEngine=data/engines/rfdetr-nano_b1_op17_fp16st_trt10.16.engine --skipInference --profilingVerbosity=detailed --exportLayerInfo=results/v2/engines/rfdetr-nano_b1_op17_fp16st_trt10.16.layers.json --stronglyTyped",
+  "trtexec_version": "101601",
+  "build_seconds_trtexec": 139.883,
+  "build_seconds_wall": 142.7,
+  "power_mode_at_build": "25W",
+  "n_warning_lines": 0,
+  "warnings_dedup_digits_as_N": {},
+  "layers": {
+    "n_layers": 237,
+    "output_dtype_totals": {
+      "FP16": 194,
+      "FP32": 19,
+      "none": 24
+    },
+    "by_layer_type_and_output_dtype": {
+      "CaskConvolution|FP16": 7,
+      "CaskGemmConvolution|FP16": 2,
+      "Reformat|FP16": 18,
+      "fusion|FP16": 34,
+      "gemm|FP16": 40,
+      "kgen|FP16": 93,
+      "kgen|FP32": 19,
+      "signal|none": 12,
+      "wait|none": 12
+    },
+    "onnx_op_to_trt_layer_io_dtype": {
+      "Conv": {
+        "in=FP16 out=FP16": 9
+      },
+      "Erf": {
+        "in=FP16 out=FP16": 12
+      },
+      "Gemm": {
+        "in=FP16 out=FP16": 2
+      },
+      "GridSample": {
+        "in=FP16 out=FP16": 2
+      },
+      "LayerNormalization": {
+        "in=FP16 out=FP32": 17,
+        "in=FP32 out=FP16": 16,
+        "in=FP16 out=FP16": 29,
+        "in=FP16+FP32 out=FP16": 1,
+        "in=FP16+INT32 out=FP16": 1
+      },
+      "MatMul": {
+        "in=FP16 out=FP16": 128,
+        "in=none out=FP16": 1
+      },
+      "Softmax": {
+        "in=FP16 out=FP16": 16
+      },
+      "TopK": {
+        "in=FP16 out=FP16": 1
+      }
+    },
+    "note": "dtype = I/O dtype of the (possibly fused) TRT layer containing the ONNX node; 'none' = sync layers"
+  },
+  "build_log": "results/v2/engines/rfdetr-nano_b1_op17_fp16st_trt10.16.build.log"
+}

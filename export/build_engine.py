@@ -5,6 +5,8 @@ Precisions (TensorRT 10.16):
   fp16  : --fp16 (weakly typed; flag deprecated since 10.12 but still functional; TensorRT picks per-layer precision
           and emits its FP16 accuracy warnings, which we want to record).
   int8  : explicit Q/DQ ONNX from ModelOpt + --stronglyTyped (no precision flags, as NVIDIA recommends).
+  fp16st: ONNX with explicit FP16 types (export/convert_fp16.py) + --stronglyTyped. TensorRT follows the graph types:
+          an FP32 ONNX would silently give an FP32 engine, so FP32 weights in the ONNX are refused.
 Outputs: data/engines/<tag>.engine (git-ignored, never overwritten without --overwrite) and
 <res-dir, default results/engines>/<tag>.{build.log,layers.json,json}.
 """
@@ -18,7 +20,7 @@ import subprocess
 import time
 from pathlib import Path
 
-PRECISION_FLAGS = {"fp32": [], "fp16": ["--fp16"], "int8": ["--stronglyTyped"]}
+PRECISION_FLAGS = {"fp32": [], "fp16": ["--fp16"], "int8": ["--stronglyTyped"], "fp16st": ["--stronglyTyped"]}
 
 
 DTYPE_ALIASES = {"FLOAT": "FP32", "FP32": "FP32", "HALF": "FP16", "FP16": "FP16", "INT8": "INT8", "BF16": "BF16",
@@ -58,6 +60,15 @@ def summarize_layers(layers_json: Path) -> dict:
     }
 
 
+def refuse_fp32_weights(onnx_path: str) -> None:
+    import onnx
+
+    n = sum(i.data_type == onnx.TensorProto.FLOAT for i in onnx.load(onnx_path).graph.initializer)
+    if n:
+        raise SystemExit(f"{onnx_path}: {n} FP32 initializers, a strongly typed build would not be FP16 "
+                         "(convert it with export/convert_fp16.py first)")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--onnx", default=None)
@@ -84,6 +95,8 @@ def main() -> None:
     engine = eng_dir / f"{args.tag}.engine"
     if engine.exists() and not args.overwrite:
         raise SystemExit(f"{engine} exists; refusing to overwrite (use --overwrite)")
+    if args.precision == "fp16st":
+        refuse_fp32_weights(args.onnx)
     log = res_dir / f"{args.tag}.build.log"
     layers = res_dir / f"{args.tag}.layers.json"
     cmd = [
