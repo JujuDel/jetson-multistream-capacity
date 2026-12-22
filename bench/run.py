@@ -6,8 +6,9 @@ One invocation = one (engine, kind) configuration, N repetitions. Each repetitio
      average, top 10 processes by CPU and RSS, VS Code server / node-claude agent presence) at rep start and end
   2. tegrastats sampler started (host)
   3. IDLE window: nothing launched, --idle-s seconds
-  4. worker launched in the container (docker/run.sh): bench/worker_trtexec.py or bench/worker_e2e.py; it warms up,
-     then measures >= --duration-s s and >= --min-iters images, and reports its steady-state window in unix time
+  4. worker launched in the container (docker/run.sh): bench/worker_trtexec.py, bench/worker_e2e.py or
+     bench/worker_nstream.py (v2, N cameras; --rep k gives the seed of the random phases); it warms up, then measures
+     >= --duration-s s and >= --min-iters images (not nstream), and reports its steady-state window in unix time
   5. tegrastats stopped; power over the idle and steady-state windows, mJ/image total and incremental vs idle
 Outputs: results/bench/<run_id>/rep<k>.{json,power.csv.gz} (+ the worker's own files) and run.json.
 
@@ -32,10 +33,12 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 from bench import sysinfo, tegrastats  # noqa: E402
+from bench.worker_nstream import headline  # noqa: E402
 
 IMAGE = "jmc:r39.2-trt10.16-torch2.14.1"  # measurement tag; smoke tests build jmc:smoke-* (scripts/smoke_clone.sh)
-PRECISION_LABEL = {"fp32": "FP32 (TF32)", "fp16": "FP16", "int8": "INT8 (Q/DQ, rest FP16)"}
-WORKER = {"trtexec": "bench/worker_trtexec.py", "e2e": "bench/worker_e2e.py"}
+PRECISION_LABEL = {"fp32": "FP32 (TF32)", "fp16": "FP16", "int8": "INT8 (Q/DQ, rest FP16)",
+                   "fp16st": "FP16 (strongly typed)"}
+WORKER = {"trtexec": "bench/worker_trtexec.py", "e2e": "bench/worker_e2e.py", "nstream": "bench/worker_nstream.py"}
 
 
 def engine_record(engine: Path, rec_path: Path | None = None, label: str | None = None) -> dict:
@@ -108,7 +111,8 @@ def run_rep(args, run_dir: Path, k: int, worker_extra: list[str]) -> dict:
         # relative docker/run.sh (cwd=REPO): no absolute path in the recorded command
         cmd = ["./docker/run.sh", "python3", WORKER[args.kind], "--engine", args.engine,
                "--warmup-s", str(args.warmup_s), "--duration-s", str(args.duration_s),
-               "--min-iters", str(args.min_iters), "--out", str(prefix.relative_to(REPO)), *worker_extra]
+               *(["--rep", str(k)] if args.kind == "nstream" else ["--min-iters", str(args.min_iters)]),
+               "--out", str(prefix.relative_to(REPO)), *worker_extra]
         t_launch = time.time()
         p = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
         t_exit = time.time()
@@ -132,7 +136,9 @@ def run_rep(args, run_dir: Path, k: int, worker_extra: list[str]) -> dict:
                                                     meta1["jetson_clocks"].get("inferred_active")],
         "steady_window_s": w["window_s"],
         "steady_window_ge_required": w["window_s"] >= args.duration_s,
-        "n_images_ge_min_iters": w["n_images"] >= args.min_iters,
+        # an overloaded N finishes few frames and is still a valid run: the worker has its own validity checks
+        **({"nstream_run_valid": w["valid"]["ok"]} if args.kind == "nstream" else
+           {"n_images_ge_min_iters": w["n_images"] >= args.min_iters}),
         "power_mode_unchanged": meta1["nvpmodel"]["mode"] == args.expect_mode,
         "image_id_unchanged": meta1["docker_image"]["id"] == meta0["docker_image"]["id"],
         "no_oc_events_in_window": not any(power["run_stats"].get("oc_event_cnt_delta", {}).values()),
@@ -192,13 +198,17 @@ def main() -> None:
     reps = []
     for k in range(args.reps):
         r = run_rep(args, run_dir, k, worker_extra)
+        reps.append(f"rep{k}.json")
+        if args.kind == "nstream":
+            print(f"[bench] rep{k}: {headline(r['worker'])}  CPU per core (%) "
+                  f"{r['power']['run_stats']['cpu_core_mean_pct']}  checks={r['checks']}", flush=True)
+            continue
         lat = r["worker"].get("latency_ms", {}).get("total") or r["worker"]["gpu_compute_ms"]
         vin = r["power"]["rails"]["VDD_IN"]
         print(f"[bench] rep{k}: n={r['worker']['n_images']} window={r['worker']['window_s']:.1f}s "
               f"p50={lat['p50']:.3f} p99={lat['p99']:.3f} ms  VDD_IN {vin['run_mean_mW']:.0f} mW "
               f"(idle {vin['idle_mean_mW']:.0f})  {vin['mJ_per_image_total']:.1f} mJ/img total, "
               f"{vin['mJ_per_image_incremental']:.1f} incremental  checks={r['checks']}", flush=True)
-        reps.append(f"rep{k}.json")
     run = {"run_id": run_id, "kind": args.kind, "engine": args.engine, "engine_info": eng,
            "power_mode": args.expect_mode, "clocks": clk, "args": vars(args), "worker_extra_args": worker_extra, "reps": reps}
     (run_dir / "run.json").write_text(json.dumps(run, indent=2))

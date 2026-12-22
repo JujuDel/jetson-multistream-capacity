@@ -1,0 +1,92 @@
+{
+ "engine": "data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine",
+ "engine_sha256": "cf3ac0d660628f2a0362def56152a3c8290c2483d21adc06bd5db339c133d28e",
+ "pipeline": "bench/worker_e2e.py (v1, unchanged)",
+ "input_hw": "1080x1920",
+ "threshold": 0.5,
+ "num_select": 300,
+ "identical_passes": 5,
+ "first_image_equals_v1_record": "results/bench/20261214-144111_25W_jc_fp16_e2e/rep0.json",
+ "images": [
+  {
+   "file": "000000000139.jpg",
+   "n_dets": 13,
+   "crc32": 2106254567
+  },
+  {
+   "file": "000000000285.jpg",
+   "n_dets": 1,
+   "crc32": 471782790
+  },
+  {
+   "file": "000000000632.jpg",
+   "n_dets": 5,
+   "crc32": 1197159137
+  },
+  {
+   "file": "000000000724.jpg",
+   "n_dets": 2,
+   "crc32": 198061259
+  },
+  {
+   "file": "000000000776.jpg",
+   "n_dets": 2,
+   "crc32": 3400973809
+  },
+  {
+   "file": "000000000785.jpg",
+   "n_dets": 2,
+   "crc32": 1838693467
+  },
+  {
+   "file": "000000000802.jpg",
+   "n_dets": 2,
+   "crc32": 609147857
+  },
+  {
+   "file": "000000000872.jpg",
+   "n_dets": 3,
+   "crc32": 3646846262
+  },
+  {
+   "file": "000000000885.jpg",
+   "n_dets": 6,
+   "crc32": 592936798
+  },
+  {
+   "file": "000000001000.jpg",
+   "n_dets": 14,
+   "crc32": 2554179368
+  },
+  {
+   "file": "000000001268.jpg",
+   "n_dets": 6,
+   "crc32": 2377425127
+  },
+  {
+   "file": "000000001296.jpg",
+   "n_dets": 3,
+   "crc32": 3417724380
+  },
+  {
+   "file": "000000001353.jpg",
+   "n_dets": 5,
+   "crc32": 3187232041
+  },
+  {
+   "file": "000000001425.jpg",
+   "n_dets": 2,
+   "crc32": 4032548145
+  },
+  {
+   "file": "000000001490.jpg",
+   "n_dets": 2,
+   "crc32": 765278670
+  },
+  {
+   "file": "000000001503.jpg",
+   "n_dets": 4,
+   "crc32": 1423957015
+  }
+ ]
+}

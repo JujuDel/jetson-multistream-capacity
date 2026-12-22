@@ -49,6 +49,7 @@ def parse_line(line: str) -> dict:
     if m := CPU_RE.search(line):
         loads = [int(x.split("%")[0]) for x in m.group(1).split(",") if "%" in x]
         d["cpu_load_mean_pct"] = round(sum(loads) / len(loads), 2) if loads else None
+        d["cpu_core_pct"] = loads
     for name, val in OC_RE.findall(line):
         d[name] = int(val)
     return d
@@ -152,6 +153,7 @@ def window_stats(samples: list[dict], a: float, b: float) -> dict:
         "gpu_hz": agg("gpu_hz"),
         "emc_hz": agg("emc_hz"),
         "cpu_load_mean_pct": agg("cpu_load_mean_pct"),
+        "cpu_core_mean_pct": [round(sum(c) / len(c), 1) for c in zip(*(s["cpu_core_pct"] for s in win if s.get("cpu_core_pct")))],
         "ram_used_mb": agg("ram_used_mb"),
         "temp_start_C": {k: first.get(k) for k in ("tj_C", "gpu_C", "cpu_C")},
         "temp_end_C": {k: last.get(k) for k in ("tj_C", "gpu_C", "cpu_C")},

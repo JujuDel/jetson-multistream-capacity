@@ -2,7 +2,8 @@
 
 trtexec --useCudaGraph --noDataTransfers: per-query GPU compute time of the engine alone, queries issued back to
 back (throughput regime). Per-query times come from --exportTimes; percentiles are computed here, not copied from
-trtexec's text report (which is kept in the log).
+trtexec's text report (which is kept in the log). --no-cuda-graph drops --useCudaGraph: one launch per kernel, as in
+bench/worker_e2e.py; the "definition" field of the JSON says which of the two ran.
 
 Steady-state window for the power join: trtexec prints "Timing trace has N queries over T s" right after its
 measurement loop ends. Every stdout line is stamped on arrival (time.time()); the window is
@@ -31,12 +32,14 @@ def main() -> None:
     ap.add_argument("--warmup-s", type=float, default=10)
     ap.add_argument("--duration-s", type=float, default=60)
     ap.add_argument("--min-iters", type=int, default=1000)
+    ap.add_argument("--no-cuda-graph", action="store_true", help="run trtexec without --useCudaGraph")
     ap.add_argument("--out", required=True, help="output prefix (writes <out>.json, <out>.trtexec.log.gz, ...)")
     args = ap.parse_args()
 
     out = Path(args.out)
     times_json = out.with_name(out.name + ".times.json")
-    cmd = ["trtexec", f"--loadEngine={args.engine}", "--useCudaGraph", "--noDataTransfers",
+    use_graph = not args.no_cuda_graph
+    cmd = ["trtexec", f"--loadEngine={args.engine}", *(["--useCudaGraph"] if use_graph else []), "--noDataTransfers",
            f"--warmUp={int(args.warmup_s * 1000)}", f"--duration={int(args.duration_s)}",
            f"--iterations={args.min_iters}", "--avgRuns=1", f"--exportTimes={times_json}"]
     t_launch = time.time()
@@ -71,8 +74,11 @@ def main() -> None:
 
     res = {
         "kind": "trtexec_gpu_only",
-        "definition": "GPU compute time of the engine only: CUDA graph launch, no H2D/D2H (--noDataTransfers), "
+        "definition": "GPU compute time of the engine only: "
+                      + ("CUDA graph launch" if use_graph else "NO CUDA graph (one launch per kernel)")
+                      + ", no H2D/D2H (--noDataTransfers), "
                       "queries back to back (throughput regime, 1 execution context, batch 1).",
+        "cuda_graph": use_graph,
         "engine": args.engine,
         "cmd": " ".join(cmd),
         "container": container_metadata(),
