@@ -10,7 +10,8 @@ if [ "$(id -u)" -eq 0 ]; then
 fi
 IMAGE="${JMC_IMAGE:-jmc:r39.2-trt10.16-torch2.14.1}"  # JMC_IMAGE: smoke tests only (bench/run.py refuses it)
 rc=0
-docker run --rm --runtime nvidia --ipc=host --user "$(id -u):$(id -g)" \
+# rtprio: the load generator (bench/loadgen.py) runs in SCHED_FIFO; nothing else asks for it.
+docker run --rm --runtime nvidia --ipc=host --ulimit rtprio=40 --user "$(id -u):$(id -g)" \
   -v "$REPO":/workspace -w /workspace \
   -e HOME=/workspace/data/home \
   "$IMAGE" "$@" || rc=$?

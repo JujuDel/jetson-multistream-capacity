@@ -1,0 +1,7 @@
+mode,phases,n,rep,retry,valid,camera,median_first_third_ms,median_last_third_ms,slope_ms_per_min,max_all_cameras_ms,source
+overlap,sync,7,0,False,True,6,69.08,69.088,0.01,69.49,results/v2/curves/20261222-215650/20261223-001744_25W_jc_fp16_nstream_overlap_n7_sync/rep0.json
+overlap,sync,7,1,False,True,6,69.034,69.045,0.026,69.66,results/v2/curves/20261222-215650/20261223-001945_25W_jc_fp16_nstream_overlap_n7_sync/rep1.json
+overlap,sync,7,2,False,True,6,68.964,68.95,-0.018,69.37,results/v2/curves/20261222-215650/20261223-002146_25W_jc_fp16_nstream_overlap_n7_sync/rep2.json
+overlap,random,7,0,False,True,6,24.745,24.732,0.01,30.82,results/v2/curves/20261222-215650/20261223-011007_25W_jc_fp16_nstream_overlap_n7_random/rep0.json
+overlap,random,7,1,False,True,6,17.032,17.042,0.029,23.62,results/v2/curves/20261222-215650/20261223-011208_25W_jc_fp16_nstream_overlap_n7_random/rep1.json
+overlap,random,7,2,False,True,6,11.545,11.557,0.023,41.56,results/v2/curves/20261222-215650/20261223-011409_25W_jc_fp16_nstream_overlap_n7_random/rep2.json
