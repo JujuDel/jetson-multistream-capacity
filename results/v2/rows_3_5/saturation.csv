@@ -1,0 +1,4 @@
+n,base_verdict,float_resize_verdict,base_worst_p99_ms,float_resize_worst_p99_ms,every_float_resize_rep_below_every_base_rep,pre_p50_ms_base,pre_p50_ms_float_resize,infer_p50_ms_base,infer_p50_ms_float_resize,launch_p50_ms_base,launch_p50_ms_float_resize,t1_cpu_pct_base,t1_cpu_pct_float_resize,stream_occupied_pct_base,stream_occupied_pct_float_resize,gr3d_pct_base,gr3d_pct_float_resize
+6,served,served,59.73 / 59.73 / 59.74,55.63 / 55.58 / 55.64,True,2.159,1.442,7.366,7.367,3.145,2.953,35.916,33.835,86.095,79.874,83.586,77.287
+7,served,served,69.36 / 69.32 / 69.26,64.51 / 64.36 / 64.13,True,2.152,1.439,7.35,7.361,3.193,2.952,42.707,39.463,99.798,92.984,97.06,90.222
+8,not served,not served,infinite / infinite,infinite / infinite / infinite,False,2.153,1.441,7.336,7.338,3.162,2.959,42.391,42.882,99.989,99.984,97.58,97.111

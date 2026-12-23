@@ -1,0 +1,14 @@
+config,n,predicted_from_v1_ms,revised_ms,revised_load_pct,measured_verdict,measured_worst_p99_ms,difference_to_v1_prediction_ms,difference_to_revised_ms,verdict_as_predicted_from_v1,verdict_as_revised
+overlap,6,60.33,59.88,85.6,served,59.74,-0.59,-0.15,True,True
+overlap,7,break,69.39,99.8,served,69.36,,-0.03,False,True
+overlap,8,break,break,114.1,not served,infinite,,,True,True
+overlap + float_resize,6,55.87,55.88,79.6,served,55.64,-0.24,-0.24,True,True
+overlap + float_resize,7,64.84,64.72,92.8,served,64.51,-0.33,-0.21,True,True
+overlap + float_resize,8,break,break,106.1,not served,infinite,,,True,True
+overlap + CUDA graph,6,54.75,54.3,77.2,served,53.39,-1.36,-0.91,True,True
+overlap + CUDA graph,7,63.52,62.88,90.1,served,61.79,-1.73,-1.09,True,True
+overlap + CUDA graph,8,break,break,102.9,not served,1084.06,,,True,True
+overlap + both,6,50.29,50.3,71.2,served,49.27,-1.02,-1.03,True,True
+overlap + both,7,58.32,58.2,83.0,served,56.93,-1.39,-1.27,True,True
+overlap + both,8,66.35,66.11,94.9,served,64.82,-1.53,-1.29,True,True
+overlap + both,9,break,break,106.8,not served,infinite,,,True,True

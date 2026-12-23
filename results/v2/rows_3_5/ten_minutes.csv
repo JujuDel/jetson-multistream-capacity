@@ -1,0 +1,5 @@
+config,n,retry,valid,failed_checks,held,worst_p99_ms,lost_frames,backlog_start,backlog_end,median_first_third_ms,median_last_third_ms,slope_ms_per_min,max_all_cameras_ms,img_per_s_if_never_empty,tj_start_C,tj_max_C,stream_occupied_pct,mj_per_img,source
+overlap,6,False,True,,True,59.73,0,0,0,59.391,59.405,0.003,60.1,,60.031,66.031,86.0,179.8,results/v2/configs/20261223-131009/20261223-132207_25W_jc_fp16_nstream_base_n6_sync_10min/rep0.json
+overlap,7,False,True,,False,2366.95,139,3,243,,,,,104.6,61.531,67.937,100.0,169.4,results/v2/configs/20261223-131009/20261223-133313_25W_jc_fp16_nstream_base_n7_sync_10min/rep0.json
+overlap + both,8,False,True,,True,64.73,0,0,0,64.43,64.444,0.002,64.96,,61.468,68.281,93.6,149.5,results/v2/configs/20261223-131009/20261223-154611_25W_jc_fp16_nstream_fr_graph_n8_sync_10min/rep0.json
+overlap + both,9,False,True,,False,infinite,3555,60,3684,,,,,128.96,62.843,69.437,100.0,145.7,results/v2/configs/20261223-131009/20261223-155719_25W_jc_fp16_nstream_fr_graph_n9_sync_10min/rep0.json

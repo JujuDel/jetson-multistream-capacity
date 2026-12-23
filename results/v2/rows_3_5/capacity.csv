@@ -1,0 +1,21 @@
+config,mode,phases,n,rep,retry,valid,img_per_s,ms_per_img,cameras_at_15_fps,pre_ms_mean,infer_ms_mean,d2h_ms_mean,gpu_gap_ms_mean,source,window_s
+overlap,overlap,sync,7,0,False,True,104.6,9.56,6.973,2.171,7.374,0.015,0.001,results/v2/configs/20261223-131009/20261223-133313_25W_jc_fp16_nstream_base_n7_sync_10min/rep0.json,600
+overlap + float_resize,overlap,sync,8,0,False,True,113.72,8.794,7.581,1.442,7.336,0.015,0.001,results/v2/configs/20261223-131009/20261223-135625_25W_jc_fp16_nstream_fr_n8_sync/rep0.json,60
+overlap + float_resize,overlap,sync,8,1,False,True,113.77,8.79,7.584,1.434,7.34,0.015,0.001,results/v2/configs/20261223-131009/20261223-135826_25W_jc_fp16_nstream_fr_n8_sync/rep1.json,60
+overlap + float_resize,overlap,sync,8,2,False,True,113.67,8.798,7.578,1.443,7.338,0.015,0.001,results/v2/configs/20261223-131009/20261223-140027_25W_jc_fp16_nstream_fr_n8_sync/rep2.json,60
+overlap + CUDA graph,overlap,sync,8,0,False,True,118.98,8.405,7.932,2.005,6.384,0.014,0.001,results/v2/configs/20261223-131009/20261223-141441_25W_jc_fp16_nstream_graph_n8_sync/rep0.json,60
+overlap + CUDA graph,overlap,sync,8,1,False,True,118.98,8.405,7.932,2.016,6.373,0.014,0.001,results/v2/configs/20261223-131009/20261223-141643_25W_jc_fp16_nstream_graph_n8_sync/rep1.json,60
+overlap + CUDA graph,overlap,sync,8,2,False,True,118.27,8.455,7.884,2.029,6.411,0.014,0.001,results/v2/configs/20261223-131009/20261223-141845_25W_jc_fp16_nstream_graph_n8_sync/rep2.json,60
+overlap + both,overlap,sync,9,0,False,True,129.18,7.741,8.612,1.331,6.395,0.013,0.001,results/v2/configs/20261223-131009/20261223-143905_25W_jc_fp16_nstream_fr_graph_n9_sync/rep0.json,60
+overlap + both,overlap,sync,9,1,False,True,129.02,7.751,8.601,1.336,6.4,0.014,0.001,results/v2/configs/20261223-131009/20261223-144107_25W_jc_fp16_nstream_fr_graph_n9_sync/rep1.json,60
+overlap + both,overlap,sync,9,2,False,True,128.98,7.753,8.599,1.331,6.407,0.013,0.001,results/v2/configs/20261223-131009/20261223-144309_25W_jc_fp16_nstream_fr_graph_n9_sync/rep2.json,60
+overlap + float_resize,overlap,random,8,0,False,True,113.25,8.83,7.55,1.449,7.365,0.015,0.001,results/v2/configs/20261223-131009/20261223-145717_25W_jc_fp16_nstream_fr_n8_random/rep0.json,60
+overlap + float_resize,overlap,random,8,1,False,True,113.45,8.814,7.563,1.446,7.352,0.015,0.001,results/v2/configs/20261223-131009/20261223-145918_25W_jc_fp16_nstream_fr_n8_random/rep1.json,60
+overlap + float_resize,overlap,random,8,2,False,True,113.07,8.844,7.538,1.453,7.374,0.015,0.001,results/v2/configs/20261223-131009/20261223-150119_25W_jc_fp16_nstream_fr_n8_random/rep2.json,60
+overlap + CUDA graph,overlap,random,8,0,False,True,118.9,8.41,7.927,2.018,6.376,0.014,0.001,results/v2/configs/20261223-131009/20261223-151533_25W_jc_fp16_nstream_graph_n8_random/rep0.json,60
+overlap + CUDA graph,overlap,random,8,1,False,True,118.95,8.407,7.93,2.018,6.373,0.014,0.001,results/v2/configs/20261223-131009/20261223-151735_25W_jc_fp16_nstream_graph_n8_random/rep1.json,60
+overlap + CUDA graph,overlap,random,8,2,False,True,119.03,8.401,7.936,2.012,6.373,0.014,0.001,results/v2/configs/20261223-131009/20261223-151937_25W_jc_fp16_nstream_graph_n8_random/rep2.json,60
+overlap + both,overlap,random,9,0,False,True,129.5,7.722,8.633,1.332,6.375,0.014,0.001,results/v2/configs/20261223-131009/20261223-153958_25W_jc_fp16_nstream_fr_graph_n9_random/rep0.json,60
+overlap + both,overlap,random,9,1,False,True,129.03,7.75,8.602,1.335,6.4,0.014,0.001,results/v2/configs/20261223-131009/20261223-154200_25W_jc_fp16_nstream_fr_graph_n9_random/rep1.json,60
+overlap + both,overlap,random,9,2,False,True,129.38,7.729,8.626,1.32,6.394,0.014,0.001,results/v2/configs/20261223-131009/20261223-154402_25W_jc_fp16_nstream_fr_graph_n9_random/rep2.json,60
+overlap + both,overlap,sync,9,0,False,True,128.96,7.754,8.597,1.332,6.407,0.014,0.001,results/v2/configs/20261223-131009/20261223-155719_25W_jc_fp16_nstream_fr_graph_n9_sync_10min/rep0.json,600
