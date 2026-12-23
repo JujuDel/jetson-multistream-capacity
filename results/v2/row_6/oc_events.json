@@ -1,0 +1,21 @@
+{
+ "repetitions_with_counters": 261,
+ "repetitions_with_an_event": 1,
+ "events": [
+  {
+   "source": "results/v2/decode/20261223-191719/20261223-193600_25W_jc_fp16_nstream_fr_graph_n8_sync_dec_10min/rep0.json",
+   "served": true,
+   "counter": "oc3_event_cnt",
+   "last_sample_before_s": 228.43,
+   "first_sample_after_s": 228.53,
+   "vdd_in_w": 18.37,
+   "frames_in_window": 72000,
+   "infer_median_ms": 6.402,
+   "slowest_infer_ms": 6.788,
+   "second_slowest_infer_ms": 6.442,
+   "slowest_infer_ends_s": 228.43,
+   "slowest_infer_camera": 3,
+   "latency_of_that_frame_ms": 34.0
+  }
+ ]
+}
