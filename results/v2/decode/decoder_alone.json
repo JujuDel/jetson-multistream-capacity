@@ -1,0 +1,26 @@
+{
+ "streams": 8,
+ "fps": 15,
+ "clip": "results/v2/decode/clip.json",
+ "clip_sha256": "bfd0ccfb32aa9cc90bb13dcc8a8b01c7d86cc28b1ebbae844378e02cdac47244",
+ "kbps_per_stream": 2928.3,
+ "cores": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "nice": 0,
+ "mode": "max_speed",
+ "seconds": 15.0,
+ "frames": 7582,
+ "decoded_fps": 505.4,
+ "nvdec_mhz": 524,
+ "nvdec_on_pct": 100.0,
+ "fps_needed": 120,
+ "deduced_load_pct": 23.7,
+ "gr3d_pct_mean": 0.0,
+ "gr3d_pct_max": 0,
+ "errors": []
+}

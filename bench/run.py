@@ -9,6 +9,8 @@ One invocation = one (engine, kind) configuration, N repetitions. Each repetitio
   4. worker launched in the container (docker/run.sh): bench/worker_trtexec.py, bench/worker_e2e.py or
      bench/worker_nstream.py (v2, N cameras; --rep k gives the seed of the random phases); it warms up, then measures
      >= --duration-s s and >= --min-iters images (not nstream), and reports its steady-state window in unix time
+     nstream only, --decode-streams N: bench/decode_load.py decodes N H.265 streams next to it, from before the worker
+     starts until after it ends; the run is invalid if the decoder did not keep up (protocol, A24)
   5. tegrastats stopped; power over the idle and steady-state windows, mJ/image total and incremental vs idle
 Outputs: results/bench/<run_id>/rep<k>.{json,power.csv.gz} (+ the worker's own files) and run.json.
 
@@ -32,7 +34,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
-from bench import sysinfo, tegrastats  # noqa: E402
+from bench import decode_load, sysinfo, tegrastats  # noqa: E402
 from bench.worker_nstream import headline  # noqa: E402
 
 IMAGE = "jmc:r39.2-trt10.16-torch2.14.1"  # measurement tag; smoke tests build jmc:smoke-* (scripts/smoke_clone.sh)
@@ -92,6 +94,24 @@ def check_image_env() -> None:
         raise SystemExit(f"JMC_IMAGE={os.environ['JMC_IMAGE']} set: measurements use {IMAGE} only (unset JMC_IMAGE)")
 
 
+def start_decoder(prefix: Path, streams: int) -> subprocess.Popen:
+    """Returns once every stream has given 2 s of frames. Python and GStreamer messages go to <prefix>.decode.log."""
+    with open(f"{prefix}.decode.log", "w") as log:
+        p = subprocess.Popen([sys.executable, "bench/decode_load.py", "--streams", str(streams), "--out", str(prefix.relative_to(REPO))],
+                             cwd=REPO, stdout=subprocess.PIPE, stderr=log, text=True)
+    for line in p.stdout:  # it gives up by itself after 20 s
+        if line.strip() == "ready":
+            return p
+    raise SystemExit(f"decoder failed rc={p.wait()}, see {prefix}.decode.log")
+
+
+def stop_decoder(p: subprocess.Popen) -> None:
+    p.terminate()
+    p.stdout.read()
+    if p.wait(timeout=30) != 0:
+        raise SystemExit(f"decoder ended with rc={p.returncode}")
+
+
 def run_rep(args, run_dir: Path, k: int, worker_extra: list[str]) -> dict:
     cool = wait_cool(args.cooldown_max_tj, args.cooldown_timeout_s)
     meta0 = sysinfo.host_metadata(REPO, IMAGE)
@@ -104,6 +124,7 @@ def run_rep(args, run_dir: Path, k: int, worker_extra: list[str]) -> dict:
         raise SystemExit(f"power mode is {meta0['nvpmodel']['mode']}, expected {args.expect_mode}: not changing it")
     check_clocks(args.expect_clocks, meta0["jetson_clocks"], "start")
     prefix = run_dir / f"rep{k}"
+    decoder = None
     ts = tegrastats.TegraStats(args.tegrastats_ms, raw_log=Path(f"{prefix}.tegrastats.log.gz")).start()
     try:
         idle_a = time.time()
@@ -114,19 +135,28 @@ def run_rep(args, run_dir: Path, k: int, worker_extra: list[str]) -> dict:
                "--warmup-s", str(args.warmup_s), "--duration-s", str(args.duration_s),
                *(["--rep", str(k)] if args.kind == "nstream" else ["--min-iters", str(args.min_iters)]),
                "--out", str(prefix.relative_to(REPO)), *worker_extra]
+        if args.decode_streams:
+            decoder = start_decoder(prefix, args.decode_streams)
+        nvdec0 = decode_load.nvdec_state()["active_ms"] if args.kind == "nstream" else None
         t_launch = time.time()
         p = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
         t_exit = time.time()
+        nvdec_ms = decode_load.nvdec_state()["active_ms"] - nvdec0 if args.kind == "nstream" else None
+        if decoder:
+            stop_decoder(decoder)
         Path(f"{prefix}.worker.log").write_text(p.stdout + p.stderr)
         if p.returncode != 0:
             raise SystemExit(f"worker failed rc={p.returncode}, see {prefix}.worker.log")
         time.sleep(1.0)
     finally:
         samples = ts.stop()
+        if decoder and decoder.poll() is None:
+            decoder.kill()
     tegrastats.write_csv_gz(samples, Path(f"{prefix}.power.csv.gz"))
     w = json.loads(Path(f"{prefix}.json").read_text())
     win = (w["window_start_unix"], w["window_end_unix"])
     power = tegrastats.power_report(samples, (idle_a, idle_b), win, w["n_images"])
+    decode = decode_load.report(prefix, win) if decoder else None
     meta1 = {"time_unix": time.time(), "temperatures_c": sysinfo.temperatures_c(), **sysinfo.clocks_snapshot(),
              "nvpmodel": sysinfo.nvpmodel(), "host_activity": sysinfo.host_activity(),
              "docker_ps": sysinfo.docker_ps(), "docker_image": sysinfo.docker_image(IMAGE)}
@@ -140,6 +170,7 @@ def run_rep(args, run_dir: Path, k: int, worker_extra: list[str]) -> dict:
         # an overloaded N finishes few frames and is still a valid run: the worker has its own validity checks
         **({"nstream_run_valid": w["valid"]["ok"]} if args.kind == "nstream" else
            {"n_images_ge_min_iters": w["n_images"] >= args.min_iters}),
+        **({"decoder_kept_up": decode["ok"]} if decode else {"nvdec_not_used": nvdec_ms == 0} if args.kind == "nstream" else {}),
         "power_mode_unchanged": meta1["nvpmodel"]["mode"] == args.expect_mode,
         "image_id_unchanged": meta1["docker_image"]["id"] == meta0["docker_image"]["id"],
         "no_oc_events_in_window": not any(power["run_stats"].get("oc_event_cnt_delta", {}).values()),
@@ -156,6 +187,7 @@ def run_rep(args, run_dir: Path, k: int, worker_extra: list[str]) -> dict:
         "worker_cmd": " ".join(cmd),
         "worker": w,
         "power": power,
+        **({"decode": decode} if decode else {}),
         "checks": checks,
     }
     Path(f"{prefix}.json").write_text(json.dumps(rep, indent=2))
@@ -178,11 +210,14 @@ def main() -> None:
     ap.add_argument("--tegrastats-ms", type=int, default=100)
     ap.add_argument("--cooldown-max-tj", type=float, default=None, help="wait until tj <= this before each rep")
     ap.add_argument("--cooldown-timeout-s", type=float, default=600)
+    ap.add_argument("--decode-streams", type=int, default=0, help="nstream: H.265 streams decoded by NVDEC next to the pipeline")
     ap.add_argument("--tag", default="", help="free suffix for the run id")
     ap.add_argument("--engine-record", default=None, help="build record JSON (default results/engines/<stem>.json)")
     ap.add_argument("--label", default=None, help="table label (default from the precision)")
     ap.add_argument("--out-root", default="results/bench")
     args, worker_extra = ap.parse_known_args()
+    if args.decode_streams and args.kind != "nstream":
+        ap.error("--decode-streams: --kind nstream only")
 
     eng = engine_record(Path(args.engine), Path(args.engine_record) if args.engine_record else None, args.label)
     mode = sysinfo.nvpmodel()["mode"]
@@ -205,7 +240,7 @@ def main() -> None:
             rs, failed = r["power"]["run_stats"], [c for c, v in r["checks"].items() if v is False]
             all_ok &= not failed
             print(f"[bench] rep{k}: {headline(r['worker'])}  GR3D {rs['gr3d_pct']['mean']:.0f} %  CPU per core (%) "
-                  f"{rs['cpu_core_mean_pct']}" + (f"  FAILED CHECKS {failed}" if failed else ""), flush=True)
+                  f"{rs['cpu_core_mean_pct']}" + (f"  decode {r['decode']['streams']} streams, p99 {r['decode']['worst_decode_p99_ms']:.0f} ms" if "decode" in r else "") + (f"  FAILED CHECKS {failed}" if failed else ""), flush=True)
             continue
         lat = r["worker"].get("latency_ms", {}).get("total") or r["worker"]["gpu_compute_ms"]
         vin = r["power"]["rails"]["VDD_IN"]
