@@ -6,6 +6,7 @@ import csv
 import gzip
 import json
 import random
+import re
 import sys
 import tempfile
 import unittest
@@ -144,6 +145,10 @@ class KnownNight(unittest.TestCase):
             svg = p.read_text()
         self.assertEqual(svg.count("<title>"), 5 + 6)  # one marker per served N
         self.assertIn("limit, 100 ms", svg)
+        y = [114.0, 133.0]  # rows of the marks above the plot: first N predicted to fail, 6 in series and 7 in overlap
+        rings = re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="8.5"[^>]*stroke="(#\w+)"', svg)
+        x = lambda n: f"{62 + (n - 0.5) * (860 - 62 - 170) / 8:.1f}"  # noqa: E731
+        self.assertEqual([(cx, c) for cx, cy, c in rings if float(cy) in y], [(x(6), vc.COLOR["serial"]), (x(7), vc.COLOR["overlap"])])
         rows = [vc.curve_row(k, v) for k, v in self.pts.items()]
         self.assertEqual(len(rows), 32)
         self.assertEqual(next(r for r in rows if (r["mode"], r["phases"], r["n"]) == ("serial", "sync", 8))["worst_p99_ms_rep0"], "infinite")

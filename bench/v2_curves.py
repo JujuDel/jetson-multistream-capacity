@@ -179,13 +179,15 @@ INK, MUTED, GRID = "#191919", "#666666", "#e5e5e5"
 
 def figure(pts: dict, B: dict, path: Path) -> None:
     """p99 of the worst camera against N, synchronized phases. The worst repetition is plotted: it decides the verdict."""
-    W, H, L, R, T, Bo, ymax = 860, 500, 62, 170, 118, 54, 110
+    W, H, L, R, T, Bo, ymax = 860, 522, 62, 170, 140, 54, 110
     x = lambda n: L + (n - 0.5) * (W - L - R) / 8  # noqa: E731
     y = lambda v: H - Bo - v * (H - Bo - T) / ymax  # noqa: E731
     text = lambda px, py, s, fill=MUTED, extra="": f'<text x="{px:.1f}" y="{py:.1f}" fill="{fill}"{extra}>{s}</text>'  # noqa: E731
     line = lambda x1, y1, x2, y2, c, w, dash="": (f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '  # noqa: E731
                                                 f'stroke="{c}" stroke-width="{w}" stroke-linecap="round"' + (f' stroke-dasharray="{dash}"' if dash else "") + "/>")
     ring = lambda cx, cy, c: f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="8.5" fill="none" stroke="{c}" stroke-width="1.5"/>'  # noqa: E731
+    s = 4.5
+    cross = lambda cx, cy, c: [line(cx - s, cy - s, cx + s, cy + s, c, 2), line(cx - s, cy + s, cx + s, cy - s, c, 2)]  # noqa: E731
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
          'font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" role="img" '
          'aria-label="p99 latency of the worst camera against the number of cameras, series and overlap, measured and predicted">',
@@ -199,6 +201,8 @@ def figure(pts: dict, B: dict, path: Path) -> None:
                 if what == "measured" else [ring(lx + 15, 64, COLOR[mode])]
             o.append(text(lx + 31, 68.5, f"{mode}, {what}"))
             lx += 31 + 7.0 * len(f"{mode}, {what}") + 20
+    o += [*cross(L + 12, 86, MUTED), text(L + 31, 90.5, "not served"), ring(L + 134, 86, MUTED),
+          text(L + 150, 90.5, "first N predicted to fail, from v1 (a cross inside: it did; empty: it was served)")]
     for v in range(0, 101, 20):
         o += [line(L, y(v), W - R, y(v), GRID, 1), text(L - 9, y(v) + 4.5, str(v), MUTED, ' text-anchor="end"')]
     o += [text(x(n), H - Bo + 20, str(n), MUTED, ' text-anchor="middle"') for n in NS]
@@ -217,13 +221,13 @@ def figure(pts: dict, B: dict, path: Path) -> None:
                      f"<title>{mode}, N={n}: {v:.1f} ms</title></circle>")
         if ok:
             ends.append((ok[-1][0], ok[-1][1], mode))
-        row_y = T - 24 + 15 * MODES.index(mode)  # above the plot: a camera count that fails has no point on the scale
+        row_y = T - 26 + 19 * MODES.index(mode)  # above the plot: a camera count that fails has no point on the scale
         for n, rs in got.items():
             if verdict(rs) != "served":
-                s = 4.5
-                o += [line(x(n) - s, row_y - s, x(n) + s, row_y + s, c, 2), line(x(n) - s, row_y + s, x(n) + s, row_y - s, c, 2)] if \
-                    verdict(rs) == "not served" else [text(x(n), row_y + 4.5, "?", INK, ' text-anchor="middle"')]
-        o.append(text(W - R + 8, row_y + 4.5, f"{mode}: not served", INK))
+                o += cross(x(n), row_y, c) if verdict(rs) == "not served" else [text(x(n), row_y + 4.5, "?", INK, ' text-anchor="middle"')]
+        if (first := next(n for n in range(1, 20) if predicted_ms(B, mode, n) is None)) in NS:
+            o.append(ring(x(first), row_y, c))
+        o.append(text(W - R + 8, row_y + 4.5, mode, INK))
     for n, v, mode in ends:
         o.append(text(x(n), y(v) - 15, f"{v:.0f} ms", INK, ' font-weight="600" text-anchor="middle"'))
     o.append("</svg>")
