@@ -146,7 +146,7 @@ class Analysis(unittest.TestCase):
             vd.load(self.root)
 
 
-@unittest.skipUnless((REPO / "data/decode/coco16_1080p15.h265").exists(), "no clip: scripts/make_decode_clip.py")
+@unittest.skipUnless((REPO / "data/decode/coco16_moving_1080p15.h265").exists(), "no clip: scripts/make_decode_clip.py")
 class Decoder(unittest.TestCase):
     def test_live_streams_through_nvdec(self):
         with tempfile.TemporaryDirectory(dir=REPO / "logs") as d:

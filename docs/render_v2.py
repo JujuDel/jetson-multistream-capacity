@@ -206,13 +206,14 @@ def full_queue(config: str, n: str, col: str = "ms_per_img") -> float:
 
 
 def after_rows_3_5(b: dict) -> dict[str, str]:
-    """A21 to A27."""
+    """A21 to A28."""
     rows = []
     for name, cfg, n, k in (("Overlap", "overlap", 8, "infer"), ("+ `float_resize`", "overlap + float_resize", 8, "infer"),
                             ("+ CUDA graph", "overlap + CUDA graph", 8, "graph"), ("+ both", "overlap + both", 9, "graph")):
         ms, more = full_queue(cfg, str(n)), b["int8"][f"{k}_p50_ms"] - b["fp16"][f"{k}_p50_ms"]
         rows.append([name, n, f(1000 / FPS / n), f"{ms:.2f} [M]", f"{ms + more:.2f} [D]", f"{n * FPS * ms / 10:.0f} %", f"{n * FPS * (ms + more) / 10:.0f} %"])
-    clip, alone = rjson("results/v2/decode/clip.json"), rjson("results/v2/decode/decoder_alone.json")
+    first = "results/v2/decode/first_clip/"  # A24 and A25 were written with it; A28 replaces it
+    clip, alone = rjson(first + "clip.json"), rjson(first + "decoder_alone.json")
     ms, budget, need = full_queue("overlap + both", "9"), 1000 / FPS / 8, 8 * FPS
     mb = clip["width"] * clip["height"] * 1.5 / 1e6
     gbs = 3 * mb * need / 1e3
@@ -221,6 +222,9 @@ def after_rows_3_5(b: dict) -> dict[str, str]:
     ser = [r for r in rcsv("results/v2/rows_1_2/capacity.csv") if (r["mode"], r["phases"], r["n"], r["valid"]) == ("serial", "sync", "6", "True")]
     n5 = next(r for r in rcsv("results/v2/rows_1_2/curves.csv") if (r["mode"], r["phases"], r["n"]) == ("serial", "sync", "5"))
     ips = statistics.median(float(r["img_per_s"]) for r in ser)
+    c2, alone2 = rjson("results/v2/decode/clip.json"), rjson("results/v2/decode/decoder_alone.json")
+    between = lambda c: [x for i, x in enumerate(c["frame_bytes"]) if i % c["gop_frames"]]  # noqa: E731
+    size, p2 = c2["frame_bytes_by_type"], between(c2)
     base, fr = (lambda c: full_queue("overlap", "8", c)), (lambda c: full_queue("overlap + float_resize", "8", c))
     return {"table_int8": md_table(["Configuration", "N where FP16 fails", "Time available per frame (ms)", "FP16 (ms)", "INT8 (ms)", "FP16 load", "INT8 load"], rows),
             "int8_pre": f(b["int8"]["pre_p50_ms"]), "fp16_pre": f(b["fp16"]["pre_p50_ms"]),
@@ -231,7 +235,12 @@ def after_rows_3_5(b: dict) -> dict[str, str]:
             "dec_gr3d_max": f(alone["gr3d_pct_max"], 0),
             "dec_load": f(100 * need / alone["decoded_fps"], 0), "dec_mb": f(mb, 1), "dec_gbs": f(gbs, 1), "dec_bw_pct": f(gbs / 1.024, 1),
             "dec_cost": f(ms * gbs / 102.4), "dec_p99": f(p99 + 8 * ms * gbs / 102.4, 1), "dec_p99_now": f(p99, 1),
-            "ser_p99": f(statistics.median(float(n5[f"worst_p99_ms_rep{i}"]) for i in range(3)), 0), "ser_ips": f(ips, 1), "ser_load": f(100 * 5 * FPS / ips, 0)}
+            "clip1_p": f(statistics.median(between(clip)) / 1000, 1), "clip2_z0": f(c2["zoom"][0]), "clip2_z1": f(c2["zoom"][1]),
+            "clip2_x": f(c2["pan_px_per_frame"][0], 1), "clip2_y": f(c2["pan_px_per_frame"][1], 1), "clip2_noise": f(c2["noise_sd"], 0),
+            "clip2_preset": re.search(r"preset (\w+)", c2["encoder"])[1], "clip2_target": f(c2["kbps_target"] / 1000, 0), "clip2_mbps": f(c2["kbps_measured"] / 1000, 1),
+            "clip2_idr": f(size["idr"]["median"] / 1000, 0), "clip2_p": f(size["between_idr"]["median"] / 1000, 0),
+            "clip2_small": str(sum(x < 5000 for x in p2)), "clip2_np": str(len(p2)), "dec2_alone": f(alone2["decoded_fps"], 0),
+            "dec2_load": f(100 * need / alone2["decoded_fps"], 0), "ser_p99": f(statistics.median(float(n5[f"worst_p99_ms_rep{i}"]) for i in range(3)), 0), "ser_ips": f(ips, 1), "ser_load": f(100 * 5 * FPS / ips, 0)}
 
 
 def main() -> None:

@@ -452,3 +452,24 @@ announce the whole progression with the 10-minute rule. [D] Expected: it holds, 
 **A27. Limits of A24.** The conversion from NV12 to RGB and the transfer of the frame from the decoder to the GPU are not measured. The
 result says whether decoding disturbs the pipeline, not what a complete chain costs. The content is made of still images that slide,
 with one codec and one bitrate. There is no network and no depacketization.
+
+### 2026-12-23, evening, before the session: another clip for A24
+
+Known when this was written: no more than for A24 to A27. The session had not started, and decoding had never run next to the
+pipeline at N = 8.
+
+**A28. The clip of A24 is replaced: it was too easy.** It moved, but by whole pixels, which a video encoder predicts perfectly. [M] Half of
+the frames between two IDR frames were under 2.8 kB: the stream was almost empty between two images. Its records are kept in
+`results/v2/decode/first_clip/`, and the figures of A24 and A25 come from there. The files of `results/v2/decode/` are now those of
+the new clip:
+
+- **Motion.** In each image the view zooms in from 1.15 to 1.25 and moves by 6.3 x 2.7 pixels per frame, without a stop, with
+  interpolation between pixels. Sensor noise (standard deviation 2 grey levels, assumption) is drawn again for each frame.
+- **Encoding.** x265 in software, preset superfast, target 4 Mbit/s (assumption: a common setting for a 1080p camera), rate held
+  over 1 s, one IDR frame every 2 s, no B frames.
+- **Obtained** [M]**.** 3.6 Mbit/s. Median size: 186 kB for an IDR frame, 27 kB for the others, about ten times the first clip.
+  38 of the 464 others are still under 5 kB, mostly at the end of a GOP, when the rate control has little left to spend.
+- **Decoder alone** [M]**.** 498 frames/s with 8 streams, against 505 with the first clip: load 24 %, deduced. The content hardly
+  changes the capacity of the decoder.
+
+The rules of A24 and the predictions of A25 do not change.

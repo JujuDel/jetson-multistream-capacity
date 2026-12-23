@@ -428,3 +428,24 @@ announce the whole progression with the 10-minute rule. [D] Expected: it holds, 
 **A27. Limits of A24.** The conversion from NV12 to RGB and the transfer of the frame from the decoder to the GPU are not measured. The
 result says whether decoding disturbs the pipeline, not what a complete chain costs. The content is made of still images that slide,
 with one codec and one bitrate. There is no network and no depacketization.
+
+### 2026-12-23, evening, before the session: another clip for A24
+
+Known when this was written: no more than for A24 to A27. The session had not started, and decoding had never run next to the
+pipeline at N = 8.
+
+**A28. The clip of A24 is replaced: it was too easy.** It moved, but by whole pixels, which a video encoder predicts perfectly. [M] Half of
+the frames between two IDR frames were under {{clip1_p}} kB: the stream was almost empty between two images. Its records are kept in
+`results/v2/decode/first_clip/`, and the figures of A24 and A25 come from there. The files of `results/v2/decode/` are now those of
+the new clip:
+
+- **Motion.** In each image the view zooms in from {{clip2_z0}} to {{clip2_z1}} and moves by {{clip2_x}} x {{clip2_y}} pixels per frame, without a stop, with
+  interpolation between pixels. Sensor noise (standard deviation {{clip2_noise}} grey levels, assumption) is drawn again for each frame.
+- **Encoding.** x265 in software, preset {{clip2_preset}}, target {{clip2_target}} Mbit/s (assumption: a common setting for a 1080p camera), rate held
+  over 1 s, one IDR frame every 2 s, no B frames.
+- **Obtained** [M]**.** {{clip2_mbps}} Mbit/s. Median size: {{clip2_idr}} kB for an IDR frame, {{clip2_p}} kB for the others, about ten times the first clip.
+  {{clip2_small}} of the {{clip2_np}} others are still under 5 kB, mostly at the end of a GOP, when the rate control has little left to spend.
+- **Decoder alone** [M]**.** {{dec2_alone}} frames/s with 8 streams, against {{dec_alone}} with the first clip: load {{dec2_load}} %, deduced. The content hardly
+  changes the capacity of the decoder.
+
+The rules of A24 and the predictions of A25 do not change.
