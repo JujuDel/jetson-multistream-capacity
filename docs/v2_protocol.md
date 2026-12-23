@@ -383,3 +383,72 @@ records the scheduling policy of all its threads during the warmup, and a run wh
 
 **A20. What A17 can conclude.** `float_resize` lowers the computation of the GPU and its memory accesses. If the test of A17 is
 positive, the conclusion is "GPU or shared memory", unless a measurement separates the two.
+
+### 2026-12-23, evening, after rows 3 to 5 and before any run with decoding
+
+Known when this was written: all of rows 3 to 5 (`results/v2/rows_3_5/`). The three results of the stop rule are there: the curve, the
+announced N, the saturating resource. The study is not extended: one short session is left, A24 and A26. The decoder had been
+tried alone (`results/v2/decode/decoder_alone.json`), never together with the pipeline. The sha256 of this version is the one in
+the log of the session. No threshold changes.
+
+**A21. Batching (row 4) is postponed.** The stop rule is met without it. Whether it is run is decided after the decoding session.
+
+**A22. INT8 at the N where FP16 fails (row 7) is not measured.** [D] INT8 is slower than FP16 at batch 1, with CUDA graph
+(6.74 against 6.37 ms) and without (7.95 against 7.30 ms). It cannot serve an N that FP16 fails. With the rest of
+the pipeline: time per frame measured in FP16 when the queue never empties, plus the INT8 difference of the matching mode.
+
+| Configuration | N where FP16 fails | Time available per frame (ms) | FP16 (ms) | INT8 (ms) | FP16 load | INT8 load |
+|---|---|---|---|---|---|---|
+| Overlap | 8 | 8.33 | 9.50 [M] | 10.16 [D] | 114 % | 122 % |
+| + `float_resize` | 8 | 8.33 | 8.79 [M] | 9.45 [D] | 106 % | 113 % |
+| + CUDA graph | 8 | 8.33 | 8.40 [M] | 8.78 [D] | 101 % | 105 % |
+| + both | 9 | 7.41 | 7.75 [M] | 8.12 [D] | 105 % | 110 % |
+
+This assumes that INT8 changes nothing outside inference: [M] preprocessing takes 2.42 ms with it in v1, against 2.40 ms.
+INT8 with CUDA graph was never run in the pipeline.
+
+**A23. Reading of A17, written after its result.** The verdict stands: "GPU or shared memory" (A20). But the p99 criterion that it
+passed was weak: with synchronized phases the p99 of the last camera falls as soon as a frame costs less, whether the GPU
+saturates or not. The evidence kept is the throughput at N = 8, synchronized, median of the valid repetitions: `float_resize`
+takes 0.71 ms off preprocessing, and 0.71 ms off the time per frame (105.2 to 113.7 img/s). When
+the queue never empties, what is saved on the GPU stream is found in full in the throughput.
+
+**A24. Row 6, reduced: does decoding the streams at the same time cost cameras?**
+
+- **Not in the loop.** The decoder runs next to the pipeline, at the real rate, and its frames are thrown away. The pipeline keeps its
+  images in memory. The configuration is the best one: overlap, `float_resize` and CUDA graph.
+- **Load.** N H.265 streams, 1080p, 15 fps, decoded by NVDEC (`bench/decode_load.py`, a process of the host, normal
+  priority, on the five cores of the pipeline). A frame of each stream is given to the decoder every 1/15 s on an absolute
+  schedule: a decoder that is too slow builds a queue, it does not slow its source.
+  The streams are in phase with each other; their phase with the cameras of the pipeline is neither controlled nor adjusted.
+- **Clip.** The 16 images of the study, 2 s each, sliding by 4 pixels per frame, encoded in software before the session:
+  2.9 Mbit/s, one IDR frame every 2 s, no B frames (`results/v2/decode/clip.json`). Each stream starts at a different image. The
+  clip is not published.
+- **The decoder must keep up, otherwise the run is invalid:** in the window, at least 99.9 % of the frames of each stream come out (at
+  most 1 s after the end), and the queue of each stream does not grow: criteria 2 and 3 of section 2. The NVDEC load cannot be used: with this
+  driver neither tegrastats nor nvidia-smi reports it. Instead, the counter of the time NVDEC is powered on must move
+  every second with decoding, and must not move without. The load is deduced from the capacity of the decoder alone, measured in
+  the session.
+- **Program, synchronized.** Closed loop at N = 1 first (A8, blocking). N = 8, 60 s, 3 repetitions without decoding and 3 with, alternated.
+  Then 10 minutes at N = 8 with decoding; if it does not hold, 10 minutes at N = 7 with 7 streams, and no further.
+- **Reading.** Decoding costs cameras if N = 8 does not hold for 10 minutes with it. Its cost per frame is the difference of the median
+  `stream_occupied_pct`, times 8.33 ms; it counts as measured only if the 3 repetitions with decoding are all on the same
+  side of the 3 without. Invalid runs: rule of A10.
+
+**A25. Predictions for A24.** [D] At N = 8 a frame may take 8.33 ms. It takes 7.75 ms when the queue never empties (N = 9, both
+options). Decoding can therefore cost up to **0.58 ms per frame** (7.5 %) before N = 8 breaks.
+
+- [D] NVDEC is a separate block: the GPU load stays at 0 % when the decoder runs alone at full speed. Alone, the decoder gives 505 frames/s, and
+  120 are needed: load 24 %.
+- [H] What they share is the memory. A decoded frame is 3.1 MB; with one write and two reads per frame (assumption),
+  120 frames/s move 1.1 GB/s, 1.1 % of the 102.4 GB/s of the memory at 3199 MHz (128-bit bus, data sheet). If all the
+  GPU time stretched by as much, a frame would cost 0.08 ms more.
+- **Expected:** less than 0.1 ms per frame, a worst p99 of at most 65.5 ms (it was 64.8 ms), and N = 8 holds for 10 minutes.
+
+**A26. Series at N = 5, 10 minutes, synchronized.** v1 preprocessing, no CUDA graph, one frame in flight: row 1. It is missing to
+announce the whole progression with the 10-minute rule. [D] Expected: it holds, with a p99 around 61 ms as in the 60 s runs. Capacity
+83.4 img/s for 75 needed, load 90 %. If it does not hold, N = 4 is run (section 2).
+
+**A27. Limits of A24.** The conversion from NV12 to RGB and the transfer of the frame from the decoder to the GPU are not measured. The
+result says whether decoding disturbs the pipeline, not what a complete chain costs. The content is made of still images that slide,
+with one codec and one bitrate. There is no network and no depacketization.

@@ -191,9 +191,47 @@ def after_rows_1_2(b: dict, V: dict) -> dict[str, str]:
             "chk_score": f(max(r["max_score_diff"] for r in chk), 3), "chk_box": f(max(r["max_box_diff_px"] for r in chk), 1),
             **{f"noise{e}_ok": " and ".join(str(noise[f"v1 + noise 1e-0{e}, seed {s}"]["images_within_tolerance"]) for s in (0, 1)) for e in (6, 7)},
             "ap_v1_eval": f(100 * rjson("results/map/rfdetr-nano_fp16_trt10.16_eval.json")["coco_stats"]["AP"])}
+    merge(out, after_rows_3_5(b))
     out["table_revised"] = md_table(["Configuration", "Time per frame (ms)", "Throughput bound (img/s)", "Bound / 15", "Revised N", "Load at that N",
                                      "Worst camera at that N, synchronized (ms)", "Break"], rows)
     return out
+
+
+def full_queue(config: str, n: str, col: str = "ms_per_img") -> float:
+    """Synchronized, queue never empty: median of the valid 60 s repetitions. config: its name in rows_3_5, or "overlap" (rows 1 and 2)."""
+    base = config == "overlap"
+    rows = [r for r in rcsv(f"results/v2/{'rows_1_2' if base else 'rows_3_5'}/capacity.csv") if (r["phases"], r["n"], r["valid"]) == ("sync", n, "True")
+            and (r["mode"] if base else r["config"]) == config and "_10min" not in r["source"]]
+    return statistics.median(float(r[col]) for r in rows)
+
+
+def after_rows_3_5(b: dict) -> dict[str, str]:
+    """A21 to A27."""
+    rows = []
+    for name, cfg, n, k in (("Overlap", "overlap", 8, "infer"), ("+ `float_resize`", "overlap + float_resize", 8, "infer"),
+                            ("+ CUDA graph", "overlap + CUDA graph", 8, "graph"), ("+ both", "overlap + both", 9, "graph")):
+        ms, more = full_queue(cfg, str(n)), b["int8"][f"{k}_p50_ms"] - b["fp16"][f"{k}_p50_ms"]
+        rows.append([name, n, f(1000 / FPS / n), f"{ms:.2f} [M]", f"{ms + more:.2f} [D]", f"{n * FPS * ms / 10:.0f} %", f"{n * FPS * (ms + more) / 10:.0f} %"])
+    clip, alone = rjson("results/v2/decode/clip.json"), rjson("results/v2/decode/decoder_alone.json")
+    ms, budget, need = full_queue("overlap + both", "9"), 1000 / FPS / 8, 8 * FPS
+    mb = clip["width"] * clip["height"] * 1.5 / 1e6
+    gbs = 3 * mb * need / 1e3
+    n8 = next(r for r in rcsv("results/v2/rows_3_5/curves.csv") if (r["config"], r["phases"], r["n"]) == ("overlap + both", "sync", "8"))
+    p99 = max(float(n8[f"worst_p99_ms_rep{i}"]) for i in range(3))
+    ser = [r for r in rcsv("results/v2/rows_1_2/capacity.csv") if (r["mode"], r["phases"], r["n"], r["valid"]) == ("serial", "sync", "6", "True")]
+    n5 = next(r for r in rcsv("results/v2/rows_1_2/curves.csv") if (r["mode"], r["phases"], r["n"]) == ("serial", "sync", "5"))
+    ips = statistics.median(float(r["img_per_s"]) for r in ser)
+    base, fr = (lambda c: full_queue("overlap", "8", c)), (lambda c: full_queue("overlap + float_resize", "8", c))
+    return {"table_int8": md_table(["Configuration", "N where FP16 fails", "Time available per frame (ms)", "FP16 (ms)", "INT8 (ms)", "FP16 load", "INT8 load"], rows),
+            "int8_pre": f(b["int8"]["pre_p50_ms"]), "fp16_pre": f(b["fp16"]["pre_p50_ms"]),
+            "sat_pre": f(base("pre_ms_mean") - fr("pre_ms_mean")), "sat_ms": f(base("ms_per_img") - fr("ms_per_img")),
+            "sat_base_ips": f(base("img_per_s"), 1), "sat_fr_ips": f(fr("img_per_s"), 1),
+            "clip_kbps": f(clip["kbps_measured"] / 1000, 1), "dec_budget": f(budget), "dec_ms": f(ms), "dec_margin": f(budget - ms),
+            "dec_margin_pct": f(100 * (budget - ms) / ms, 1), "dec_alone": f(alone["decoded_fps"], 0), "dec_need": f(need, 0),
+            "dec_gr3d_max": f(alone["gr3d_pct_max"], 0),
+            "dec_load": f(100 * need / alone["decoded_fps"], 0), "dec_mb": f(mb, 1), "dec_gbs": f(gbs, 1), "dec_bw_pct": f(gbs / 1.024, 1),
+            "dec_cost": f(ms * gbs / 102.4), "dec_p99": f(p99 + 8 * ms * gbs / 102.4, 1), "dec_p99_now": f(p99, 1),
+            "ser_p99": f(statistics.median(float(n5[f"worst_p99_ms_rep{i}"]) for i in range(3)), 0), "ser_ips": f(ips, 1), "ser_load": f(100 * 5 * FPS / ips, 0)}
 
 
 def main() -> None:

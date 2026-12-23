@@ -364,3 +364,67 @@ records the scheduling policy of all its threads during the warmup, and a run wh
 
 **A20. What A17 can conclude.** `float_resize` lowers the computation of the GPU and its memory accesses. If the test of A17 is
 positive, the conclusion is "GPU or shared memory", unless a measurement separates the two.
+
+### 2026-12-23, evening, after rows 3 to 5 and before any run with decoding
+
+Known when this was written: all of rows 3 to 5 (`results/v2/rows_3_5/`). The three results of the stop rule are there: the curve, the
+announced N, the saturating resource. The study is not extended: one short session is left, A24 and A26. The decoder had been
+tried alone (`results/v2/decode/decoder_alone.json`), never together with the pipeline. The sha256 of this version is the one in
+the log of the session. No threshold changes.
+
+**A21. Batching (row 4) is postponed.** The stop rule is met without it. Whether it is run is decided after the decoding session.
+
+**A22. INT8 at the N where FP16 fails (row 7) is not measured.** [D] INT8 is slower than FP16 at batch 1, with CUDA graph
+({{int8_graph}} against {{fp16_graph}} ms) and without ({{int8_infer}} against {{fp16_infer}} ms). It cannot serve an N that FP16 fails. With the rest of
+the pipeline: time per frame measured in FP16 when the queue never empties, plus the INT8 difference of the matching mode.
+
+{{table_int8}}
+
+This assumes that INT8 changes nothing outside inference: [M] preprocessing takes {{int8_pre}} ms with it in v1, against {{fp16_pre}} ms.
+INT8 with CUDA graph was never run in the pipeline.
+
+**A23. Reading of A17, written after its result.** The verdict stands: "GPU or shared memory" (A20). But the p99 criterion that it
+passed was weak: with synchronized phases the p99 of the last camera falls as soon as a frame costs less, whether the GPU
+saturates or not. The evidence kept is the throughput at N = 8, synchronized, median of the valid repetitions: `float_resize`
+takes {{sat_pre}} ms off preprocessing, and {{sat_ms}} ms off the time per frame ({{sat_base_ips}} to {{sat_fr_ips}} img/s). When
+the queue never empties, what is saved on the GPU stream is found in full in the throughput.
+
+**A24. Row 6, reduced: does decoding the streams at the same time cost cameras?**
+
+- **Not in the loop.** The decoder runs next to the pipeline, at the real rate, and its frames are thrown away. The pipeline keeps its
+  images in memory. The configuration is the best one: overlap, `float_resize` and CUDA graph.
+- **Load.** N H.265 streams, 1080p, 15 fps, decoded by NVDEC (`bench/decode_load.py`, a process of the host, normal
+  priority, on the five cores of the pipeline). A frame of each stream is given to the decoder every 1/15 s on an absolute
+  schedule: a decoder that is too slow builds a queue, it does not slow its source.
+  The streams are in phase with each other; their phase with the cameras of the pipeline is neither controlled nor adjusted.
+- **Clip.** The 16 images of the study, 2 s each, sliding by 4 pixels per frame, encoded in software before the session:
+  {{clip_kbps}} Mbit/s, one IDR frame every 2 s, no B frames (`results/v2/decode/clip.json`). Each stream starts at a different image. The
+  clip is not published.
+- **The decoder must keep up, otherwise the run is invalid:** in the window, at least 99.9 % of the frames of each stream come out (at
+  most 1 s after the end), and the queue of each stream does not grow: criteria 2 and 3 of section 2. The NVDEC load cannot be used: with this
+  driver neither tegrastats nor nvidia-smi reports it. Instead, the counter of the time NVDEC is powered on must move
+  every second with decoding, and must not move without. The load is deduced from the capacity of the decoder alone, measured in
+  the session.
+- **Program, synchronized.** Closed loop at N = 1 first (A8, blocking). N = 8, 60 s, 3 repetitions without decoding and 3 with, alternated.
+  Then 10 minutes at N = 8 with decoding; if it does not hold, 10 minutes at N = 7 with 7 streams, and no further.
+- **Reading.** Decoding costs cameras if N = 8 does not hold for 10 minutes with it. Its cost per frame is the difference of the median
+  `stream_occupied_pct`, times {{dec_budget}} ms; it counts as measured only if the 3 repetitions with decoding are all on the same
+  side of the 3 without. Invalid runs: rule of A10.
+
+**A25. Predictions for A24.** [D] At N = 8 a frame may take {{dec_budget}} ms. It takes {{dec_ms}} ms when the queue never empties (N = 9, both
+options). Decoding can therefore cost up to **{{dec_margin}} ms per frame** ({{dec_margin_pct}} %) before N = 8 breaks.
+
+- [D] NVDEC is a separate block: the GPU load stays at {{dec_gr3d_max}} % when the decoder runs alone at full speed. Alone, the decoder gives {{dec_alone}} frames/s, and
+  {{dec_need}} are needed: load {{dec_load}} %.
+- [H] What they share is the memory. A decoded frame is {{dec_mb}} MB; with one write and two reads per frame (assumption),
+  {{dec_need}} frames/s move {{dec_gbs}} GB/s, {{dec_bw_pct}} % of the 102.4 GB/s of the memory at 3199 MHz (128-bit bus, data sheet). If all the
+  GPU time stretched by as much, a frame would cost {{dec_cost}} ms more.
+- **Expected:** less than 0.1 ms per frame, a worst p99 of at most {{dec_p99}} ms (it was {{dec_p99_now}} ms), and N = 8 holds for 10 minutes.
+
+**A26. Series at N = 5, 10 minutes, synchronized.** v1 preprocessing, no CUDA graph, one frame in flight: row 1. It is missing to
+announce the whole progression with the 10-minute rule. [D] Expected: it holds, with a p99 around {{ser_p99}} ms as in the 60 s runs. Capacity
+{{ser_ips}} img/s for 75 needed, load {{ser_load}} %. If it does not hold, N = 4 is run (section 2).
+
+**A27. Limits of A24.** The conversion from NV12 to RGB and the transfer of the frame from the decoder to the GPU are not measured. The
+result says whether decoding disturbs the pipeline, not what a complete chain costs. The content is made of still images that slide,
+with one codec and one bitrate. There is no network and no depacketization.
