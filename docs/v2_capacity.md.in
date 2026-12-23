@@ -1,0 +1,207 @@
+# RF-DETR Nano on Jetson Orin Nano Super, v2: how many 1080p streams at 15 fps
+
+*Every measured number comes from `results/`. Rules and predictions were written before the runs they judge, and later changes are dated:
+[protocol](v2_protocol.md). A single stream: [v1 note](v1_single_stream.md). **[M]** measured, **[D]** deduced, **[H]** hypothesis.*
+
+- **Camera**, in this note: a simulated source that sends 15 images per second at 1920x1080, from memory, on a fixed schedule. The images
+  are {{n_images}} COCO photos, resized. **No real camera was used.**
+- **Served**: the worst camera has a p99 latency under 100 ms, from the scheduled arrival of an image to its boxes in host memory; at least
+  99.9 % of the images are processed; the queue does not grow. **Held**: served for 10 minutes, all cameras sending at the same instant
+  (the worst case).
+
+## 1. Answer
+
+- [M] **{{best_n}} cameras** held with overlap and both options: worst p99 {{best_p99}} ms, load {{best_load}} %, so **a margin of only {{best_margin}} %**.
+- [M] **{{ov_n}} cameras** held with overlap alone, **{{ser_n}}** in series.
+- [M] The COCO AP does not move: {{ap_new}}, against {{ap_v1}} for the v1 pipeline (`deploy` preprocessing).
+
+*Series*: one image at a time. *Overlap*: the CPU works on one image while the GPU computes another. *Options*: `float_resize`, which
+resizes before it normalizes; *CUDA graph*, an inference recorded once and replayed instead of launched kernel by kernel.
+
+## 2. Cameras held for 10 minutes [M]
+
+{{table:held}}
+
+One run per row, FP16, 25 W, `jetson_clocks` on. Load = images asked for per second / capacity (section 5). The low p99 is not a margin:
+past 100 % of load the queue grows and no latency holds.
+
+## 3. p99 against the number of cameras [M]
+
+![p99 latency of the worst camera against the number of cameras, for series, overlap, and overlap with each option and with both](figures/v2_capacity.svg)
+
+## 4. What saturates: GPU or shared memory
+
+- [M] In overlap at N = 8 the queue never empties. `float_resize` takes {{sat_pre}} ms off the GPU preprocessing, and the time per image drops by
+  {{sat_ms}} ms, from {{sat_a}} to {{sat_b}} images/s. [D] All the time saved on the GPU comes back as throughput: nothing else was the limit.
+- The runs do not separate the GPU from the shared memory: `float_resize` also moves less data.
+- The p99 criterion of the protocol passed too, but it was weak: any cheaper image lowers the p99.
+- [M] In series the limit is the pipeline: with images always waiting, the GPU has work {{ser_occ}} % of the time.
+
+## 5. What each option brings [M]
+
+{{table:options}}
+
+Capacity = throughput when the queue never empties. Overlap brings the most: {{gain_ov_pct}} % over series. Only both options reach N = 8; their gains nearly add
+up ({{gain_sum}} ms expected, {{gain_both}} measured). A single option had no 10-minute run, so no announced N.
+
+## 6. Why 60 s was not enough [M]
+
+Overlap at N = 7 was served in its three 60 s runs, with a p99 of {{b7_p99s}} ms. Over 10 minutes it delivers {{b7_ips}} images/s for {{b7_need}} asked for.
+The missing {{b7_short}} % does not show in 60 s. In 10 minutes the queue grows from {{b7_q1}} images (first minute) to {{b7_q10}} and the p99 reaches {{b7_p99l}} s.
+The GPU stayed at {{b7_mhz}} MHz: heat is not the cause.
+
+## 7. Decoding next to the pipeline
+
+- [M] {{best_n}} H.265 streams decoded in hardware at N = {{best_n}} add no measurable time per image (+{{dec_ms}} ms, within the spread of the runs) and
+  {{dec_mj_pct}} % of energy. N = {{best_n}} is held with them, worst p99 {{dec_p99}} ms.
+- **This is not a complete chain.** The decoded images are thrown away; the pipeline reads its own from memory. NV12 to RGB and the
+  transfer to the GPU are not measured.
+- The first 10-minute run with decoding served the {{best_n}} cameras but **it is invalid**: the board reported an over-current event (OC3). The single
+  retry passes. Both are published ([section D](#d-the-invalid-10-minute-run)).
+
+## 8. Predictions against measurements
+
+| Predicted before the run (break: first N not served) | Measured | |
+|---|---|---|
+| Series: {{ser_n}} cameras, break at {{ser_next}} | the same | right |
+| Overlap: 6 cameras, break at 7 | 7 served for 60 s, 6 held | **wrong for 60 s**, right for 10 min |
+| One option: 7 cameras; both: 8, break at 9 | the same (one option: 60 s only) | right |
+| Worst p99 at each N served | within {{err_max}} ms | close (no tolerance set) |
+| `float_resize`: detections of v1, within tolerances (A13) | {{a13_ok}} images of {{a13_n}} | **failed** |
+| Decoding: under 0.1 ms per image, N = 8 held | +{{dec_ms}} ms, held | right; energy not predicted |
+
+The A13 failure stands. Its tolerances were badly chosen: v1 with a noise of the same size fails them too. A new rule, written after it and
+before the AP was computed, judged `float_resize` on the AP alone.
+
+## 9. Limits and leads
+
+**Limits.** Resized photos, no real camera. One board, one model, one 10-minute run per N, locked clocks. One CPU core of six is kept for the
+load generator.
+
+**Leads, not measured:** batching, INT8 at batch N, full chain with NV12 to RGB, 15 W, MAXN_SUPER, DeepStream.
+
+---
+
+# Details
+
+## A. Setup
+
+| Item | Value |
+|---|---|
+| Board, power | Jetson Orin Nano Super 8 GB, 25 W, `jetson_clocks` on, checked at the start and at the end of every run |
+| L4T / JetPack | {{l4t}} / {{jetpack}} |
+| Kernel | {{kernel}} (PREEMPT_RT; its effect is not measured) |
+| TensorRT / CUDA | {{tensorrt}} / {{cuda}}, container |
+| Model | RF-DETR Nano, input 384x384, batch 1, the FP16 engine of v1 |
+
+- **Load generator.** A separate process sends each image at its scheduled time, whatever the pipeline does. Nothing is dropped. Latency
+  starts at the scheduled time, so waiting is always counted.
+- **60 s runs** locate the limit: three per N, after 10 s of warmup. One that is not served is enough to reject N. **10-minute runs** decide which N is
+  announced.
+- **Arrivals.** Synchronized: all cameras at the same instant. Random: each camera has its own fixed offset, one draw per run.
+- **Detections.** Every image of every valid run gives the same detections, bit for bit, as a reference computed one image at a
+  time. `float_resize` has its own reference, and the CUDA graph changes nothing. The AP of {{ap_new}} was measured with `float_resize` and
+  without the CUDA graph.
+- **CPU, overlap at N = 8.** The thread that feeds the GPU is busy {{t1_pct}} % of the time at most. The one that collects the results shows {{t2_pct}} %, of
+  which {{t2_spin}} points are an active wait for the GPU.
+- **Energy** is that of the whole board (VDD_IN), load generator included.
+- **Runs.** {{n_reps}} runs of 60 s, {{n_inv}} of them invalid because the generator was late. They are published. Overlap at N = 8 has two
+  valid synchronized runs instead of three; neither is served.
+
+## B. p99 of the worst camera at every N [M]
+
+Worst of the 60 s runs, in ms. An empty cell was not measured.
+
+Synchronized arrivals:
+
+{{table:curve_sync}}
+
+Random arrivals. The same N are served, and the p99 is never higher than with synchronized arrivals:
+
+{{table:curve_random}}
+
+## C. Predictions, N by N
+
+"From v1" was written before any run with several cameras. "Revised" was written after the series and overlap runs, and before the options
+were run. The first one is kept next to the second. For overlap alone, the revision starts from its own runs: it predicts nothing there.
+
+{{table:predictions}}
+
+In 10-minute runs, the revised prediction left overlap at N = 7 open and expected both options to hold at N = 8 and break at N = 9. That is what
+happened.
+
+## D. The invalid 10-minute run
+
+{{table:decoding}}
+
+- The check on over-current events has been in the harness since v1. The rule for an invalid run (A10) is one retry, and both
+  runs stay in `results/`.
+- [M] The OC3 counter moved once, between {{oc_a}} and {{oc_b}} s after the start. For NVIDIA it is the instantaneous over-current event, and
+  the hardware answers by slowing the CPU and GPU clocks for a configurable period
+  ([Jetson Linux guide, r36.4](https://docs.nvidia.com/jetson/archives/r36.4/DeveloperGuide/SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html)).
+- [M] The slowest inference of the {{oc_frames}} of that run ends at {{oc_end}} s: {{oc_ms}} ms. The median is {{oc_med}} ms and the second slowest
+  {{oc_2nd}} ms. [H] The event slowed that image down: the two coincide within 0.1 s, nothing more is known.
+  The latency of the image stayed at {{oc_lat}} ms.
+- [M] It is the only event in the {{oc_reps}} runs that recorded these counters, so nothing tells whether decoding played a part
+  (`bench/oc_events.py`, written after the session).
+
+## E. Where the protocol was changed
+
+| Amendment | What happened |
+|---|---|
+| A11 | The rule on CPU contention fired: in overlap the copy to pinned memory takes up to {{copy_pct}} % longer. Not applied, because it costs no capacity: the GPU waits for an image that is already there {{slot_pct}} % of the time at most |
+| A12 | The load generator was late in {{n_inv}} runs. It now has a real-time priority; the thresholds did not change |
+| A13, A18 | The first check of `float_resize` failed, then a new rule judged the AP alone (accepted from {{ap_lo}} to {{ap_hi}}). With noise on its input, v1 itself passes that check on only {{noise_ok}} images of {{a13_n}} (two draws) |
+| A22 | INT8 is not run where FP16 fails. [D] It is slower at batch 1 ({{int8_ms}} against {{fp16_ms}} ms), so it cannot serve an N that FP16 does not |
+| A23 | The p99 criterion on saturation was weak: the p99 falls as soon as an image costs less, whether the GPU is saturated or not. The throughput replaces it (section 4) |
+| A24, A28 | Decoding runs next to the pipeline instead of in it. The clip was replaced before the session because it was too easy: {{dec_mbps}} Mbit/s, with motion and noise |
+| A29 | Batching is not measured |
+
+## F. More limits
+
+- The p99 of a 60 s run rests on 9 images per camera, that of a 10-minute run on 90.
+- The highest junction temperature of the {{best_n}}-camera run is {{tj_best}} °C, and its latency drifts by {{drift}} ms between the first and the last third. The room
+  temperature was not recorded, so a hotter place is not covered.
+- In the 10-minute run of overlap at N = 7, {{b7_lost}} images were not processed in time.
+- Decoding was only measured at N = {{best_n}}, with one codec and one bitrate. The decoder works at {{dec_load}} % of its capacity [D].
+- The system threads can delay the pipeline, which has a normal priority. Those delays are in the latencies.
+
+## G. How to reproduce
+
+Images, data, engines and v1 baselines first: steps 1 to 5 of the [v1 note](v1_single_stream.md#7-how-to-reproduce). The scripts wait for `sudo jetson_clocks`, never
+change the power mode, and have a `--plan` option when they are long. Run them in tmux, and touch no file of the repository meanwhile.
+
+```bash
+E=data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine  FR=results/v2/float_resize
+V1=results/bench/20261214-144111_25W_jc_fp16_e2e/rep0.json   # your own v1 end-to-end run
+# 1. controls on the v1 hypotheses, then validation of the worker with one camera
+./docker/run.sh python3 export/convert_fp16.py
+./docker/run.sh python3 export/build_engine.py --onnx data/models/rfdetr-nano_b1_op17_fp16explicit.onnx --precision fp16st \
+    --tag rfdetr-nano_b1_op17_fp16st_trt10.16 --power-mode 25W --res-dir results/v2/engines
+scripts/v2_step0.sh
+./docker/run.sh python3 bench/detections_ref.py --engine $E --v1-rep $V1 --out results/v2/step1/detections_ref.json
+scripts/v2_step1_n1.sh
+scripts/v2_int8_vs_base.sh
+# 2. series and overlap, N = 1 to 8
+scripts/v2_curves.sh
+python3 -m bench.v2_curves && python3 -m bench.v2_posthoc
+# 3. float_resize: AP, then its reference detections. Both options, then the 10-minute runs
+./docker/run.sh python3 eval/coco_map.py --engine $E --preprocess deploy_float_resize --label "FP16, float_resize" \
+    --out $FR/rfdetr-nano_fp16_trt10.16_deploy_float_resize.json
+python3 bench/float_resize_check.py --verdict
+./docker/run.sh python3 bench/detections_ref.py --engine $E --v1-rep $V1 --pre float_resize --out $FR/detections_ref.json
+scripts/v2_configs.sh
+python3 -m bench.v2_configs
+# 4. decoding next to the pipeline, series for 10 minutes
+python3 scripts/make_decode_clip.py
+scripts/v2_decode.sh
+python3 -m bench.v2_decode && python3 -m bench.oc_events
+# 5. protocol, note, figure and README block; functional tests
+python3 docs/render_v2.py && python3 docs/render_v2_note.py
+scripts/test_nstream.sh
+```
+
+Durations on this board, once the clocks are set: `v2_step0.sh` {{dur_step0}}, `v2_step1_n1.sh` {{dur_n1}}, `v2_curves.sh` {{dur_curves}}, `v2_configs.sh` {{dur_configs}},
+`v2_decode.sh` {{dur_decode}} with its retry.
+
+How this was built, license and credits: as for v1, [sections 8 and 9 of its note](v1_single_stream.md#8-how-this-was-built).

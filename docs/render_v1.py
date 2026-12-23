@@ -25,7 +25,8 @@ SHORT = {"FP32 (TF32)": "fp32", "FP16": "fp16", "INT8 (Q/DQ, rest FP16)": "int8"
 
 
 def rcsv(p: str) -> list[dict]:
-    return list(csv.DictReader(open(REPO / p)))
+    with open(REPO / p) as h:
+        return list(csv.DictReader(h))
 
 
 def rjson(p: str) -> dict:

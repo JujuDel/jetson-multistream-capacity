@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" role="img" aria-label="p99 latency of the worst camera against the number of cameras: series, overlap, and overlap with each option and with both">
+<rect x="0" y="0" width="900" height="600" fill="#ffffff"/>
+<text x="62.0" y="24.0" fill="#191919" font-size="15" font-weight="600">p99 latency of the worst camera vs number of cameras (15 fps each)</text>
+<text x="62.0" y="43.0" fill="#666666">Synchronized arrivals, FP16, 25 W. Points: worst of 3 runs of 60 s. The options were measured from N = 6.</text>
+<circle cx="71" cy="66" r="4.5" fill="#666666"/>
+<circle cx="71.0" cy="66.0" r="7.5" fill="none" stroke="#666666" stroke-width="1.5"/>
+<text x="87.0" y="70.5" fill="#666666">also held for 10 minutes</text>
+<line x1="265.5" y1="61.5" x2="274.5" y2="70.5" stroke="#666666" stroke-width="2" stroke-linecap="round"/>
+<line x1="265.5" y1="70.5" x2="274.5" y2="61.5" stroke="#666666" stroke-width="2" stroke-linecap="round"/>
+<text x="283.0" y="70.5" fill="#666666">not served</text>
+<circle cx="380.0" cy="66.0" r="12" fill="none" stroke="#191919" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="399.0" y="70.5" fill="#666666">break predicted from v1, wrong for 60 s</text>
+<text x="62.0" y="97.0" fill="#666666">Not served for 60 s, or only over 10 minutes where marked</text>
+<line x1="62.0" y1="113.0" x2="700.0" y2="113.0" stroke="#e5e5e5" stroke-width="1" stroke-linecap="round"/>
+<line x1="447.4" y1="108.5" x2="456.4" y2="117.5" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<line x1="447.4" y1="117.5" x2="456.4" y2="108.5" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<line x1="518.3" y1="108.5" x2="527.3" y2="117.5" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<line x1="518.3" y1="117.5" x2="527.3" y2="108.5" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<line x1="589.2" y1="108.5" x2="598.2" y2="117.5" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<line x1="589.2" y1="117.5" x2="598.2" y2="108.5" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<line x1="710.0" y1="113.0" x2="730.0" y2="113.0" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="720" cy="113.0" r="4.5" fill="#257de0"/>
+<text x="738.0" y="117.5" fill="#191919">Series</text>
+<line x1="62.0" y1="130.0" x2="700.0" y2="130.0" stroke="#e5e5e5" stroke-width="1" stroke-linecap="round"/>
+<line x1="518.3" y1="125.5" x2="527.3" y2="134.5" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<line x1="518.3" y1="134.5" x2="527.3" y2="125.5" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<rect x="530.8" y="122.0" width="46" height="16" fill="#ffffff"/>
+<text x="532.8" y="134.5" fill="#666666">10 min</text>
+<line x1="589.2" y1="125.5" x2="598.2" y2="134.5" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<line x1="589.2" y1="134.5" x2="598.2" y2="125.5" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<line x1="710.0" y1="130.0" x2="730.0" y2="130.0" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<circle cx="720" cy="130.0" r="4.5" fill="#f47230"/>
+<text x="738.0" y="134.5" fill="#191919">Overlap</text>
+<line x1="62.0" y1="147.0" x2="700.0" y2="147.0" stroke="#e5e5e5" stroke-width="1" stroke-linecap="round"/>
+<line x1="589.2" y1="142.5" x2="598.2" y2="151.5" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<line x1="589.2" y1="151.5" x2="598.2" y2="142.5" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<line x1="710.0" y1="147.0" x2="730.0" y2="147.0" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<circle cx="720" cy="147.0" r="4.5" fill="#00b894"/>
+<text x="738.0" y="151.5" fill="#191919">Overlap + float_resize</text>
+<line x1="62.0" y1="164.0" x2="700.0" y2="164.0" stroke="#e5e5e5" stroke-width="1" stroke-linecap="round"/>
+<line x1="589.2" y1="159.5" x2="598.2" y2="168.5" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
+<line x1="589.2" y1="168.5" x2="598.2" y2="159.5" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
+<line x1="710.0" y1="164.0" x2="730.0" y2="164.0" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
+<circle cx="720" cy="164.0" r="4.5" fill="#f2a600"/>
+<text x="738.0" y="168.5" fill="#191919">Overlap + CUDA graph</text>
+<line x1="62.0" y1="181.0" x2="700.0" y2="181.0" stroke="#e5e5e5" stroke-width="1" stroke-linecap="round"/>
+<line x1="660.1" y1="176.5" x2="669.1" y2="185.5" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<line x1="660.1" y1="185.5" x2="669.1" y2="176.5" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<line x1="710.0" y1="181.0" x2="730.0" y2="181.0" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<circle cx="720" cy="181.0" r="4.5" fill="#ee7fac"/>
+<text x="738.0" y="185.5" fill="#191919">Overlap + both options</text>
+<line x1="62.0" y1="550.0" x2="700.0" y2="550.0" stroke="#e5e5e5" stroke-width="1" stroke-linecap="round"/>
+<text x="53.0" y="554.5" fill="#666666" text-anchor="end">0</text>
+<line x1="62.0" y1="484.1" x2="700.0" y2="484.1" stroke="#e5e5e5" stroke-width="1" stroke-linecap="round"/>
+<text x="53.0" y="488.6" fill="#666666" text-anchor="end">20</text>
+<line x1="62.0" y1="418.2" x2="700.0" y2="418.2" stroke="#e5e5e5" stroke-width="1" stroke-linecap="round"/>
+<text x="53.0" y="422.7" fill="#666666" text-anchor="end">40</text>
+<line x1="62.0" y1="352.3" x2="700.0" y2="352.3" stroke="#e5e5e5" stroke-width="1" stroke-linecap="round"/>
+<text x="53.0" y="356.8" fill="#666666" text-anchor="end">60</text>
+<line x1="62.0" y1="286.4" x2="700.0" y2="286.4" stroke="#e5e5e5" stroke-width="1" stroke-linecap="round"/>
+<text x="53.0" y="290.9" fill="#666666" text-anchor="end">80</text>
+<line x1="62.0" y1="220.5" x2="700.0" y2="220.5" stroke="#e5e5e5" stroke-width="1" stroke-linecap="round"/>
+<text x="53.0" y="225.0" fill="#666666" text-anchor="end">100</text>
+<text x="97.4" y="570.0" fill="#666666" text-anchor="middle">1</text>
+<text x="168.3" y="570.0" fill="#666666" text-anchor="middle">2</text>
+<text x="239.2" y="570.0" fill="#666666" text-anchor="middle">3</text>
+<text x="310.1" y="570.0" fill="#666666" text-anchor="middle">4</text>
+<text x="381.0" y="570.0" fill="#666666" text-anchor="middle">5</text>
+<text x="451.9" y="570.0" fill="#666666" text-anchor="middle">6</text>
+<text x="522.8" y="570.0" fill="#666666" text-anchor="middle">7</text>
+<text x="593.7" y="570.0" fill="#666666" text-anchor="middle">8</text>
+<text x="664.6" y="570.0" fill="#666666" text-anchor="middle">9</text>
+<text x="381.0" y="590.0" fill="#666666" text-anchor="middle">cameras (N)</text>
+<text x="53.0" y="206.0" fill="#666666" text-anchor="end">ms</text>
+<line x1="62.0" y1="220.5" x2="700.0" y2="220.5" stroke="#666666" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="708.0" y="225.0" fill="#191919">limit, 100 ms</text>
+<line x1="318.1" y1="273.2" x2="512.8" y2="313.4" stroke="#666666" stroke-width="1" stroke-linecap="round"/>
+<circle cx="522.8" cy="321.4" r="12" fill="none" stroke="#191919" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="85.4" y="260.0" fill="#191919">Overlap, N = 7: v1 predicted a break.</text>
+<text x="85.4" y="278.0" fill="#191919">Served for 60 s, not for 10 minutes.</text>
+<line x1="97.4" y1="509.3" x2="168.3" y2="469.3" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<line x1="168.3" y1="469.3" x2="239.2" y2="429.4" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<line x1="239.2" y1="429.4" x2="310.1" y2="389.1" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<line x1="310.1" y1="389.1" x2="381.0" y2="350.1" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<line x1="97.4" y1="509.2" x2="168.3" y2="478.3" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<line x1="168.3" y1="478.3" x2="239.2" y2="446.8" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<line x1="239.2" y1="446.8" x2="310.1" y2="414.8" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<line x1="310.1" y1="414.8" x2="381.0" y2="383.6" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<line x1="381.0" y1="383.6" x2="451.9" y2="353.1" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<line x1="451.9" y1="353.1" x2="522.8" y2="321.4" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<line x1="451.9" y1="366.7" x2="522.8" y2="337.4" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<line x1="451.9" y1="374.1" x2="522.8" y2="346.4" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
+<line x1="451.9" y1="387.6" x2="522.8" y2="362.4" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<line x1="522.8" y1="362.4" x2="593.7" y2="336.4" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<circle cx="97.4" cy="509.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>Series, N=1: 12.4 ms</title></circle>
+<circle cx="168.3" cy="469.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>Series, N=2: 24.5 ms</title></circle>
+<circle cx="239.2" cy="429.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>Series, N=3: 36.6 ms</title></circle>
+<circle cx="310.1" cy="389.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>Series, N=4: 48.8 ms</title></circle>
+<circle cx="381.0" cy="350.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>Series, N=5: 60.7 ms</title></circle>
+<circle cx="381.0" cy="350.1" r="7.5" fill="none" stroke="#257de0" stroke-width="1.5"/>
+<text x="381.0" y="336.1" fill="#191919" font-weight="600" text-anchor="middle">61 ms</text>
+<circle cx="97.4" cy="509.2" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>Overlap, N=1: 12.4 ms</title></circle>
+<circle cx="168.3" cy="478.3" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>Overlap, N=2: 21.8 ms</title></circle>
+<circle cx="239.2" cy="446.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>Overlap, N=3: 31.3 ms</title></circle>
+<circle cx="310.1" cy="414.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>Overlap, N=4: 41.0 ms</title></circle>
+<circle cx="381.0" cy="383.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>Overlap, N=5: 50.5 ms</title></circle>
+<circle cx="451.9" cy="353.1" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>Overlap, N=6: 59.7 ms</title></circle>
+<circle cx="451.9" cy="353.1" r="7.5" fill="none" stroke="#f47230" stroke-width="1.5"/>
+<text x="451.9" y="339.1" fill="#191919" font-weight="600" text-anchor="middle">60 ms</text>
+<circle cx="522.8" cy="321.4" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>Overlap, N=7: 69.4 ms</title></circle>
+<circle cx="451.9" cy="366.7" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>Overlap + float_resize, N=6: 55.6 ms</title></circle>
+<circle cx="522.8" cy="337.4" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="1"><title>Overlap + float_resize, N=7: 64.5 ms</title></circle>
+<circle cx="451.9" cy="374.1" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="1"><title>Overlap + CUDA graph, N=6: 53.4 ms</title></circle>
+<circle cx="522.8" cy="346.4" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="1"><title>Overlap + CUDA graph, N=7: 61.8 ms</title></circle>
+<circle cx="451.9" cy="387.6" r="4.5" fill="#ee7fac" stroke="#ffffff" stroke-width="1"><title>Overlap + both options, N=6: 49.3 ms</title></circle>
+<circle cx="522.8" cy="362.4" r="4.5" fill="#ee7fac" stroke="#ffffff" stroke-width="1"><title>Overlap + both options, N=7: 56.9 ms</title></circle>
+<circle cx="593.7" cy="336.4" r="4.5" fill="#ee7fac" stroke="#ffffff" stroke-width="1"><title>Overlap + both options, N=8: 64.8 ms</title></circle>
+<circle cx="593.7" cy="336.4" r="7.5" fill="none" stroke="#ee7fac" stroke-width="1.5"/>
+<text x="593.7" y="322.4" fill="#191919" font-weight="600" text-anchor="middle">65 ms</text>
+</svg>

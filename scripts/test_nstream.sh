@@ -4,7 +4,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 pids=()
-for g in test_nstream.Calendar test_nstream.Criteria test_nstream.LightLoad test_nstream.Overload test_nstream.Faults test_v2_curves_sh test_v2_curves test_v2_configs_sh test_v2_configs test_v2_decode_sh test_v2_decode; do
+for g in test_nstream.Calendar test_nstream.Criteria test_nstream.LightLoad test_nstream.Overload test_nstream.Faults test_v2_curves_sh test_v2_curves test_v2_configs_sh test_v2_configs test_v2_decode_sh test_v2_decode test_v2_docs; do
   python3 -m unittest "tests.$g" 2>&1 | sed "s/^/[$g] /" &
   pids+=($!)
 done
