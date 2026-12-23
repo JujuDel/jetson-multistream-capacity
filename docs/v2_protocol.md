@@ -473,3 +473,11 @@ the new clip:
   changes the capacity of the decoder.
 
 The rules of A24 and the predictions of A25 do not change.
+
+### 2026-12-23, late evening, after the decoding session
+
+Known when this was written: all the results of v2, `results/v2/row_6/` included. No measurement follows.
+
+**A29. Batching (row 4) is not measured in v2.** A21 left the choice open until after the decoding session. Batching stays a lead for
+later, together with INT8 at batch N. The three results of the stop rule (section 4) are there without it, and no prediction
+depends on it. The program of v2 ends here; the results are written up in `docs/v2_capacity.md`.
