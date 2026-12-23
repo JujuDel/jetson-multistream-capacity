@@ -1,6 +1,7 @@
 """bench/v2_configs.py on simulated runs whose answer is known: choice of A16, predictions, reading of the saturation. No GPU."""
 
 import csv
+import gzip
 import json
 import subprocess
 import sys
@@ -12,7 +13,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(REPO), str(REPO / "docs"), str(REPO / "tests")]
 from bench import v2_configs as vx  # noqa: E402
 from render_v2 import bounds, revised  # noqa: E402
-from test_v2_curves import write_rep  # noqa: E402
+from test_v2_curves import DUR, WARM, write_rep  # noqa: E402
 
 R = revised(bounds()["b"])
 MS = {c: R["ms"] - s for c, s in R["saving"].items()}  # time per frame behind the revised predictions
@@ -27,6 +28,8 @@ def write_config(root: Path, cfg: str, n: int, phases="sync", rep=0, long_=False
     r["worker"] |= {"pre": OPTIONS[cfg][0], "cuda_graph": {"captured": "x"} if OPTIONS[cfg][1] else None, "n_slots": 2, "window_start_unix": 1e9}
     r["power"]["run_stats"] |= {"temp_start_C": {"tj_C": 50.0}, "temp_max_C": {"tj_C": 60.0}}
     p.write_text(json.dumps(r))
+    with gzip.open(d / f"rep{rep}.power.csv.gz", "wt") as f:  # one sample per second, tj = 50 C + 1 C per minute of the window
+        f.write("t,VDD_IN_mW,gpu_hz,tj_C\n" + "".join(f"{1e9 + s},2000,918000000,{50 + s / 60}\n" for s in range(-WARM, DUR)))
     d.rename(root / f"{d.name.split('_nstream_')[0]}_nstream_{cfg}_n{n}_{phases}{'_10min' if long_ else ''}{'_retry' if retry else ''}")
 
 
@@ -119,6 +122,13 @@ class SimulatedNight(unittest.TestCase):
             ten = read("ten_minutes.csv")
             self.assertEqual([(r["n"], r["held"]) for r in ten], [("8", "True"), ("9", "False")])
             self.assertLess(abs(float(ten[0]["slope_ms_per_min"])), 0.5)
+            minutes = {n: [r for r in read("ten_minutes_by_minute.csv") if r["n"] == n] for n in ("8", "9")}
+            self.assertEqual({n: len(v) for n, v in minutes.items()}, dict.fromkeys(("8", "9"), 1))  # a window shorter than a minute
+            self.assertEqual([minutes[r["n"]][-1]["backlog_at_end"] for r in ten], [r["backlog_end"] for r in ten])
+            self.assertAlmostEqual(float(minutes["8"][0]["tj_mean_C"]), 50 + (DUR - 1) / 120, delta=0.01)
+            cap = read("capacity.csv")  # the runs that are not served, and only them
+            self.assertEqual({(r["config"], r["n"]) for r in cap}, {("overlap + float_resize", "8"), ("overlap + CUDA graph", "8"), ("overlap + both", "9")})
+            self.assertTrue(all(abs(float(r["ms_per_img"]) - MS[{v: k for k, v in vx.NAMES.items()}[r["config"]]]) < 0.02 for r in cap))
 
     def test_a_run_that_is_not_what_its_name_says_is_refused(self):
         with tempfile.TemporaryDirectory(dir=REPO / "logs") as d:

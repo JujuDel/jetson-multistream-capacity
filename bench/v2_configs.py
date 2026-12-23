@@ -9,13 +9,18 @@ Rules: docs/v2_protocol.md, A14 to A20.   python3 -m bench.v2_configs [--root <s
                          <out>/predictions.csv     section 5 and A1, then A15 (revised), against the measurement
                          <out>/ten_minutes.csv     the 10-minute runs: verdict, drift of the latency, temperature
                          <out>/saturation.csv      A17: base against float_resize, same N, synchronized
+                         <out>/capacity.csv        A17: throughput where the queue never empties (runs not served)
+                         <out>/ten_minutes_by_minute.csv   the 10-minute runs: latency, backlog, temperature, clocks
 Base configuration (60 s): rows 1 and 2, overlap (--base, default results/v2/curves/<first session>).
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
+import gzip
 import json
+import math
 import re
 import statistics
 import sys
@@ -146,6 +151,24 @@ def saturation(pts: dict) -> tuple[list[dict], str]:
     return rows, "not confirmed" if all(r["float_resize_verdict"] for r in rows) else "no float_resize run: not tested"
 
 
+def by_minute(r: dict, cfg: str) -> list[dict]:
+    """A 10-minute run, minute by minute. Latency: frames due in the minute, last camera (median) and all cameras (max)."""
+    with gzip.open((REPO / r["source"]).with_suffix(".power.csv.gz"), "rt") as f:
+        pw = [{k: float(v) for k, v in x.items() if v} for x in csv.DictReader(f)]
+    last, rows = max(f["cam"] for f in r["frames"]), []
+    for i in range(math.ceil((r["w1"] - r["w0"]) / 6e7)):
+        a, b = r["w0"] + i * 6e7, min(r["w0"] + (i + 1) * 6e7, r["w1"])
+        due = [f for f in r["frames"] if a <= f["due"] < b]
+        ms = [((f["done"] - f["due"]) / 1e3, f["cam"]) for f in due if f["done"] is not None]
+        p = [x for x in pw if a <= (x["t"] - r["t0_unix"]) * 1e6 < b]
+        rows.append({"config": NAMES[cfg], "n": r["n"], "minute": i + 1, "median_last_camera_ms": round(med(v for v, c in ms if c == last), 2) if any(c == last for _, c in ms) else "",
+                     "max_all_cameras_ms": round(max(v for v, _ in ms), 2) if ms else "", "frames_not_processed": len(due) - len(ms),
+                     "backlog_at_end": sum(f["due"] < b and (f["done"] is None or f["done"] >= b) for f in r["frames"]),
+                     "tj_mean_C": round(statistics.fmean(x["tj_C"] for x in p), 2), "gpu_mhz_min": round(min(x["gpu_hz"] for x in p) / 1e6),
+                     "vdd_in_mean_w": round(statistics.fmean(x["VDD_IN_mW"] for x in p) / 1e3, 2), "source": r["source"]})
+    return rows
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", type=Path, default=None, help="session folder; default: the last one of results/v2/configs")
@@ -178,9 +201,12 @@ def main() -> None:
     sat, conclusion = saturation(pts)
     write_csv(a.out / "saturation.csv", sat)
     tags = {r["source"]: r for r in long_}
-    rows = []
+    rows, minutes, cap, names = [], [], [], {r["source"]: r["config"] for r in short + long_}
     for r in runs(root, TAG):
+        if c := capacity(r):
+            cap.append({"config": NAMES[names[r["source"]]]} | c | {"window_s": round((r["w1"] - r["w0"]) / 1e6)})
         if s := tags.get(r["source"]):
+            minutes += by_minute(r, s["config"])
             w = json.loads((REPO / r["source"]).read_text())["power"]["run_stats"]
             rows.append({"config": NAMES[s["config"]], "n": s["n"], "retry": s["retry"], "valid": s["valid"], "failed_checks": s["failed_checks"],
                          "held": s["valid"] and s["served"], "worst_p99_ms": vc.p99(s), "lost_frames": s["lost_frames"], "backlog_start": s["backlog_start"],
@@ -190,6 +216,9 @@ def main() -> None:
     if rows:
         keys = list(dict.fromkeys(k for r in rows for k in r))
         write_csv(a.out / "ten_minutes.csv", [{k: r.get(k, "") for k in keys} for r in rows])
+        write_csv(a.out / "ten_minutes_by_minute.csv", minutes)
+    if cap:
+        write_csv(a.out / "capacity.csv", cap)
     print(f"{len(short)} runs of 60 s, {sum(not r['valid'] for r in short)} invalid; {len(rows)} of 10 minutes")
     for r in pred:
         print(f"{r['config']}, N={r['n']}: {r['measured_verdict']}, worst p99 {r['measured_worst_p99_ms']} ms (from v1 {r['predicted_from_v1_ms']}, revised {r['revised_ms']})")
