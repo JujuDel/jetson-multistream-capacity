@@ -65,6 +65,13 @@ def predicted_ms(B: dict, config: str, n: int, seed: int | None = None) -> float
     return {"serial": n * B["e2e_ms"], "overlap": B["cpu_ms"] + n * B["gpu_ms"], "fr": B["cpu_ms"] + n * B["fr_ms"]}[config]
 
 
+def merge(V: dict, new: dict) -> None:
+    """An amendment may not redefine a value of an earlier section: those are frozen."""
+    if both := {k for k in V.keys() & new.keys() if V[k] != new[k]}:
+        raise SystemExit(f"placeholders defined twice with different values: {sorted(both)}")
+    V.update(new)
+
+
 def values() -> dict[str, str]:
     B = bounds()
     b, e2e_ms, jitter, gain, gpu_ms, fr_ms, cpu_ms = (B[k] for k in ("b", "e2e_ms", "jitter", "gain", "gpu_ms", "fr_ms", "cpu_ms"))
@@ -95,7 +102,7 @@ def values() -> dict[str, str]:
     st = rjson(f"results/v2/engines/{TAG}_fp16st_trt10.16.json")["layers"]["by_layer_type_and_output_dtype"]
     V["fus_st"], V["ref_st"] = (str(sum(n for k, n in st.items() if k.startswith(t + "|"))) for t in ("fusion", "Reformat"))
     g = b["fp16"]["graph_p50_ms"]
-    V.update(amendments(b, cpu_ms, fr_ms))
+    merge(V, amendments(b, cpu_ms, fr_ms))
     V["gate_share"] = f(100 * GATE_PCT / 100 * g / (b["fp16"]["infer_p50_ms"] - g), 0)
     return V
 
@@ -122,7 +129,7 @@ def amendments(b: dict, cpu_ms: float, fr_ms: float) -> dict[str, str]:
     closed = [rjson(str(p.relative_to(REPO)))["worker"]["processed_frames_ms"] for p in
               sorted((REPO / "results/v2/nstream").glob("*_nstream_n1_closed/rep?.json"))]
     V["slot_cpu"] = f(sum(statistics.median(r[k]["p50"] for r in closed) for k in ("post", "copy", "launch")), 1)
-    V.update(after_rows_1_2(b, V))
+    merge(V, after_rows_1_2(b, V))
     return V
 
 
@@ -178,6 +185,12 @@ def after_rows_1_2(b: dict, V: dict) -> dict[str, str]:
         n = int(1000 / ms / FPS)
         rows.append([name, f"{ms:.2f} {'[M]' if k == 'base' else '[D]'}", f(1000 / ms, 1), f(1000 / ms / FPS), f"**{n}**" + (", measured" if k == "base" else ""),
                      f"{100 * n * FPS * ms / 1000:.1f} %", f(revised_ms(R, k, n), 0), f"N = {n + 1} (load {100 * (n + 1) * FPS * ms / 1000:.0f} %)"])
+    chk = rjson("results/v2/float_resize/acceptance.json")["detections"]["images"]
+    noise = {r["against_v1"]: r for r in rjson("results/v2/float_resize/noise_sensitivity.json")["runs"]}
+    out |= {"chk_ok": str(sum(r["ok"] for r in chk)), "chk_n": str(sum(r["n_paired"] for r in chk)),
+            "chk_score": f(max(r["max_score_diff"] for r in chk), 3), "chk_box": f(max(r["max_box_diff_px"] for r in chk), 1),
+            **{f"noise{e}_ok": " and ".join(str(noise[f"v1 + noise 1e-0{e}, seed {s}"]["images_within_tolerance"]) for s in (0, 1)) for e in (6, 7)},
+            "ap_v1_eval": f(100 * rjson("results/map/rfdetr-nano_fp16_trt10.16_eval.json")["coco_stats"]["AP"])}
     out["table_revised"] = md_table(["Configuration", "Time per frame (ms)", "Throughput bound (img/s)", "Bound / 15", "Revised N", "Load at that N",
                                      "Worst camera at that N, synchronized (ms)", "Break"], rows)
     return out

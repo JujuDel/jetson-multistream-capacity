@@ -1,0 +1,16 @@
+{
+ "rule": "docs/v2_protocol.md, A18",
+ "protocol_sha256": "33d40f425b4eee6e903cf1cb59e3d805723a2955d7d999783fc70b094ef048dd",
+ "ap_range": [
+  47.95,
+  48.15
+ ],
+ "ap_v1_deploy": 48.052072032318364,
+ "ap_float_resize_deploy": 48.034546688854526,
+ "diff_points": -0.017525343463837828,
+ "accepted": true,
+ "sources": [
+  "results/map/rfdetr-nano_fp16_trt10.16_deploy.json",
+  "results/v2/float_resize/rfdetr-nano_fp16_trt10.16_deploy_float_resize.json"
+ ]
+}

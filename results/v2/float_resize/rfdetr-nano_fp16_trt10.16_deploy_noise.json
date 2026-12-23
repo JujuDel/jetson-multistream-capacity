@@ -1,0 +1,42 @@
+{
+  "label": "FP16, input noise 1e-6",
+  "engine": "data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine",
+  "engine_sha256": "cf3ac0d660628f2a0362def56152a3c8290c2483d21adc06bd5db339c133d28e",
+  "preprocess": "deploy_noise",
+  "preprocess_definition": "deploy, plus uniform noise in [-1e-6, 1e-6] on the engine input (seed 0)",
+  "postprocess": "sigmoid, top-300 over 300x91 (no score threshold), cxcywh->xyxy, clamp to image, category_id = label index",
+  "decode": "PIL Image.open().convert('RGB'), no EXIF transpose",
+  "annotations": "data/coco/annotations/instances_val2017.json",
+  "n_images": 5000,
+  "n_detections": 1500000,
+  "detections_file": "data/map/rfdetr-nano_fp16_trt10.16_deploy_noise.dets.npy.gz",
+  "detections_sha256": "4f3a932bbf468b2267c3fccf040dd0674958d51679b1eb2932da742980d408c9",
+  "coco_stats": {
+    "AP": 0.4805868880624801,
+    "AP50": 0.6707109622896535,
+    "AP75": 0.5110461109307722,
+    "AP_small": 0.25018786881773897,
+    "AP_medium": 0.5319402568695871,
+    "AP_large": 0.7085100317068476,
+    "AR1": 0.36939193026158423,
+    "AR10": 0.595523897676894,
+    "AR100": 0.6499328375110716,
+    "AR_small": 0.40314980630732705,
+    "AR_medium": 0.7233427974412607,
+    "AR_large": 0.8886524102744545
+  },
+  "AP_pct": 48.06,
+  "seconds_inference": 68.6,
+  "seconds_cocoeval": 193.2,
+  "container": {
+    "python": "3.12.16",
+    "tensorrt": "10.16.1.11",
+    "torch": "2.14.1+cu132",
+    "torch_cuda": "13.2",
+    "device": "Orin",
+    "cuda_toolkit": "13.2.1",
+    "nvidia_driver": "595.113",
+    "trtexec_version": "101601",
+    "env_CUDA_MODULE_LOADING": null
+  }
+}

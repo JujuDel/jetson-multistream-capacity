@@ -6,7 +6,9 @@ Two preprocessing variants, because rfdetr itself uses two different ones:
             published COCO numbers; used for the cross-check against Roboflow's figure.
   deploy  = our end-to-end pipeline (bench/worker_e2e.py Pipeline, identical to rfdetr predict()/make_infer_image):
             tensor resize WITHOUT antialias on the GPU. This is the accuracy of what the benchmark measures.
-Both: images decoded with PIL .convert("RGB") (no EXIF transpose: COCO boxes refer to the stored pixel grid),
+  deploy_float_resize = deploy with the resize before the normalization (v2: bench/slot_pipeline.py, same maths).
+  deploy_noise = deploy plus uniform noise of 1e-6 on the engine input: how far such a change moves the AP.
+All: images decoded with PIL .convert("RGB") (no EXIF transpose: COCO boxes refer to the stored pixel grid),
 post-processing = bench/rfdetr_io.postprocess (sigmoid, top-300 over 300x91, boxes clamped to the image, like
 rfdetr PostProcess), category id = label index (91-way COCO id space), standard COCOeval (maxDets 1/10/100).
 """
@@ -27,6 +29,8 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from bench.sysinfo import container_metadata  # noqa: E402
+from bench.input_sensitivity import noisy  # noqa: E402
+from bench.slot_pipeline import SlotPipeline  # noqa: E402
 from bench.worker_e2e import Pipeline  # noqa: E402
 
 STAT_NAMES = ["AP", "AP50", "AP75", "AP_small", "AP_medium", "AP_large",
@@ -36,6 +40,9 @@ PREPROCESS = {
             "-> ImageNet Normalize (CPU), as used for rfdetr's published COCO numbers",
     "deploy": "bench/worker_e2e.py GPU pipeline = rfdetr predict(): uint8 -> float [0,1] -> tensor bilinear resize "
               "384x384 antialias=False -> ImageNet Normalize (GPU)",
+    "deploy_float_resize": "bench/slot_pipeline.py, pre=float_resize: uint8 -> float -> tensor bilinear resize 384x384 "
+                           "antialias=False -> one fused affine for [0,1] and ImageNet Normalize (GPU)",
+    "deploy_noise": "deploy, plus uniform noise in [-1e-6, 1e-6] on the engine input (seed 0)",
 }
 
 
@@ -61,7 +68,13 @@ def main() -> None:
         img_ids = img_ids[: args.limit]
     infos = gt.loadImgs(img_ids)
 
-    pipe = Pipeline(args.engine, (2048, 2048), threshold=None, num_select=300)
+    if args.preprocess == "deploy_float_resize":
+        pipe = SlotPipeline(args.engine, [np.zeros((2048, 2048, 3), np.uint8)], 1, None, 300, "float_resize")
+    else:
+        pipe = Pipeline(args.engine, (2048, 2048), threshold=None, num_select=300)
+    detect = {"eval": lambda x, hw: pipe.run_tensor(x, hw), "deploy": lambda x, _: pipe(x)[0],
+              "deploy_float_resize": lambda x, _: pipe.one(x), "deploy_noise": lambda x, _: noisy(pipe, x, 1e-6, gen)}[args.preprocess]
+    gen = torch.Generator("cuda").manual_seed(0)
     if args.preprocess == "eval":
         from rfdetr.datasets.coco import make_coco_transforms_square_div_64
         tf = make_coco_transforms_square_div_64("val", pipe.in_hw[0])
@@ -82,7 +95,7 @@ def main() -> None:
     with ThreadPoolExecutor(args.workers) as ex:
         for c in range(0, len(infos), chunk):
             for img_id, hw, payload in ex.map(load, infos[c: c + chunk]):
-                d = pipe.run_tensor(payload, hw) if args.preprocess == "eval" else pipe(payload)[0]
+                d = detect(payload, hw)
                 b = d["boxes"]
                 rows.append(np.column_stack([np.full(len(b), img_id), b[:, 0], b[:, 1], b[:, 2] - b[:, 0],
                                              b[:, 3] - b[:, 1], d["scores"], d["labels"]]).astype(np.float64))

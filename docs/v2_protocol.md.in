@@ -333,3 +333,34 @@ and {{rev_fr_ips}} predicted with `float_resize`. Two limits:
 - It also lowers the memory traffic of the GPU. "GPU" then means the GPU and its memory accesses, not separated.
 
 The CUDA graph lowers both the time on the GPU and the CPU time of the launches: it does not allow a conclusion by itself.
+
+### 2026-12-23, after the 16-image check of A13 and before the COCO AP of `float_resize`
+
+Known when this was written: `float_resize` failed criterion 1 of A13, and the noise test below. Its AP had not been computed,
+and the CUDA graph had not been run in the pipeline. The sha256 of this version is in `results/v2/float_resize/acceptance_ap.json`.
+
+**A18. `float_resize` failed A13; it is now judged on its AP alone.** [M] Only {{chk_ok}} of the 16 images are within the
+tolerances of criterion 1; the largest differences are {{chk_score}} in score and {{chk_box}} px (`results/v2/float_resize/acceptance.json`). The
+failure stands. The tolerances were badly chosen: [M] the v1 pipeline misses them too when a uniform noise of 1e-6, the size
+of the `float_resize` difference, is added to its engine input ({{noise6_ok}} images of 16 within them, two draws), and also with a noise
+ten times smaller ({{noise7_ok}}). They measure how sensitive the engine is, not `float_resize`
+(`results/v2/float_resize/noise_sensitivity.json`). [H] The cause is the near ties between encoder proposals, already seen in v1.
+The {{chk_n}} detections are the same in number and in labels. That was known before this rule was written: it is an
+observation, not a criterion.
+
+- **Single criterion:** COCO val2017 AP, 5,000 images, `eval/coco_map.py` in `deploy` mode with the `float_resize` preprocessing.
+  Accepted between 47.95 and 48.15, that is within 0.1 point of the {{ap_v1}} of v1 in `deploy` mode. The {{ap_v1_eval}} of the `eval` mode uses
+  another preprocessing and is not the reference.
+- **Outside this range,** `float_resize` is dropped and the night is limited to the CUDA graph. There is no other rule.
+- **Inside,** new reference detections are computed with one image in flight, and every frame of every run with `float_resize` must
+  equal them bit for bit, as in A13. The CUDA graph alone keeps the v1 reference.
+- **For information only:** the AP of v1 in `deploy` mode with a noise of 1e-6 is also computed, to give the size of the
+  sensitivity. It does not enter the decision.
+
+**A19. Limit: the thermal events also hit the pipeline.** The system threads woken every 1.024 s (A12) run on any core, the
+five cores of the pipeline included. The pipeline keeps the normal priority, so these delays are in the measured latencies. They
+belong to the measured system: they are neither corrected nor removed. Only the generator is in real time. The worker
+records the scheduling policy of all its threads during the warmup, and a run where one of them is not normal is invalid.
+
+**A20. What A17 can conclude.** `float_resize` lowers the computation of the GPU and its memory accesses. If the test of A17 is
+positive, the conclusion is "GPU or shared memory", unless a measurement separates the two.
