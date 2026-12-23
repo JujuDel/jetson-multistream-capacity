@@ -4,6 +4,9 @@
 
 *Status: v1, single stream. Every number below is rendered from `results/` by `docs/render_v1.py`.*
 
+*Corrected on 2026-12-22 (sections 4.2, 4.3, 5 and 6), after step 0 of v2: two hypotheses are closed and the explanation of
+the INT8 slowdown is rectified. No v1 number changes, and neither does the recommendation: FP16.*
+
 Each claim is tagged:
 **[M]** measured (a results file holds the number), **[D]** deduced from measurements (the reasoning is given),
 **[H]** hypothesis (not verified yet; how to verify is stated).
@@ -122,16 +125,28 @@ general.
   blocks they replace (`results/profile/top10.csv`).
 - [D] Where the +0.35 ms (timed run) comes from: Reformats add 0.53 ms and
   Myelin blocks 0.30 ms in the profiled run (total +0.80 ms, inflated by
-  per-layer profiler overhead that grows with the layer count). The INT8 boundaries and the lost FP16 fusions cost
-  more than INT8 arithmetic saves at this size and batch.
-- [H] The lost fusions are not attributable to quantization alone: the FP16 engine is weakly typed (`--fp16`) and the
-  INT8 engine strongly typed, and the typing mode itself can change what Myelin fuses. Control (v2): an FP16 engine
-  built strongly typed, profiled the same way.
+  per-layer profiler overhead that grows with the layer count).
+- **Corrected on 2026-12-22.** The original text deduced from these numbers that the INT8 boundaries and the lost fusions
+  cost more than INT8 arithmetic saves. But the two engines differ by more than quantization. v2 added the missing
+  reference: the FP16 base of the INT8 engine, that is the same ONNX without its Q/DQ pairs, also built strongly typed.
+  - [M] Against that base, the INT8 GPU-only p50 changes by -1.1 % (-0.8 to -1.2 % over 3 rounds, the two engines run in
+    alternation, `results/v2/int8_vs_base/summary.csv`). The net effect of the Q/DQ pairs at batch 1 is close to zero.
+  - [D] They are not free: 25 fusions are lost and the conversion of the input takes 0.16 ms more in the profiled run
+    (`results/v2/step0/control2_reformat.csv`). The gains of INT8 arithmetic roughly make up for it.
+  - [D] The gap to the v1 FP16 engine comes from how the engine is built: the base is itself 6.6 % slower than
+    `--fp16` in the same session (`results/v2/step0/step0.json`). Typing mode, explicit casts and opset were changed
+    together and are not separated.
+  - [M] Energy, GPU-only, against the same base: 106.9 vs 124.3 mJ per image (VDD_IN total), -14.0 %.
+- [M] Hypothesis closed on 2026-12-22: **refuted**. v1 supposed that part of the lost fusions came from the typing mode.
+  The strongly typed FP16 base keeps 34 `fusion` layers, as many as the v1 FP16 engine; INT8 has 9. Quantization
+  alone removes them (`results/v2/step0/control2_typing.csv`).
 - [M] End to end (no CUDA graph), the INT8 inference stage is 7.95 ms vs
   7.30 ms for FP16.
-- [H] More layers means more kernel launches, which a CUDA graph hides in trtexec but not in the pipeline. Not
-  verified: control (v2) = trtexec without `--useCudaGraph` on both engines.
-- [H] At batch 1 this model is not compute-bound enough for INT8 GEMMs to pay off; batch N may change that (v2).
+- [M] Hypothesis closed on 2026-12-22: **confirmed**. More layers means more kernel launches, which a CUDA graph hides in
+  trtexec but not in the pipeline. trtexec without `--useCudaGraph` gives 7.94 ms for INT8 and 7.33 ms for FP16: the
+  missing graph explains 99 % and 103 % of their gaps (`results/v2/step0/control1_cuda_graph.csv`).
+- [H] At batch 1, the INT8 arithmetic gains only offset the lost fusions and the input conversion. A larger batch may shift
+  that balance; not measured.
 
 | Dimension | Group | FP16 n | FP16 ms | INT8 n | INT8 ms | delta ms |
 |---|---|---|---|---|---|---|
@@ -191,10 +206,10 @@ Two different "outside inference" shares, both valid, answering different questi
   another), the GPU would still be busy for pre + infer = 9.71 ms per frame, about
   103 img/s for FP16 (the CPU stages, copy + post = 1.93 ms, are shorter).
   Not measured; an upper bound that ignores contention.
-- [H] The gap between the two (0.93 ms: E2E inference stage 7.30 ms vs
-  6.37 ms GPU-only) is attributed to running the engine without CUDA graph (one launch per
-  kernel). Not verified: control (v2) = trtexec without
-  `--useCudaGraph` on the same engine.
+- [M] The gap between the two (0.93 ms: E2E inference stage 7.30 ms vs
+  6.37 ms GPU-only) comes from running the engine without CUDA graph (one launch per
+  kernel). Hypothesis closed on 2026-12-22: **confirmed**. trtexec without `--useCudaGraph` gives 7.33 ms on the
+  same engine (`results/v2/step0/control1_cuda_graph.csv`).
 - [D] Consequence for v2: N-stream capacity cannot be extrapolated from trtexec throughput; the CPU
   postprocessing and the preprocessing compete with other streams.
 
@@ -314,7 +329,7 @@ Incremental energy (run minus idle) is secondary, because it depends on what "id
 - tegrastats rails: VDD_CPU_GPU_CV is one rail (no separate GPU rail on this board).
   [H] The INA3221 reading is representative of the ~100 ms between samples.
 - FP16 is built weakly typed (`--fp16`) and INT8 strongly typed (`--stronglyTyped`): the FP16 vs INT8 comparison
-  mixes quantization with the typing mode (4.2).
+  mixes quantization with the typing mode. v2 separated quantization from the rest of the build: see the correction in 4.2.
 - PREEMPT_RT kernel: its effect on latency and throughput is not measured (2.1).
 - Per-layer times come from a profiled run (per-layer synchronisation); only their differences are interpreted.
 - [H] The published 48.4 AP was obtained with the same weights as rfdetr 1.13.2 downloads.
@@ -322,9 +337,10 @@ Incremental energy (run minus idle) is secondary, because it depends on what "id
 ## 6. To verify in v2
 
 - INT8 at batch N: does INT8 GEMM throughput overtake the boundary/fusion cost?
-- FP16 built strongly typed, profiled like the INT8 engine: how much of the fusion loss comes from the typing mode.
-- trtexec without `--useCudaGraph` on the FP16 and INT8 engines: does it account for the gap between the GPU-only
-  benchmark and the E2E inference stage (4.3) and for the INT8 inference-stage penalty (4.2)?
+- Done on 2026-12-22: FP16 built strongly typed, profiled like the INT8 engine. None of the fusion loss comes from the
+  typing mode (4.2).
+- Done on 2026-12-22: trtexec without `--useCudaGraph` on the FP16 and INT8 engines. It accounts for the gap between the
+  GPU-only benchmark and the E2E inference stage (4.2, 4.3).
 - Non-inference share under N streams: CPU postprocessing and GPU preprocessing contention; CUDA graph in the
   E2E path; GPU postprocessing.
 - N-stream capacity under the SLO (15 fps/camera, p99 < 100 ms), with decode (NVDEC) in the loop.

@@ -129,6 +129,32 @@ def stacked_svg(rows: list[tuple[str, dict]], path: Path) -> None:
     path.write_text("\n".join(o) + "\n")
 
 
+CORRECTED_ON = "2026-12-22"
+
+
+def correction() -> dict[str, str]:
+    """Values of the correction of sections 4.2 and 4.3, from the v2 results. No v1 value is read or changed here."""
+    ab = rcsv("results/v2/int8_vs_base/summary.csv")
+    int8, base = ([r for r in ab if r["precision"].startswith(p)] for p in ("INT8", "FP16 (strongly"))
+    rounds = [[r["run_id"].rsplit("_", 1)[1] for r in x] for x in (int8, base)]
+    if rounds[0] != rounds[1] or len(int8) != 3:
+        raise SystemExit("int8_vs_base: expected 3 rounds of both engines")
+    d = [pct(float(b["lat_p50_ms_median"]), float(i["lat_p50_ms_median"])) for i, b in zip(int8, base)]
+    m = lambda rows, k: statistics.median(float(r[k]) for r in rows)  # noqa: E731
+    e = "VDD_IN_mJ_per_img_total_median"
+    typing = {r["engine"]: int(r["n_fusion"]) for r in rcsv("results/v2/step0/control2_typing.csv")}
+    inp = next(r for r in rcsv("results/v2/step0/control2_reformat.csv") if r["position"] == "network input")
+    ng = {r["engine"]: r for r in rcsv("results/v2/step0/control1_cuda_graph.csv")}
+    i, b = "INT8 (Q/DQ, rest FP16)", "FP16 (strongly typed)"
+    return {"corrected_on": CORRECTED_ON, "ab_p50_pct": f(statistics.median(d), 1), "ab_p50_min": f(max(d), 1),
+            "ab_p50_max": f(min(d), 1), "ab_fus_lost": str(typing[b] - typing[i]), "ab_fus_base": str(typing[b]),
+            "ab_input_ms": f(float(inp["int8_ms"]) - float(inp["fp16st_ms"])),
+            "ab_base_pct": f(rjson("results/v2/step0/step0.json")["control2"]["p50_delta_pct_vs_witness"], 1),
+            "ab_e_int8": f(m(int8, e), 1), "ab_e_base": f(m(base, e), 1), "ab_e_pct": f(pct(m(base, e), m(int8, e)), 1),
+            "ng_int8": f(ng[i]["no_graph_p50_ms"]), "ng_fp16": f(ng["FP16"]["no_graph_p50_ms"]),
+            "ng_int8_share": f(ng[i]["explained_share_pct"], 0), "ng_fp16_share": f(ng["FP16"]["explained_share_pct"], 0)}
+
+
 def main() -> None:
     runs = rcsv("results/bench/summary.csv")
     CONTROL_SUFFIXES = ("_headless", "_rebuilt")  # control runs, not part of the main matrix
@@ -147,7 +173,7 @@ def main() -> None:
 
     amap = {(SHORT[p], prep): rjson(f"results/map/rfdetr-nano_{SHORT[p]}_trt10.16_{prep}.json")["AP_pct"]
             for p in PREC for prep in ("eval", "deploy")}
-    V: dict[str, str] = {}
+    V: dict[str, str] = correction()
     T: dict[str, str] = {}
 
     # --- setup (from the first step-5 rep) ---
