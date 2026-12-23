@@ -24,8 +24,8 @@ B = bounds()
 WARM, DUR = 2, 12  # shorter than the real runs: the simulated ones have no noise
 
 
-def simulate(mode: str, n: int, phases: str, seed: int, post_ms=1.2, extra_gap_ms=0.0) -> list[dict]:
-    copy, launch, gpu = 0.75, 3.2, B["gpu_ms"]
+def simulate(mode: str, n: int, phases: str, seed: int, post_ms=1.2, extra_gap_ms=0.0, gpu_ms=None) -> list[dict]:
+    copy, launch, gpu = 0.75, 3.2, gpu_ms or B["gpu_ms"]
     service = 1000 / B["ips"]["serial"] if mode == "serial" else None
     rows, free, deadline = [], 0.0, (WARM + DUR + 1) * 1000
     for f in schedule(phases_ns(n, phases, seed), WARM + DUR + 1):

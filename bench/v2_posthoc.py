@@ -28,10 +28,10 @@ STAMPS = ("due", "emit", "take", "copied", "launched", "synced", "done")
 med = statistics.median
 
 
-def runs(root: Path):
+def runs(root: Path, tag=TAG):
     """(tag, metadata, frames in processing order) of every repetition, invalid ones included."""
     for run in sorted(root.glob("*/run.json")):
-        if TAG.search(run.parent.name):
+        if tag.search(run.parent.name):
             for name in json.loads(run.read_text())["reps"]:
                 p = run.parent / name
                 r = json.loads(p.read_text())
