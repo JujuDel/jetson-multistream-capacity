@@ -8,6 +8,7 @@ import argparse
 import csv
 import gzip
 import math
+import resource
 import sys
 import tempfile
 import unittest
@@ -167,6 +168,16 @@ class LightLoad(RealProcess):
         self.assertEqual(o["worst_camera"], 3)
 
 
+    def test_generator_without_real_time_priority_makes_the_run_invalid(self):
+        soft, hard = resource.getrlimit(resource.RLIMIT_RTPRIO)
+        resource.setrlimit(resource.RLIMIT_RTPRIO, (0, hard))
+        try:
+            o = go("--n", "1", "--mode", "serial")
+        finally:
+            resource.setrlimit(resource.RLIMIT_RTPRIO, (soft, hard))
+        self.assertEqual((o["generator"]["real_time"], o["valid"]["generator_real_time"], o["valid"]["ok"]), (False, False, False))
+
+
 class Overload(RealProcess):
     def test_virtual_source_has_the_same_calendar(self):
         g, v = go("--n", "2", "--mode", "serial"), go("--n", "2", "--mode", "serial", "--source", "virtual")
@@ -237,6 +248,7 @@ class Faults(RealProcess):
     def test_generator_core_is_not_given_to_the_pipeline(self):
         o = go("--n", "1", "--mode", "null")
         self.assertEqual(o["generator"]["core"], 5)
+        self.assertTrue(o["generator"]["real_time"] and o["valid"]["generator_real_time"])
         self.assertNotIn(5, o["cores"]["pipeline"])
 
     def test_closed_loop_window_is_never_shorter_than_asked(self):

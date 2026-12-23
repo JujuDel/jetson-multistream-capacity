@@ -13,17 +13,20 @@ from bench import worker_nstream as wk  # noqa: E402
 
 ENGINE = "data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine"
 REF = "results/v2/step1/detections_ref.json"
+REF_FR = "results/v2/float_resize/detections_ref.json"
 
 
-class SameDetectionsAsV1(unittest.TestCase):
-    def go(self, *extra: str) -> dict:
+class SameDetectionsAsReference(unittest.TestCase):
+    def go(self, *extra: str, ref: str = REF) -> dict:
         with tempfile.TemporaryDirectory() as d:
-            o = wk.run(wk.parser().parse_args(["--engine", ENGINE, "--ref", REF, "--warmup-s", "1", "--duration-s", "3",
+            o = wk.run(wk.parser().parse_args(["--engine", ENGINE, "--ref", ref, "--warmup-s", "1", "--duration-s", "3",
                                                "--prewarm", "20", "--out", f"{d}/r", *extra]))
         det = o["detections"]
         self.assertEqual((det["n_different"], det["images_seen"]), (0, 16), det)
-        self.assertTrue(o["valid"]["detections_equal_v1"] and o["valid"]["all_frames_received"] and o["stamps_in_order"])
-        print(f"{' '.join(extra)}: {det['n_checked']} frames, all equal to v1", flush=True)
+        self.assertTrue(o["valid"]["detections_equal_reference"] and o["valid"]["all_frames_received"] and o["stamps_in_order"])
+        print(f"{' '.join(extra)}: {det['n_checked']} frames, all equal to {ref}", flush=True)
+        self.assertEqual(set(o["pipeline_threads_by_policy"]), {"normal"})  # TensorRT and CUDA threads included
+        self.assertTrue(o["generator"].get("real_time", True))
         return o
 
     def test_closed_loop(self):
@@ -39,6 +42,18 @@ class SameDetectionsAsV1(unittest.TestCase):
 
     def test_overlap_three_slots_and_a_pause(self):
         self.go("--n", "3", "--mode", "overlap", "--slots", "3", "--phases", "random", "--inject-pause-ms", "300")
+
+    def test_float_resize_cuda_graph_and_both(self):
+        """Overloaded on purpose: two frames always in flight on the same device buffers."""
+        for opt, ref in ((["--pre", "float_resize"], REF_FR), (["--cuda-graph"], REF), (["--pre", "float_resize", "--cuda-graph"], REF_FR)):
+            with self.subTest(opt):
+                o = self.go("--n", "9", "--mode", "overlap", *opt, ref=ref)
+                self.assertEqual(o["cuda_graph"], {"captured": "execute_async_v3 only", "input_address_fixed": True, "output_addresses_fixed": True}
+                                 if "--cuda-graph" in opt else None)
+
+    def test_wrong_reference_is_refused(self):
+        with self.assertRaisesRegex(SystemExit, "was computed with"):
+            self.go("--n", "1", "--mode", "overlap", "--pre", "float_resize")
 
     def test_the_check_detects_swapped_buffers(self):
         """Negative control: post-process the output of the other slot, as a buffer mix-up would."""

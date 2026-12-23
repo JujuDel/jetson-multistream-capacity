@@ -16,6 +16,7 @@ process; the copy to pinned memory is timed as in v1.
 from __future__ import annotations
 
 import argparse
+import collections
 import csv
 import gc
 import gzip
@@ -161,6 +162,8 @@ class Runner:
         self.pause_done: tuple[int, int] | None = None
         self.rss_at: list[int] = []  # when to read the memory of the process (start and end of the window)
         self.rss_mb: list[float] = []
+        self.policies_at: int | None = None  # when to read the scheduling policy of the threads (once, in the warmup)
+        self.policies: dict[str, int] = {}
 
     def take(self) -> dict | None:
         """Next frame to process. Frames taken after the deadline are recorded as not processed."""
@@ -172,6 +175,8 @@ class Runner:
             if self.rss_at and t >= self.rss_at[0]:
                 self.rss_at.pop(0)
                 self.rss_mb.append(rss_mb())
+            if self.policies_at is not None and t >= self.policies_at:
+                self.policies_at, self.policies = None, thread_policies()
             if self.deadline is not None and t >= self.deadline:
                 continue
             r["take_ns"] = t
@@ -244,6 +249,19 @@ def rss_mb() -> float:
         return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE") / 2**20
 
 
+def thread_policies() -> dict[str, int]:
+    """Number of threads of this process per scheduling policy (/proc, field 41). Only the generator may be in real time."""
+    names = {0: "normal", 1: "fifo", 2: "round_robin", 3: "batch", 5: "idle", 6: "deadline"}
+    out: collections.Counter = collections.Counter()
+    for p in Path("/proc/self/task").iterdir():
+        try:
+            s = (p / "stat").read_text()
+        except OSError:  # the thread has just ended
+            continue
+        out[names[int(s[s.rindex(")") + 2:].split()[38])]] += 1
+    return dict(out)
+
+
 def prewarm(run: Runner, n: int) -> None:
     """First calls allocate memory and must not create a queue at T0. Not recorded."""
     for i in range(n):
@@ -270,7 +288,7 @@ def write_frames(path: Path, rows: list[dict], t0: int) -> None:
 
 
 def check_detections(rows: list[dict], ref: dict) -> dict:
-    """Every processed frame against the digest the v1 pipeline gave for its image."""
+    """Every processed frame against the reference digest of its image: v1, or one image in flight with the same --pre."""
     want = [(i["n_dets"], i["crc32"]) for i in ref["images"]]
     done = [r for r in rows if r["done_ns"] is not None]
     bad = [r for r in done if (r["n_dets"], r["crc"]) != want[r["img"]]]
@@ -283,6 +301,9 @@ def run(a: argparse.Namespace) -> dict:
     os.sched_setaffinity(0, cores)  # before torch and CUDA start their threads, which inherit it
     if a.source == "closed" and (a.n != 1 or a.mode != "serial"):
         raise SystemExit("--source closed is the v1 regime: --n 1 --mode serial only")
+    ref = json.loads(Path(a.ref).read_text()) if a.ref else None
+    if ref and ref.get("pre", "v1") != a.pre:
+        raise SystemExit(f"--ref {a.ref} was computed with --pre {ref.get('pre', 'v1')}, not {a.pre}")
     if a.mode == "null" and a.source != "gen":
         raise SystemExit("--mode null measures the generator: --source gen only")
     per_cam = frames_per_camera(a.duration_s)
@@ -301,15 +322,19 @@ def run(a: argparse.Namespace) -> dict:
         from bench.worker_e2e import load_images
 
         imgs, _ = load_images(a.images, a.limit, tuple(int(v) for v in a.input_hw.split("x")))
-        pipe, n_images = SlotPipeline(a.engine, imgs, n_slots, a.threshold, a.num_select), len(imgs)
+        pipe, n_images = SlotPipeline(a.engine, imgs, n_slots, a.threshold, a.num_select, a.pre), len(imgs)
         meta = {"container": container_metadata(), "engine_io_dtypes": pipe.io_dtypes,
                 "torch_num_threads": torch.get_num_threads(),
                 "inputs": {"glob": a.images, "n_images": n_images, "resized_to": a.input_hw}}
 
     src = {"gen": GenSource, "virtual": VirtualSource, "closed": ClosedSource}[a.source](a, n_images)
     r = Runner(pipe, src, None, None)
+    graph = None
     if pipe:
         prewarm(r, a.prewarm)
+        if a.cuda_graph:
+            graph = pipe.capture_graph()  # after the prewarm: TensorRT must have run once, and no frame is in flight
+            prewarm(r, a.prewarm)
     gc.collect()  # no collector pause during the run, as in the generator (protocol, A10)
     gc.freeze()
     gc.disable()
@@ -321,7 +346,7 @@ def run(a: argparse.Namespace) -> dict:
     r.deadline = w1 + round(DRAIN_S * NS) if open_loop else None
     if a.inject_pause_ms:
         r.pause = (w0 + round(a.inject_at_s * NS), round(a.inject_pause_ms * 1e6))
-    r.rss_at = [w0, w1]
+    r.rss_at, r.policies_at = [w0, w1], (t0 + w0) // 2
     {"serial": r.serial, "overlap": r.overlap, "null": r.null}[a.mode]()
     r.rss_mb += [rss_mb() for _ in r.rss_at]  # closed loop: no frame is taken after the window
     gc_off = not gc.isenabled()
@@ -335,7 +360,7 @@ def run(a: argparse.Namespace) -> dict:
         "kind": "nstream",
         "definition": __doc__.split("\n\n")[0] + " Latency from the due time to detections in host memory.",
         "engine": a.engine, "n_cameras": a.n, "mode": a.mode, "source": a.source, "n_slots": n_slots,
-        "phases": a.phases if open_loop else None,
+        "pre": a.pre, "cuda_graph": graph, "phases": a.phases if open_loop else None,
         "phase_seed": a.rep if open_loop and a.phases == "random" else None,
         "phases_ms": [p / 1e6 for p in phases_ns(a.n, a.phases, a.rep)] if open_loop else None,
         "warmup_s": a.warmup_s, "drain_s": DRAIN_S if open_loop else None, "prewarm_frames": a.prewarm,
@@ -343,15 +368,17 @@ def run(a: argparse.Namespace) -> dict:
         "cores": {"generator": a.gen_core if a.source == "gen" else None, "pipeline": cores},
         "window_start_unix": (w0 + unix_minus_mono) / 1e9, "window_end_unix": (w1 + unix_minus_mono) / 1e9,
         "window_s": (w1 - w0) / 1e9, "generator": gen, "gc_disabled": gc_off,
+        "pipeline_threads_by_policy": r.policies,
         "process_rss_mb": {"window_start": r.rss_mb[0], "window_end": r.rss_mb[1], "growth": r.rss_mb[1] - r.rss_mb[0]},
         "fake_pipeline_ms": a.fake_ms, "injected_pause_ms": a.inject_pause_ms or None,
     }
     valid = {"all_frames_emitted": gen["status"] == "ok" and gen["n_emitted"] == gen["n_scheduled"],
              "all_frames_received": len(r.rows) == gen["n_emitted"], "no_fault_injected": not a.inject_pause_ms,
-             "real_pipeline": not a.fake_ms, "gc_disabled_all_along": gc_off}
+             "real_pipeline": not a.fake_ms, "gc_disabled_all_along": gc_off,
+             "pipeline_normal_priority": set(r.policies) == {"normal"}}
     if a.source == "gen":
         out["generator"] |= generator_report(r.rows, w0, w1)
-        valid["generator_on_time"] = out["generator"]["ok"]
+        valid["generator_on_time"], valid["generator_real_time"] = out["generator"]["ok"], gen.get("real_time", False)
     if a.mode == "null":
         out["n_images"] = len(r.rows)
     else:
@@ -359,11 +386,11 @@ def run(a: argparse.Namespace) -> dict:
         valid["stamps_in_order"] = out["stamps_in_order"]
         if open_loop:
             valid["each_camera_has_all_its_frames"] = out["each_camera_has_all_its_frames"]
-        if a.ref:
-            out["detections"] = check_detections(r.rows, json.loads(Path(a.ref).read_text()))
-            valid["detections_equal_v1"] = out["detections"]["n_different"] == 0
+        if ref:
+            out["detections"] = check_detections(r.rows, ref) | {"reference": a.ref}
+            valid["detections_equal_reference"] = out["detections"]["n_different"] == 0
         elif not a.fake_ms:
-            valid["detections_equal_v1"] = False  # a real run without reference is not a result
+            valid["detections_equal_reference"] = False  # a real run without reference is not a result
         out["throughput_img_s"] = out["n_images"] / out["window_s"]
     if r.pause_done:
         out["injected_pause"] = {"start_s": (r.pause_done[0] - w0) / 1e9, "end_s": (r.pause_done[1] - w0) / 1e9}
@@ -395,6 +422,8 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--phases", choices=["sync", "random"], default="sync")
     ap.add_argument("--rep", type=int, default=0, help="repetition number = seed of the random phases")
     ap.add_argument("--slots", type=int, default=2, help="frames in flight in overlap mode")
+    ap.add_argument("--pre", choices=["v1", "float_resize"], default="v1", help="GPU preprocessing (bench/slot_pipeline.py)")
+    ap.add_argument("--cuda-graph", action="store_true", help="replay the inference as one CUDA graph")
     ap.add_argument("--gen-core", type=int, default=5, help="core of the generator, removed from the pipeline")
     ap.add_argument("--images", default="data/coco/val2017_dl/val2017/*.jpg")
     ap.add_argument("--limit", type=int, default=16)
