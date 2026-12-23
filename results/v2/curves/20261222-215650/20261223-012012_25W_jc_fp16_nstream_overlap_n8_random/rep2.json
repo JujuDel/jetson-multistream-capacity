@@ -1,0 +1,1036 @@
+{
+  "rep": 2,
+  "cooldown": {
+    "max_tj_C": null,
+    "waited_s": 0.0,
+    "tj_C": 61.781
+  },
+  "host_metadata_start": {
+    "time_unix": 1797985212.7092094,
+    "time_iso": "2026-12-23T01:20:12+0100",
+    "machine": "aarch64",
+    "model": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "l4t": {
+      "l4t": "R39.2.2",
+      "raw_first_line": "# R39 (release), REVISION: 2.2, GCID: 48648412, BOARD: generic, EABI: aarch64, DATE: Fri Nov 13 07:17:33 AM UTC 2026"
+    },
+    "jetpack_pkg": "7.2.2-b56",
+    "jetpack_note": "L4T R39.2.2 = JetPack 7.2.2 (NVIDIA release mapping); jetpack_pkg is null if the nvidia-jetpack meta-package is not installed",
+    "kernel": "6.8.12-1029-rt-tegra",
+    "kernel_version": "#1 SMP PREEMPT_RT Thu Nov 12 22:20:43 PST 2026",
+    "nvpmodel": {
+      "mode": "25W",
+      "id": 1,
+      "raw": "NV Power Mode: 25W\n1",
+      "rc": 0
+    },
+    "gpu_devfreq": {
+      "cur_freq": 918000000,
+      "min_freq": 918000000,
+      "max_freq": 918000000,
+      "governor": "performance"
+    },
+    "emc_devfreq": {
+      "cur_freq": 3199000000,
+      "min_freq": 3199000000,
+      "max_freq": 3199000000,
+      "governor": "bpmp-bwmgr"
+    },
+    "cpu_policies": [
+      {
+        "policy": "policy0",
+        "cpus": "0 1 2 3",
+        "governor": "performance",
+        "cur_khz": 1344000,
+        "min_khz": 1344000,
+        "max_khz": 1344000,
+        "hw_max_khz": 1728000
+      },
+      {
+        "policy": "policy4",
+        "cpus": "4 5",
+        "governor": "performance",
+        "cur_khz": 1344000,
+        "min_khz": 1344000,
+        "max_khz": 1344000,
+        "hw_max_khz": 1728000
+      }
+    ],
+    "cpus_online": "0-5",
+    "jetson_clocks": {
+      "source": "inferred from sysfs (jetson_clocks --show needs root)",
+      "rule": "active <=> GPU devfreq min_freq == max_freq AND every CPU policy scaling_min == scaling_max",
+      "gpu_min_eq_max": true,
+      "cpu_min_eq_max": true,
+      "inferred_active": true
+    },
+    "temperatures_c": {
+      "cpu-thermal": 60.656,
+      "gpu-thermal": 61.5,
+      "soc0-thermal": 60.25,
+      "soc1-thermal": 60.093,
+      "soc2-thermal": 59.812,
+      "tj-thermal": 61.5
+    },
+    "docker_image": {
+      "name": "jmc:r39.2-trt10.16-torch2.14.1",
+      "id": "sha256:cb2c35c477e3b0ad2864f7fc0292f81ccfe7bacba698eeade998de6bb55e3560",
+      "repo_digests": [
+        "jmc@sha256:cb2c35c477e3b0ad2864f7fc0292f81ccfe7bacba698eeade998de6bb55e3560"
+      ],
+      "created": "2026-12-15T18:19:27.917069817+01:00"
+    },
+    "git": {
+      "head": "915e1fd9d62a7301a398cd3f2afdfa5f79de01e0",
+      "dirty_tracked_files": []
+    },
+    "docker_ps": {
+      "ok": true,
+      "n_running": 0,
+      "containers": []
+    },
+    "host_activity": {
+      "loadavg": {
+        "1m": 3.79,
+        "5m": 3.24,
+        "15m": 3.08,
+        "running_total": "1/597"
+      },
+      "cpu_busy_pct_all_cores": 1.5,
+      "sample_s": 1.0,
+      "n_processes": 421,
+      "top_cpu": [
+        {
+          "pid": 85076,
+          "comm": "python3",
+          "cpu_pct": 9.0,
+          "rss_mb": 17.2
+        },
+        {
+          "pid": 1805,
+          "comm": "nvgpu_channel_poll_ga10b",
+          "cpu_pct": 1.0,
+          "rss_mb": 0.0
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "cpu_pct": 0.0,
+          "rss_mb": 12.8
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "cpu_pct": 0.0,
+          "rss_mb": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "cpu_pct": 0.0,
+          "rss_mb": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "cpu_pct": 0.0,
+          "rss_mb": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "cpu_pct": 0.0,
+          "rss_mb": 0.0
+        },
+        {
+          "pid": 6,
+          "comm": "kworker/R-slub_",
+          "cpu_pct": 0.0,
+          "rss_mb": 0.0
+        },
+        {
+          "pid": 7,
+          "comm": "kworker/R-netns",
+          "cpu_pct": 0.0,
+          "rss_mb": 0.0
+        },
+        {
+          "pid": 9,
+          "comm": "kworker/0:0H-events_highpri",
+          "cpu_pct": 0.0,
+          "rss_mb": 0.0
+        }
+      ],
+      "top_rss": [
+        {
+          "pid": 53480,
+          "comm": "MainThread",
+          "cpu_pct": 0.0,
+          "rss_mb": 416.9
+        },
+        {
+          "pid": 53831,
+          "comm": "claude",
+          "cpu_pct": 0.0,
+          "rss_mb": 230.2
+        },
+        {
+          "pid": 53486,
+          "comm": "MainThread",
+          "cpu_pct": 0.0,
+          "rss_mb": 154.3
+        },
+        {
+          "pid": 53437,
+          "comm": "MainThread",
+          "cpu_pct": 0.0,
+          "rss_mb": 113.8
+        },
+        {
+          "pid": 2025,
+          "comm": "dockerd",
+          "cpu_pct": 0.0,
+          "rss_mb": 97.1
+        },
+        {
+          "pid": 53570,
+          "comm": "MainThread",
+          "cpu_pct": 0.0,
+          "rss_mb": 70.6
+        },
+        {
+          "pid": 53705,
+          "comm": "MainThread",
+          "cpu_pct": 0.0,
+          "rss_mb": 67.8
+        },
+        {
+          "pid": 53462,
+          "comm": "MainThread",
+          "cpu_pct": 0.0,
+          "rss_mb": 56.9
+        },
+        {
+          "pid": 1978,
+          "comm": "containerd",
+          "cpu_pct": 0.0,
+          "rss_mb": 55.6
+        },
+        {
+          "pid": 53511,
+          "comm": "copilot-runtime",
+          "cpu_pct": 0.0,
+          "rss_mb": 52.2
+        }
+      ],
+      "vscode_server": {
+        "present": true,
+        "n_procs": 9,
+        "comms": [
+          "MainThread",
+          "claude",
+          "copilot-runtime",
+          "sh"
+        ],
+        "cpu_pct": 0,
+        "rss_mb": 1164.2
+      },
+      "agent_node_or_claude": {
+        "present": true,
+        "n_procs": 1,
+        "comms": [
+          "claude"
+        ],
+        "cpu_pct": 0,
+        "rss_mb": 230.2
+      },
+      "privacy": "process names only; command lines read for marker detection, not stored"
+    }
+  },
+  "host_metadata_end": {
+    "time_unix": 1797985332.0392685,
+    "temperatures_c": {
+      "cpu-thermal": 60.843,
+      "gpu-thermal": 61.875,
+      "soc0-thermal": 60.468,
+      "soc1-thermal": 60.218,
+      "soc2-thermal": 60.125,
+      "tj-thermal": 61.875
+    },
+    "gpu_devfreq": {
+      "cur_freq": 918000000,
+      "min_freq": 918000000,
+      "max_freq": 918000000,
+      "governor": "performance"
+    },
+    "emc_devfreq": {
+      "cur_freq": 3199000000,
+      "min_freq": 3199000000,
+      "max_freq": 3199000000,
+      "governor": "bpmp-bwmgr"
+    },
+    "cpu_policies": [
+      {
+        "policy": "policy0",
+        "cpus": "0 1 2 3",
+        "governor": "performance",
+        "cur_khz": 1344000,
+        "min_khz": 1344000,
+        "max_khz": 1344000,
+        "hw_max_khz": 1728000
+      },
+      {
+        "policy": "policy4",
+        "cpus": "4 5",
+        "governor": "performance",
+        "cur_khz": 1344000,
+        "min_khz": 1344000,
+        "max_khz": 1344000,
+        "hw_max_khz": 1728000
+      }
+    ],
+    "cpus_online": "0-5",
+    "jetson_clocks": {
+      "source": "inferred from sysfs (jetson_clocks --show needs root)",
+      "rule": "active <=> GPU devfreq min_freq == max_freq AND every CPU policy scaling_min == scaling_max",
+      "gpu_min_eq_max": true,
+      "cpu_min_eq_max": true,
+      "inferred_active": true
+    },
+    "nvpmodel": {
+      "mode": "25W",
+      "id": 1,
+      "raw": "NV Power Mode: 25W\n1",
+      "rc": 0
+    },
+    "host_activity": {
+      "loadavg": {
+        "1m": 3.1,
+        "5m": 3.17,
+        "15m": 3.07,
+        "running_total": "1/598"
+      },
+      "cpu_busy_pct_all_cores": 1.5,
+      "sample_s": 1.0,
+      "n_processes": 422,
+      "top_cpu": [
+        {
+          "pid": 85076,
+          "comm": "python3",
+          "cpu_pct": 9.0,
+          "rss_mb": 19.8
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "cpu_pct": 0.0,
+          "rss_mb": 12.8
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "cpu_pct": 0.0,
+          "rss_mb": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "cpu_pct": 0.0,
+          "rss_mb": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "cpu_pct": 0.0,
+          "rss_mb": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "cpu_pct": 0.0,
+          "rss_mb": 0.0
+        },
+        {
+          "pid": 6,
+          "comm": "kworker/R-slub_",
+          "cpu_pct": 0.0,
+          "rss_mb": 0.0
+        },
+        {
+          "pid": 7,
+          "comm": "kworker/R-netns",
+          "cpu_pct": 0.0,
+          "rss_mb": 0.0
+        },
+        {
+          "pid": 9,
+          "comm": "kworker/0:0H-events_highpri",
+          "cpu_pct": 0.0,
+          "rss_mb": 0.0
+        },
+        {
+          "pid": 12,
+          "comm": "kworker/R-mm_pe",
+          "cpu_pct": 0.0,
+          "rss_mb": 0.0
+        }
+      ],
+      "top_rss": [
+        {
+          "pid": 53480,
+          "comm": "MainThread",
+          "cpu_pct": 0.0,
+          "rss_mb": 416.9
+        },
+        {
+          "pid": 53831,
+          "comm": "claude",
+          "cpu_pct": 0.0,
+          "rss_mb": 230.0
+        },
+        {
+          "pid": 53486,
+          "comm": "MainThread",
+          "cpu_pct": 0.0,
+          "rss_mb": 154.3
+        },
+        {
+          "pid": 53437,
+          "comm": "MainThread",
+          "cpu_pct": 0.0,
+          "rss_mb": 113.8
+        },
+        {
+          "pid": 2025,
+          "comm": "dockerd",
+          "cpu_pct": 0.0,
+          "rss_mb": 97.1
+        },
+        {
+          "pid": 53570,
+          "comm": "MainThread",
+          "cpu_pct": 0.0,
+          "rss_mb": 70.6
+        },
+        {
+          "pid": 53705,
+          "comm": "MainThread",
+          "cpu_pct": 0.0,
+          "rss_mb": 67.8
+        },
+        {
+          "pid": 53462,
+          "comm": "MainThread",
+          "cpu_pct": 0.0,
+          "rss_mb": 56.9
+        },
+        {
+          "pid": 1978,
+          "comm": "containerd",
+          "cpu_pct": 0.0,
+          "rss_mb": 55.2
+        },
+        {
+          "pid": 53511,
+          "comm": "copilot-runtime",
+          "cpu_pct": 0.0,
+          "rss_mb": 52.2
+        }
+      ],
+      "vscode_server": {
+        "present": true,
+        "n_procs": 9,
+        "comms": [
+          "MainThread",
+          "claude",
+          "copilot-runtime",
+          "sh"
+        ],
+        "cpu_pct": 0,
+        "rss_mb": 1164.0
+      },
+      "agent_node_or_claude": {
+        "present": true,
+        "n_procs": 1,
+        "comms": [
+          "claude"
+        ],
+        "cpu_pct": 0,
+        "rss_mb": 230.0
+      },
+      "privacy": "process names only; command lines read for marker detection, not stored"
+    },
+    "docker_ps": {
+      "ok": true,
+      "n_running": 0,
+      "containers": []
+    },
+    "docker_image": {
+      "name": "jmc:r39.2-trt10.16-torch2.14.1",
+      "id": "sha256:cb2c35c477e3b0ad2864f7fc0292f81ccfe7bacba698eeade998de6bb55e3560",
+      "repo_digests": [
+        "jmc@sha256:cb2c35c477e3b0ad2864f7fc0292f81ccfe7bacba698eeade998de6bb55e3560"
+      ],
+      "created": "2026-12-15T18:19:27.917069817+01:00"
+    }
+  },
+  "timeline_unix": {
+    "idle_start": 1797985214.210999,
+    "idle_end": 1797985244.2110782,
+    "worker_launch": 1797985244.2113507,
+    "steady_start": 1797985266.8094115,
+    "steady_end": 1797985326.8094115,
+    "worker_exit": 1797985330.99183
+  },
+  "worker_cmd": "./docker/run.sh python3 bench/worker_nstream.py --engine data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine --warmup-s 10 --duration-s 60 --rep 2 --out results/v2/curves/20261222-215650/20261223-012012_25W_jc_fp16_nstream_overlap_n8_random/rep2 --ref results/v2/step1/detections_ref.json --n 8 --mode overlap --phases random",
+  "worker": {
+    "kind": "nstream",
+    "definition": "N cameras at 15 fps through one pipeline (runs in the container, launched by bench/run.py --kind nstream). Latency from the due time to detections in host memory.",
+    "engine": "data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine",
+    "n_cameras": 8,
+    "mode": "overlap",
+    "source": "gen",
+    "n_slots": 2,
+    "phases": "random",
+    "phase_seed": 2,
+    "phases_ms": [
+      63.735618,
+      63.188499,
+      3.770091,
+      5.658133,
+      55.699925,
+      49.064665,
+      44.648693,
+      20.54243
+    ],
+    "warmup_s": 10.0,
+    "drain_s": 1.0,
+    "prewarm_frames": 100,
+    "threshold": 0.5,
+    "num_select": 300,
+    "container": {
+      "python": "3.12.16",
+      "tensorrt": "10.16.1.11",
+      "torch": "2.14.1+cu132",
+      "torch_cuda": "13.2",
+      "device": "Orin",
+      "cuda_toolkit": "13.2.1",
+      "nvidia_driver": "595.113",
+      "trtexec_version": "101601",
+      "env_CUDA_MODULE_LOADING": null
+    },
+    "engine_io_dtypes": {
+      "input": "torch.float32",
+      "dets": "torch.float32",
+      "labels": "torch.float32"
+    },
+    "torch_num_threads": 5,
+    "inputs": {
+      "glob": "data/coco/val2017_dl/val2017/*.jpg",
+      "n_images": 16,
+      "resized_to": "1080x1920"
+    },
+    "cores": {
+      "generator": 5,
+      "pipeline": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "window_start_unix": 1797985266.8094115,
+    "window_end_unix": 1797985326.8094115,
+    "window_s": 60.0,
+    "generator": {
+      "status": "ok",
+      "n_scheduled": 8520,
+      "n_emitted": 8520,
+      "core": 5,
+      "timer_slack_set": true,
+      "pipe_capacity_frames": 32768,
+      "n": 7200,
+      "lateness_p50_ms": 0.01004,
+      "lateness_p99_ms": 0.022878100000000002,
+      "lateness_p999_ms": 0.02934070900000066,
+      "lateness_max_ms": 0.059946,
+      "criteria": {
+        "p99_below_0.5_ms": true,
+        "p999_below_2.0_ms": true,
+        "max_not_above_10.0_ms": true
+      },
+      "ok": true
+    },
+    "gc_disabled": true,
+    "process_rss_mb": {
+      "window_start": 1663.6796875,
+      "window_end": 1669.66015625,
+      "growth": 5.98046875
+    },
+    "fake_pipeline_ms": null,
+    "injected_pause_ms": null,
+    "n_images": 6266,
+    "stamps_in_order": true,
+    "utilization": {
+      "n_frames": 6311,
+      "stream_occupied_pct": 99.97552880405759,
+      "stream_idle_between_frames_pct": 0.013257066517350419,
+      "cpu_copy_and_launch_pct": 42.144071786666665,
+      "cpu_post_pct": 12.124704906666667,
+      "cpu_spin_wait_pct": 86.46878298666667
+    },
+    "processed_frames_ms": {
+      "total": {
+        "n": 6266,
+        "mean": 5097.964705517555,
+        "std": 2122.292668614285,
+        "min": 1418.574067,
+        "max": 8787.478186,
+        "p50": 5095.6015945,
+        "p90": 8039.7214895,
+        "p99": 8701.840555750001
+      },
+      "lateness": {
+        "n": 6266,
+        "mean": 0.011428511969358443,
+        "std": 0.0042381104269471285,
+        "min": 0.006231,
+        "max": 0.059946,
+        "p50": 0.010054,
+        "p90": 0.0180325,
+        "p99": 0.022862000000000007
+      },
+      "queue": {
+        "n": 6266,
+        "mean": 5079.084753302905,
+        "std": 2122.2899905800036,
+        "min": 1399.675733,
+        "max": 8768.34574,
+        "p50": 5076.552900000001,
+        "p90": 8020.9896675,
+        "p99": 8682.86406475
+      },
+      "service": {
+        "n": 6266,
+        "mean": 18.868523702681138,
+        "std": 0.18750506671978384,
+        "min": 18.20975,
+        "max": 19.352537,
+        "p50": 18.87737,
+        "p90": 19.112882,
+        "p99": 19.2608476
+      },
+      "copy": {
+        "n": 6266,
+        "mean": 0.8819809725502713,
+        "std": 0.02861406198777566,
+        "min": 0.819066,
+        "max": 1.095234,
+        "p50": 0.879772,
+        "p90": 0.9175165000000001,
+        "p99": 0.9627400500000002
+      },
+      "launch": {
+        "n": 6266,
+        "mean": 3.154265498244494,
+        "std": 0.07636657617610633,
+        "min": 3.02675,
+        "max": 4.175586,
+        "p50": 3.13949,
+        "p90": 3.222868,
+        "p99": 3.4173188000000008
+      },
+      "launch_to_sync": {
+        "n": 6266,
+        "mean": 16.83469371848069,
+        "std": 0.1258472887288269,
+        "min": 16.400094,
+        "max": 17.221079,
+        "p50": 16.8332595,
+        "p90": 16.988895,
+        "p99": 17.147937199999998
+      },
+      "post": {
+        "n": 6266,
+        "mean": 1.1518490116501756,
+        "std": 0.12221509352900833,
+        "min": 0.869115,
+        "max": 1.444173,
+        "p50": 1.1419074999999999,
+        "p90": 1.309529,
+        "p99": 1.388363
+      },
+      "pre": {
+        "n": 6266,
+        "mean": 2.1468439399720456,
+        "std": 0.02070768372179462,
+        "min": 2.0880959033966064,
+        "max": 2.2220160961151123,
+        "p50": 2.149343967437744,
+        "p90": 2.1719839572906494,
+        "p99": 2.1930687308311465
+      },
+      "infer": {
+        "n": 6266,
+        "mean": 7.343290116967312,
+        "std": 0.01568102957822094,
+        "min": 7.289120197296143,
+        "max": 7.404543876647949,
+        "p50": 7.343423843383789,
+        "p90": 7.363264083862305,
+        "p99": 7.379992127418518
+      },
+      "d2h": {
+        "n": 6266,
+        "mean": 0.014812997129870335,
+        "std": 0.0026708784712062466,
+        "min": 0.010623999871313572,
+        "max": 0.01990400068461895,
+        "p50": 0.014592000283300877,
+        "p90": 0.018719999119639397,
+        "p99": 0.019551999866962433
+      }
+    },
+    "cameras": [
+      {
+        "cam": 0,
+        "n_due": 900,
+        "n_processed": 783,
+        "p50_ms": 5651.6590775,
+        "p99_ms": null,
+        "max_ms": null,
+        "backlog_window_start": 19,
+        "backlog_window_end": 130,
+        "backlog_median_first_third": 37,
+        "backlog_median_last_third": 111,
+        "criteria": {
+          "p99_below_limit": false,
+          "processed_999_per_1000": false,
+          "backlog_not_growing": false
+        },
+        "served": false
+      },
+      {
+        "cam": 1,
+        "n_due": 900,
+        "n_processed": 783,
+        "p50_ms": 5642.7008295,
+        "p99_ms": null,
+        "max_ms": null,
+        "backlog_window_start": 19,
+        "backlog_window_end": 130,
+        "backlog_median_first_third": 37,
+        "backlog_median_last_third": 111,
+        "criteria": {
+          "p99_below_limit": false,
+          "processed_999_per_1000": false,
+          "backlog_not_growing": false
+        },
+        "served": false
+      },
+      {
+        "cam": 2,
+        "n_due": 900,
+        "n_processed": 784,
+        "p50_ms": 5645.0427595,
+        "p99_ms": null,
+        "max_ms": null,
+        "backlog_window_start": 18,
+        "backlog_window_end": 129,
+        "backlog_median_first_third": 37,
+        "backlog_median_last_third": 111,
+        "criteria": {
+          "p99_below_limit": false,
+          "processed_999_per_1000": false,
+          "backlog_not_growing": false
+        },
+        "served": false
+      },
+      {
+        "cam": 3,
+        "n_due": 900,
+        "n_processed": 784,
+        "p50_ms": 5652.7834645,
+        "p99_ms": null,
+        "max_ms": null,
+        "backlog_window_start": 18,
+        "backlog_window_end": 130,
+        "backlog_median_first_third": 37,
+        "backlog_median_last_third": 111,
+        "criteria": {
+          "p99_below_limit": false,
+          "processed_999_per_1000": false,
+          "backlog_not_growing": false
+        },
+        "served": false
+      },
+      {
+        "cam": 4,
+        "n_due": 900,
+        "n_processed": 783,
+        "p50_ms": 5640.6822755,
+        "p99_ms": null,
+        "max_ms": null,
+        "backlog_window_start": 19,
+        "backlog_window_end": 130,
+        "backlog_median_first_third": 37,
+        "backlog_median_last_third": 111,
+        "criteria": {
+          "p99_below_limit": false,
+          "processed_999_per_1000": false,
+          "backlog_not_growing": false
+        },
+        "served": false
+      },
+      {
+        "cam": 5,
+        "n_due": 900,
+        "n_processed": 783,
+        "p50_ms": 5637.7473345,
+        "p99_ms": null,
+        "max_ms": null,
+        "backlog_window_start": 19,
+        "backlog_window_end": 130,
+        "backlog_median_first_third": 37,
+        "backlog_median_last_third": 111,
+        "criteria": {
+          "p99_below_limit": false,
+          "processed_999_per_1000": false,
+          "backlog_not_growing": false
+        },
+        "served": false
+      },
+      {
+        "cam": 6,
+        "n_due": 900,
+        "n_processed": 783,
+        "p50_ms": 5632.6385305,
+        "p99_ms": null,
+        "max_ms": null,
+        "backlog_window_start": 19,
+        "backlog_window_end": 130,
+        "backlog_median_first_third": 37,
+        "backlog_median_last_third": 111,
+        "criteria": {
+          "p99_below_limit": false,
+          "processed_999_per_1000": false,
+          "backlog_not_growing": false
+        },
+        "served": false
+      },
+      {
+        "cam": 7,
+        "n_due": 900,
+        "n_processed": 783,
+        "p50_ms": 5647.3581175,
+        "p99_ms": null,
+        "max_ms": null,
+        "backlog_window_start": 19,
+        "backlog_window_end": 130,
+        "backlog_median_first_third": 37,
+        "backlog_median_last_third": 111,
+        "criteria": {
+          "p99_below_limit": false,
+          "processed_999_per_1000": false,
+          "backlog_not_growing": false
+        },
+        "served": false
+      }
+    ],
+    "served": false,
+    "worst_camera": 7,
+    "worst_p99_ms": null,
+    "backlog_window_start_total": 150,
+    "each_camera_has_all_its_frames": true,
+    "detections": {
+      "n_checked": 7468,
+      "n_different": 0,
+      "images_seen": 16,
+      "examples": []
+    },
+    "throughput_img_s": 104.43333333333334,
+    "valid": {
+      "all_frames_emitted": true,
+      "all_frames_received": true,
+      "no_fault_injected": true,
+      "real_pipeline": true,
+      "gc_disabled_all_along": true,
+      "generator_on_time": true,
+      "stamps_in_order": true,
+      "each_camera_has_all_its_frames": true,
+      "detections_equal_v1": true,
+      "ok": true
+    }
+  },
+  "power": {
+    "idle_window_s": 30.00007915496826,
+    "run_window_s": 60.0,
+    "n_images": 6266,
+    "rails": {
+      "VDD_IN": {
+        "idle_mean_mW": 6556.731349338718,
+        "run_mean_mW": 17706.80048869848,
+        "run_min_mW": 17583,
+        "run_max_mW": 17819,
+        "run_energy_J": 1062.408029321909,
+        "mJ_per_image_total": 169.55123353365926,
+        "mJ_per_image_incremental": 106.76733934911998
+      },
+      "VDD_CPU_GPU_CV": {
+        "idle_mean_mW": 1325.5363882575875,
+        "run_mean_mW": 8484.784501453241,
+        "run_min_mW": 8434,
+        "run_max_mW": 8513,
+        "run_energy_J": 509.08707008719443,
+        "mJ_per_image_total": 81.24594160344628,
+        "mJ_per_image_incremental": 68.55328547586006
+      },
+      "VDD_SOC": {
+        "idle_mean_mW": 2433.38577168722,
+        "run_mean_mW": 4293.406134208043,
+        "run_min_mW": 4257,
+        "run_max_mW": 4297,
+        "run_energy_J": 257.6043680524826,
+        "mJ_per_image_total": 41.111453567265016,
+        "mJ_per_image_incremental": 17.810600343321003
+      }
+    },
+    "idle_stats": {
+      "n_samples": 284,
+      "sample_period_s": {
+        "mean": 0.10540796589935626,
+        "max": 0.10559439659118652
+      },
+      "gr3d_pct": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "gpu_hz": {
+        "mean": 918000000.0,
+        "min": 918000000,
+        "max": 918000000
+      },
+      "emc_hz": {
+        "mean": 3199000000.0,
+        "min": 3199000000,
+        "max": 3199000000
+      },
+      "cpu_load_mean_pct": {
+        "mean": 0.43616197183098593,
+        "min": 0.0,
+        "max": 8.0
+      },
+      "cpu_core_mean_pct": [
+        0.6,
+        0.6,
+        0.5,
+        0.5,
+        0.4,
+        0.1
+      ],
+      "ram_used_mb": {
+        "mean": 2388.8274647887324,
+        "min": 2366,
+        "max": 2450
+      },
+      "temp_start_C": {
+        "tj_C": 61.281,
+        "gpu_C": 61.281,
+        "cpu_C": 60.156
+      },
+      "temp_end_C": {
+        "tj_C": 57.875,
+        "gpu_C": 57.875,
+        "cpu_C": 56.781
+      },
+      "temp_max_C": {
+        "tj_C": 61.406,
+        "gpu_C": 61.406,
+        "cpu_C": 60.25
+      },
+      "oc_event_cnt_delta": {
+        "oc1_event_cnt": 0,
+        "oc2_event_cnt": 0,
+        "oc3_event_cnt": 0
+      }
+    },
+    "run_stats": {
+      "n_samples": 567,
+      "sample_period_s": {
+        "mean": 0.10578924901915102,
+        "max": 0.10701441764831543
+      },
+      "gr3d_pct": {
+        "mean": 97.42328042328042,
+        "min": 97,
+        "max": 98
+      },
+      "gpu_hz": {
+        "mean": 918000000.0,
+        "min": 918000000,
+        "max": 918000000
+      },
+      "emc_hz": {
+        "mean": 3199000000.0,
+        "min": 3199000000,
+        "max": 3199000000
+      },
+      "cpu_load_mean_pct": {
+        "mean": 24.412081128747793,
+        "min": 22.67,
+        "max": 28.17
+      },
+      "cpu_core_mean_pct": [
+        6.5,
+        46.8,
+        23.1,
+        69.7,
+        0.2,
+        0.1
+      ],
+      "ram_used_mb": {
+        "mean": 3232.73721340388,
+        "min": 3230,
+        "max": 3247
+      },
+      "temp_start_C": {
+        "tj_C": 61.218,
+        "gpu_C": 61.218,
+        "cpu_C": 58.687
+      },
+      "temp_end_C": {
+        "tj_C": 65.093,
+        "gpu_C": 65.093,
+        "cpu_C": 62.875
+      },
+      "temp_max_C": {
+        "tj_C": 65.343,
+        "gpu_C": 65.343,
+        "cpu_C": 63.062
+      },
+      "oc_event_cnt_delta": {
+        "oc1_event_cnt": 0,
+        "oc2_event_cnt": 0,
+        "oc3_event_cnt": 0
+      }
+    },
+    "definition": "total = integral of the rail over the run window / images in that window; incremental = (run mean - idle mean) * run window / images. Idle = same host, tegrastats running, no container, measured just before the run."
+  },
+  "checks": {
+    "expect_clocks": "on",
+    "jetson_clocks_inferred_active_start_end": [
+      true,
+      true
+    ],
+    "steady_window_s": 60.0,
+    "steady_window_ge_required": true,
+    "nstream_run_valid": true,
+    "power_mode_unchanged": true,
+    "image_id_unchanged": true,
+    "no_oc_events_in_window": true,
+    "gpu_freq_constant_in_window": true,
+    "tegrastats_max_gap_s": 0.10701441764831543
+  }
+}

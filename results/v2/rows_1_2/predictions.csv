@@ -1,0 +1,96 @@
+mode,phases,n,rep,predicted_load_pct,predicted_ms,measured_worst_p99_ms,measured_served,difference_ms,served_as_predicted
+serial,sync,1,0,17.8,11.8,12.36,True,0.56,True
+serial,sync,1,1,17.8,11.8,12.31,True,0.51,True
+serial,sync,1,2,17.8,11.8,12.34,True,0.55,True
+serial,sync,2,0,35.5,23.6,24.47,True,0.87,True
+serial,sync,2,1,35.5,23.6,24.42,True,0.82,True
+serial,sync,2,2,35.5,23.6,24.49,True,0.89,True
+serial,sync,3,0,53.3,35.39,36.43,True,1.03,True
+serial,sync,3,1,53.3,35.39,36.51,True,1.11,True
+serial,sync,3,2,53.3,35.39,36.59,True,1.2,True
+serial,sync,4,0,71.1,47.19,48.82,True,1.63,True
+serial,sync,4,1,71.1,47.19,48.65,True,1.45,True
+serial,sync,4,2,71.1,47.19,48.55,True,1.36,True
+serial,sync,5,0,88.9,58.99,60.58,True,1.59,True
+serial,sync,5,1,88.9,58.99,60.67,True,1.68,True
+serial,sync,5,2,88.9,58.99,60.66,True,1.67,True
+serial,sync,6,0,106.6,break,infinite,False,,True
+serial,sync,6,1,106.6,break,infinite,False,,True
+serial,sync,6,2,106.6,break,infinite,False,,True
+serial,sync,7,0,124.4,break,infinite,False,,True
+serial,sync,7,1,124.4,break,infinite,False,,True
+serial,sync,7,2,124.4,break,infinite,False,,True
+serial,sync,8,0,142.2,break,infinite,False,,True
+serial,sync,8,1,142.2,break,infinite,False,,True
+serial,sync,8,2,142.2,break,infinite,False,,True
+serial,random,1,0,17.8,11.8,12.39,True,0.59,True
+serial,random,1,1,17.8,11.8,12.34,True,0.54,True
+serial,random,1,2,17.8,11.8,12.36,True,0.56,True
+serial,random,2,0,35.5,17.83,18.69,True,0.86,True
+serial,random,2,1,35.5,11.8,12.36,True,0.57,True
+serial,random,2,2,35.5,23.05,23.93,True,0.88,True
+serial,random,3,0,53.3,17.83,18.72,True,0.89,True
+serial,random,3,1,53.3,18.02,18.8,True,0.78,True
+serial,random,3,2,53.3,28.15,29.12,True,0.97,True
+serial,random,4,0,71.1,17.83,18.67,True,0.84,True
+serial,random,4,1,71.1,18.02,18.84,True,0.82,True
+serial,random,4,2,71.1,38.06,39.5,True,1.44,True
+serial,random,5,0,88.9,19.96,21.39,True,1.43,True
+serial,random,5,1,88.9,18.02,18.78,True,0.76,True
+serial,random,5,2,88.9,42.37,43.76,True,1.4,True
+serial,random,6,0,106.6,break,infinite,False,,True
+serial,random,6,1,106.6,break,infinite,False,,True
+serial,random,6,2,106.6,break,infinite,False,,True
+serial,random,7,0,124.4,break,infinite,False,,True
+serial,random,7,1,124.4,break,infinite,False,,True
+serial,random,7,2,124.4,break,infinite,False,,True
+serial,random,8,0,142.2,break,infinite,False,,True
+serial,random,8,1,142.2,break,infinite,False,,True
+serial,random,8,2,142.2,break,infinite,False,,True
+overlap,sync,1,0,14.6,11.8,12.35,True,0.55,True
+overlap,sync,1,1,14.6,11.8,12.34,True,0.55,True
+overlap,sync,1,2,14.6,11.8,12.37,True,0.57,True
+overlap,sync,2,0,29.1,21.5,21.74,True,0.24,True
+overlap,sync,2,1,29.1,21.5,21.69,True,0.19,True
+overlap,sync,2,2,29.1,21.5,21.75,True,0.25,True
+overlap,sync,3,0,43.7,31.21,31.3,True,0.09,True
+overlap,sync,3,1,43.7,31.21,31.23,True,0.02,True
+overlap,sync,3,2,43.7,31.21,31.31,True,0.1,True
+overlap,sync,4,0,58.2,40.92,41.03,True,0.11,True
+overlap,sync,4,1,58.2,40.92,40.84,True,-0.08,True
+overlap,sync,4,2,58.2,40.92,40.98,True,0.06,True
+overlap,sync,5,0,72.8,50.62,50.16,True,-0.46,True
+overlap,sync,5,1,72.8,50.62,50.5,True,-0.13,True
+overlap,sync,5,2,72.8,50.62,50.31,True,-0.31,True
+overlap,sync,6,0,87.4,60.33,59.73,True,-0.6,True
+overlap,sync,6,1,87.4,60.33,59.73,True,-0.6,True
+overlap,sync,6,2,87.4,60.33,59.74,True,-0.59,True
+overlap,sync,7,0,101.9,break,69.36,True,,False
+overlap,sync,7,1,101.9,break,69.32,True,,False
+overlap,sync,7,2,101.9,break,69.26,True,,False
+overlap,sync,8,0,116.5,break,infinite,False,,True
+overlap,sync,8,1,116.5,break,infinite,False,,True
+overlap,random,1,0,14.6,none in the protocol,12.32,True,,
+overlap,random,1,1,14.6,none in the protocol,12.32,True,,
+overlap,random,1,2,14.6,none in the protocol,12.34,True,,
+overlap,random,2,0,29.1,none in the protocol,15.89,True,,
+overlap,random,2,1,29.1,none in the protocol,12.29,True,,
+overlap,random,2,2,29.1,none in the protocol,21.17,True,,
+overlap,random,3,0,43.7,none in the protocol,15.89,True,,
+overlap,random,3,1,43.7,none in the protocol,16.15,True,,
+overlap,random,3,2,43.7,none in the protocol,23.99,True,,
+overlap,random,4,0,58.2,none in the protocol,15.91,True,,
+overlap,random,4,1,58.2,none in the protocol,16.17,True,,
+overlap,random,4,2,58.2,none in the protocol,31.72,True,,
+overlap,random,5,0,72.8,none in the protocol,15.94,True,,
+overlap,random,5,1,72.8,none in the protocol,16.11,True,,
+overlap,random,5,2,72.8,none in the protocol,33.51,True,,
+overlap,random,6,0,87.4,none in the protocol,23.89,True,,
+overlap,random,6,1,87.4,none in the protocol,18.57,True,,
+overlap,random,6,2,87.4,none in the protocol,36.46,True,,
+overlap,random,7,0,101.9,none in the protocol,30.67,True,,
+overlap,random,7,1,101.9,none in the protocol,23.47,True,,
+overlap,random,7,2,101.9,none in the protocol,41.32,True,,
+overlap,random,8,0,116.5,none in the protocol,infinite,False,,
+overlap,random,8,1,116.5,none in the protocol,infinite,False,,
+overlap,random,8,2,116.5,none in the protocol,infinite,False,,

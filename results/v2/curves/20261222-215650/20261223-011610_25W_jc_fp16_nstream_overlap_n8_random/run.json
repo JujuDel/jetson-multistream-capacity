@@ -1,0 +1,47 @@
+{
+  "run_id": "20261223-011610_25W_jc_fp16_nstream_overlap_n8_random",
+  "kind": "nstream",
+  "engine": "data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine",
+  "engine_info": {
+    "record": "results/engines/rfdetr-nano_b1_op17_fp16_trt10.16.json",
+    "precision": "fp16",
+    "label": "FP16",
+    "engine_sha256": "cf3ac0d660628f2a0362def56152a3c8290c2483d21adc06bd5db339c133d28e",
+    "onnx": "data/models/rfdetr-nano_b1_op17.onnx",
+    "trtexec_version": "101601"
+  },
+  "power_mode": "25W",
+  "clocks": "jc",
+  "args": {
+    "kind": "nstream",
+    "engine": "data/engines/rfdetr-nano_b1_op17_fp16_trt10.16.engine",
+    "expect_mode": "25W",
+    "expect_clocks": "on",
+    "reps": 1,
+    "first_rep": 0,
+    "idle_s": 30,
+    "warmup_s": 10,
+    "duration_s": 60,
+    "min_iters": 1000,
+    "tegrastats_ms": 100,
+    "cooldown_max_tj": null,
+    "cooldown_timeout_s": 600,
+    "tag": "overlap_n8_random",
+    "engine_record": null,
+    "label": null,
+    "out_root": "results/v2/curves/20261222-215650"
+  },
+  "worker_extra_args": [
+    "--ref",
+    "results/v2/step1/detections_ref.json",
+    "--n",
+    "8",
+    "--mode",
+    "overlap",
+    "--phases",
+    "random"
+  ],
+  "reps": [
+    "rep0.json"
+  ]
+}

@@ -1,0 +1,33 @@
+mode,phases,n,avoidable_idle_pct_worst_rep,n_gaps,gap_p50_ms,gap_max_ms,below_2_pct
+serial,sync,1,0.0,0,0.0,0.0,"series, for reference"
+serial,sync,2,3.36,900,2.226,2.556,"series, for reference"
+serial,sync,3,6.68,1800,2.218,2.695,"series, for reference"
+serial,sync,4,10.08,2700,2.222,2.893,"series, for reference"
+serial,sync,5,13.29,3600,2.207,2.619,"series, for reference"
+serial,sync,6,18.52,5013,2.209,2.651,"series, for reference"
+serial,sync,7,18.39,5005,2.188,2.632,"series, for reference"
+serial,sync,8,18.46,5024,2.202,2.933,"series, for reference"
+serial,random,1,0.0,0,0.0,0.0,"series, for reference"
+serial,random,2,3.35,900,2.224,2.486,"series, for reference"
+serial,random,3,6.61,1800,2.194,2.607,"series, for reference"
+serial,random,4,10.0,2700,2.212,3.083,"series, for reference"
+serial,random,5,13.14,3600,2.181,2.581,"series, for reference"
+serial,random,6,18.5,5017,2.206,2.826,"series, for reference"
+serial,random,7,18.43,5020,2.194,2.725,"series, for reference"
+serial,random,8,18.57,5004,2.208,2.707,"series, for reference"
+overlap,sync,1,0.0,0,0.0,0.0,True
+overlap,sync,2,0.0,900,0.001,0.002,True
+overlap,sync,3,0.0,1800,0.001,0.002,True
+overlap,sync,4,0.01,2700,0.001,0.002,True
+overlap,sync,5,0.01,3600,0.001,0.002,True
+overlap,sync,6,0.01,4500,0.001,0.002,True
+overlap,sync,7,0.35,6300,0.001,0.597,True
+overlap,sync,8,0.01,6315,0.001,0.002,True
+overlap,random,1,0.0,0,0.0,0.0,True
+overlap,random,2,0.0,900,0.001,0.002,True
+overlap,random,3,0.0,1800,0.001,0.002,True
+overlap,random,4,0.3,1090,0.001,1.141,True
+overlap,random,5,0.09,1860,0.001,1.075,True
+overlap,random,6,0.02,4500,0.001,0.422,True
+overlap,random,7,0.85,6299,0.001,0.968,True
+overlap,random,8,0.01,6311,0.001,0.002,True

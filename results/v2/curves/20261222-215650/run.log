@@ -1,0 +1,413 @@
+[v2curves 2026-12-22 21:56:50] WAITING for 25 W and jetson_clocks (sudo jetson_clocks)
+[v2curves 2026-12-22 21:56:56] jetson_clocks on; commit 915e1fd9d62a7301a398cd3f2afdfa5f79de01e0; protocol sha256 fc169f116f68ae372f1b59a66dfb52a45476d1d99dfe86a567cb9c5befc07957
+[bench] 20261222-215656_25W_jc_fp16_nstream_n1_closed: FP16 nstream, 3 reps -> results/v2/curves/20261222-215650/20261222-215656_25W_jc_fp16_nstream_n1_closed
+[bench] rep0: N=1 serial/closed p50=11.907 p99=12.177 ms stream occupied 82 % valid=True  GR3D 78 %  CPU per core (%) [1.2, 1.2, 45.5, 55.6, 0.2, 0.0]
+[bench] rep1: N=1 serial/closed p50=11.894 p99=12.185 ms stream occupied 82 % valid=True  GR3D 78 %  CPU per core (%) [1.1, 0.9, 73.1, 27.8, 0.3, 0.1]
+[bench] rep2: N=1 serial/closed p50=11.847 p99=12.128 ms stream occupied 82 % valid=True  GR3D 78 %  CPU per core (%) [1.2, 1.1, 16.2, 84.9, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-215656_25W_jc_fp16_nstream_n1_closed
+           pass  closed loop, N=1: throughput: 83.502 (-1.1 %)  [84.391 +/- 1.688 img/s (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: total: 11.894 (+0.8 %)  [11.798 +/- 0.236 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: copy: 0.750 (+3.1 %)  [0.727 +/- 0.050 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: pre: 2.437 (+1.3 %)  [2.405 +/- 0.050 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: infer: 7.321 (+0.3 %)  [7.302 +/- 0.146 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: d2h: 0.014 (-1.2 %)  [0.014 +/- 0.050 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: launch_to_sync: 9.899 (+0.5 %)  [9.851 +/- 0.197 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: post: 1.221 (+1.9 %)  [1.199 +/- 0.050 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+[v2curves 2026-12-22 22:02:53] 1/96 serial N=1 sync rep0 (expected end 01:13)
+[bench] 20261222-220253_25W_jc_fp16_nstream_serial_n1_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-220253_25W_jc_fp16_nstream_serial_n1_sync
+[bench] rep0: N=1 serial/gen served=True worst p99=12.36 ms (camera 0) stream occupied 15 % valid=True  GR3D 14 %  CPU per core (%) [1.2, 1.1, 6.8, 12.1, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-220253_25W_jc_fp16_nstream_serial_n1_sync
+[v2curves 2026-12-22 22:04:53] 2/96 serial N=1 sync rep1 (expected end 01:14)
+[bench] 20261222-220453_25W_jc_fp16_nstream_serial_n1_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-220453_25W_jc_fp16_nstream_serial_n1_sync
+[bench] rep1: N=1 serial/gen served=True worst p99=12.31 ms (camera 0) stream occupied 15 % valid=True  GR3D 14 %  CPU per core (%) [0.9, 1.7, 17.0, 1.0, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-220453_25W_jc_fp16_nstream_serial_n1_sync
+[v2curves 2026-12-22 22:06:53] 3/96 serial N=1 sync rep2 (expected end 01:14)
+[bench] 20261222-220654_25W_jc_fp16_nstream_serial_n1_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-220654_25W_jc_fp16_nstream_serial_n1_sync
+[bench] rep2: N=1 serial/gen served=True worst p99=12.34 ms (camera 0) stream occupied 15 % valid=True  GR3D 14 %  CPU per core (%) [1.2, 0.8, 2.9, 15.8, 0.2, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261222-220654_25W_jc_fp16_nstream_serial_n1_sync
+[v2curves 2026-12-22 22:08:54] 4/96 serial N=2 sync rep0 (expected end 01:14)
+[bench] 20261222-220854_25W_jc_fp16_nstream_serial_n2_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-220854_25W_jc_fp16_nstream_serial_n2_sync
+[bench] rep0: N=2 serial/gen served=True worst p99=24.47 ms (camera 1) stream occupied 29 % valid=True  GR3D 28 %  CPU per core (%) [1.4, 0.8, 17.9, 18.7, 0.3, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-220854_25W_jc_fp16_nstream_serial_n2_sync
+[v2curves 2026-12-22 22:10:54] 5/96 serial N=2 sync rep1 (expected end 01:14)
+[bench] 20261222-221055_25W_jc_fp16_nstream_serial_n2_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-221055_25W_jc_fp16_nstream_serial_n2_sync
+[bench] rep1: N=2 serial/gen served=True worst p99=24.42 ms (camera 1) stream occupied 29 % valid=True  GR3D 28 %  CPU per core (%) [1.3, 0.9, 0.8, 35.9, 0.3, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-221055_25W_jc_fp16_nstream_serial_n2_sync
+[v2curves 2026-12-22 22:12:55] 6/96 serial N=2 sync rep2 (expected end 01:14)
+[bench] 20261222-221255_25W_jc_fp16_nstream_serial_n2_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-221255_25W_jc_fp16_nstream_serial_n2_sync
+[bench] rep2: N=2 serial/gen served=True worst p99=24.49 ms (camera 1) stream occupied 30 % valid=True  GR3D 28 %  CPU per core (%) [3.5, 0.9, 2.1, 33.2, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261222-221255_25W_jc_fp16_nstream_serial_n2_sync
+[v2curves 2026-12-22 22:14:55] 7/96 serial N=3 sync rep0 (expected end 01:14)
+[bench] 20261222-221456_25W_jc_fp16_nstream_serial_n3_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-221456_25W_jc_fp16_nstream_serial_n3_sync
+[bench] rep0: N=3 serial/gen served=True worst p99=36.43 ms (camera 2) stream occupied 44 % valid=True  GR3D 41 %  CPU per core (%) [1.2, 1.1, 53.8, 0.9, 0.2, 0.0]
+[bench] done: results/v2/curves/20261222-215650/20261222-221456_25W_jc_fp16_nstream_serial_n3_sync
+[v2curves 2026-12-22 22:16:56] 8/96 serial N=3 sync rep1 (expected end 01:14)
+[bench] 20261222-221656_25W_jc_fp16_nstream_serial_n3_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-221656_25W_jc_fp16_nstream_serial_n3_sync
+[bench] rep1: N=3 serial/gen served=True worst p99=36.51 ms (camera 2) stream occupied 44 % valid=True  GR3D 42 %  CPU per core (%) [1.0, 6.4, 45.7, 3.8, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-221656_25W_jc_fp16_nstream_serial_n3_sync
+[v2curves 2026-12-22 22:18:56] 9/96 serial N=3 sync rep2 (expected end 01:14)
+[bench] 20261222-221857_25W_jc_fp16_nstream_serial_n3_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-221857_25W_jc_fp16_nstream_serial_n3_sync
+[bench] rep2: N=3 serial/gen served=True worst p99=36.59 ms (camera 2) stream occupied 44 % valid=True  GR3D 41 %  CPU per core (%) [8.5, 1.0, 1.2, 47.0, 0.2, 0.0]
+[bench] done: results/v2/curves/20261222-215650/20261222-221857_25W_jc_fp16_nstream_serial_n3_sync
+[v2curves 2026-12-22 22:20:57] 10/96 serial N=4 sync rep0 (expected end 01:14)
+[bench] 20261222-222057_25W_jc_fp16_nstream_serial_n4_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-222057_25W_jc_fp16_nstream_serial_n4_sync
+[bench] rep0: N=4 serial/gen served=True worst p99=48.82 ms (camera 3) stream occupied 59 % valid=True  GR3D 56 %  CPU per core (%) [58.0, 0.9, 0.7, 15.4, 0.3, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-222057_25W_jc_fp16_nstream_serial_n4_sync
+[v2curves 2026-12-22 22:22:58] 11/96 serial N=4 sync rep1 (expected end 01:14)
+[bench] 20261222-222258_25W_jc_fp16_nstream_serial_n4_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-222258_25W_jc_fp16_nstream_serial_n4_sync
+[bench] rep1: N=4 serial/gen served=True worst p99=48.65 ms (camera 3) stream occupied 59 % valid=True  GR3D 56 %  CPU per core (%) [5.2, 0.9, 4.1, 65.1, 0.2, 1.7]
+[bench] done: results/v2/curves/20261222-215650/20261222-222258_25W_jc_fp16_nstream_serial_n4_sync
+[v2curves 2026-12-22 22:24:58] 12/96 serial N=4 sync rep2 (expected end 01:14)
+[bench] 20261222-222459_25W_jc_fp16_nstream_serial_n4_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-222459_25W_jc_fp16_nstream_serial_n4_sync
+[bench] rep2: N=4 serial/gen served=True worst p99=48.55 ms (camera 3) stream occupied 59 % valid=True  GR3D 56 %  CPU per core (%) [1.1, 1.0, 1.0, 71.8, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-222459_25W_jc_fp16_nstream_serial_n4_sync
+[v2curves 2026-12-22 22:26:59] 13/96 serial N=5 sync rep0 (expected end 01:14)
+[bench] 20261222-222659_25W_jc_fp16_nstream_serial_n5_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-222659_25W_jc_fp16_nstream_serial_n5_sync
+[bench] rep0: N=5 serial/gen served=True worst p99=60.58 ms (camera 4) stream occupied 74 % valid=True  GR3D 70 %  CPU per core (%) [1.0, 1.1, 42.1, 48.5, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261222-222659_25W_jc_fp16_nstream_serial_n5_sync
+[v2curves 2026-12-22 22:29:00] 14/96 serial N=5 sync rep1 (expected end 01:15)
+[bench] 20261222-222900_25W_jc_fp16_nstream_serial_n5_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-222900_25W_jc_fp16_nstream_serial_n5_sync
+[bench] rep1: N=5 serial/gen served=True worst p99=60.67 ms (camera 4) stream occupied 74 % valid=True  GR3D 70 %  CPU per core (%) [1.3, 0.9, 89.9, 1.1, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-222900_25W_jc_fp16_nstream_serial_n5_sync
+[v2curves 2026-12-22 22:31:00] 15/96 serial N=5 sync rep2 (expected end 01:15)
+[bench] 20261222-223101_25W_jc_fp16_nstream_serial_n5_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-223101_25W_jc_fp16_nstream_serial_n5_sync
+[bench] rep2: N=5 serial/gen served=True worst p99=60.66 ms (camera 4) stream occupied 74 % valid=True  GR3D 70 %  CPU per core (%) [1.0, 1.0, 85.6, 5.2, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-223101_25W_jc_fp16_nstream_serial_n5_sync
+[v2curves 2026-12-22 22:33:01] 16/96 serial N=6 sync rep0 (expected end 01:15)
+[bench] 20261222-223301_25W_jc_fp16_nstream_serial_n6_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-223301_25W_jc_fp16_nstream_serial_n6_sync
+[bench] rep0: N=6 serial/gen served=False worst p99=infinite, 379 frames unprocessed (camera 5) stream occupied 82 % valid=True  GR3D 78 %  CPU per core (%) [1.3, 0.9, 50.9, 50.2, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-223301_25W_jc_fp16_nstream_serial_n6_sync
+[v2curves 2026-12-22 22:35:02] 17/96 serial N=6 sync rep1 (expected end 01:15)
+[bench] 20261222-223502_25W_jc_fp16_nstream_serial_n6_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-223502_25W_jc_fp16_nstream_serial_n6_sync
+[bench] rep1: N=6 serial/gen served=False worst p99=infinite, 378 frames unprocessed (camera 5) stream occupied 82 % valid=True  GR3D 78 %  CPU per core (%) [0.9, 1.1, 100.0, 1.2, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-223502_25W_jc_fp16_nstream_serial_n6_sync
+[v2curves 2026-12-22 22:37:03] 18/96 serial N=6 sync rep2 (expected end 01:15)
+[bench] 20261222-223703_25W_jc_fp16_nstream_serial_n6_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-223703_25W_jc_fp16_nstream_serial_n6_sync
+[bench] rep2: N=6 serial/gen served=False worst p99=infinite, 370 frames unprocessed (camera 5) stream occupied 81 % valid=True  GR3D 78 %  CPU per core (%) [1.1, 1.1, 1.1, 100.0, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-223703_25W_jc_fp16_nstream_serial_n6_sync
+[v2curves 2026-12-22 22:39:04] 19/96 serial N=7 sync rep0 (expected end 01:15)
+[bench] 20261222-223904_25W_jc_fp16_nstream_serial_n7_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-223904_25W_jc_fp16_nstream_serial_n7_sync
+[bench] rep0: N=7 serial/gen served=False worst p99=infinite, 1429 frames unprocessed (camera 6) stream occupied 82 % valid=True  GR3D 78 %  CPU per core (%) [1.2, 1.1, 100.0, 1.0, 0.2, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261222-223904_25W_jc_fp16_nstream_serial_n7_sync
+[v2curves 2026-12-22 22:41:04] 20/96 serial N=7 sync rep1 (expected end 01:15)
+[bench] 20261222-224105_25W_jc_fp16_nstream_serial_n7_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-224105_25W_jc_fp16_nstream_serial_n7_sync
+[bench] rep1: N=7 serial/gen served=False worst p99=infinite, 1429 frames unprocessed (camera 6) stream occupied 82 % valid=True  GR3D 78 %  CPU per core (%) [1.3, 0.9, 5.8, 95.0, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261222-224105_25W_jc_fp16_nstream_serial_n7_sync
+[v2curves 2026-12-22 22:43:05] 21/96 serial N=7 sync rep2 (expected end 01:15)
+[bench] 20261222-224305_25W_jc_fp16_nstream_serial_n7_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-224305_25W_jc_fp16_nstream_serial_n7_sync
+[bench] rep2: N=7 serial/gen served=False worst p99=infinite, 1436 frames unprocessed (camera 6) stream occupied 82 % valid=True  GR3D 78 %  CPU per core (%) [1.2, 11.6, 9.7, 80.7, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261222-224305_25W_jc_fp16_nstream_serial_n7_sync
+[v2curves 2026-12-22 22:45:06] 22/96 serial N=8 sync rep0 (expected end 01:15)
+[bench] 20261222-224506_25W_jc_fp16_nstream_serial_n8_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-224506_25W_jc_fp16_nstream_serial_n8_sync
+[bench] rep0: N=8 serial/gen served=False worst p99=infinite, 2476 frames unprocessed (camera 7) stream occupied 82 % valid=True  GR3D 78 %  CPU per core (%) [1.3, 1.0, 11.0, 90.1, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-224506_25W_jc_fp16_nstream_serial_n8_sync
+[v2curves 2026-12-22 22:47:07] 23/96 serial N=8 sync rep1 (expected end 01:15)
+[bench] 20261222-224707_25W_jc_fp16_nstream_serial_n8_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-224707_25W_jc_fp16_nstream_serial_n8_sync
+[bench] rep1: N=8 serial/gen served=False worst p99=infinite, 2475 frames unprocessed (camera 7) stream occupied 82 % valid=True  GR3D 78 %  CPU per core (%) [1.4, 1.0, 0.8, 100.0, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-224707_25W_jc_fp16_nstream_serial_n8_sync
+[v2curves 2026-12-22 22:49:08] 24/96 serial N=8 sync rep2 (expected end 01:15)
+[bench] 20261222-224908_25W_jc_fp16_nstream_serial_n8_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-224908_25W_jc_fp16_nstream_serial_n8_sync
+[bench] rep2: N=8 serial/gen served=False worst p99=infinite, 2457 frames unprocessed (camera 7) stream occupied 82 % valid=True  GR3D 78 %  CPU per core (%) [1.2, 1.0, 1.2, 100.0, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-224908_25W_jc_fp16_nstream_serial_n8_sync
+[v2curves 2026-12-22 22:51:09] 25/96 serial N=1 random rep0 (expected end 01:15)
+[bench] 20261222-225109_25W_jc_fp16_nstream_serial_n1_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-225109_25W_jc_fp16_nstream_serial_n1_random
+[bench] rep0: N=1 serial/gen served=True worst p99=12.39 ms (camera 0) stream occupied 15 % valid=True  GR3D 14 %  CPU per core (%) [11.4, 4.2, 2.4, 2.8, 0.2, 0.0]
+[bench] done: results/v2/curves/20261222-215650/20261222-225109_25W_jc_fp16_nstream_serial_n1_random
+[v2curves 2026-12-22 22:53:09] 26/96 serial N=1 random rep1 (expected end 01:15)
+[bench] 20261222-225309_25W_jc_fp16_nstream_serial_n1_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-225309_25W_jc_fp16_nstream_serial_n1_random
+[bench] rep1: N=1 serial/gen served=True worst p99=12.34 ms (camera 0) stream occupied 15 % valid=True  GR3D 14 %  CPU per core (%) [1.2, 1.3, 5.5, 12.9, 0.3, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-225309_25W_jc_fp16_nstream_serial_n1_random
+[v2curves 2026-12-22 22:55:10] 27/96 serial N=1 random rep2 (expected end 01:15)
+[bench] 20261222-225510_25W_jc_fp16_nstream_serial_n1_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-225510_25W_jc_fp16_nstream_serial_n1_random
+[bench] rep2: N=1 serial/gen served=True worst p99=12.36 ms (camera 0) stream occupied 15 % valid=True  GR3D 14 %  CPU per core (%) [2.4, 0.9, 12.4, 5.4, 0.2, 0.0]
+[bench] done: results/v2/curves/20261222-215650/20261222-225510_25W_jc_fp16_nstream_serial_n1_random
+[v2curves 2026-12-22 22:57:10] 28/96 serial N=2 random rep0 (expected end 01:15)
+[bench] 20261222-225711_25W_jc_fp16_nstream_serial_n2_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-225711_25W_jc_fp16_nstream_serial_n2_random
+[bench] rep0: N=2 serial/gen served=True worst p99=18.69 ms (camera 0) stream occupied 29 % valid=True  GR3D 28 %  CPU per core (%) [1.0, 0.8, 1.0, 36.2, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-225711_25W_jc_fp16_nstream_serial_n2_random
+[v2curves 2026-12-22 22:59:11] 29/96 serial N=2 random rep1 (expected end 01:15)
+[bench] 20261222-225911_25W_jc_fp16_nstream_serial_n2_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-225911_25W_jc_fp16_nstream_serial_n2_random
+[bench] rep1: N=2 serial/gen served=True worst p99=12.36 ms (camera 1) stream occupied 30 % valid=True  GR3D 28 %  CPU per core (%) [4.3, 3.0, 16.4, 15.0, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-225911_25W_jc_fp16_nstream_serial_n2_random
+[v2curves 2026-12-22 23:01:11] 30/96 serial N=2 random rep2 (expected end 01:15)
+[bench] 20261222-230112_25W_jc_fp16_nstream_serial_n2_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-230112_25W_jc_fp16_nstream_serial_n2_random
+[bench] rep2: N=2 serial/gen served=True worst p99=23.93 ms (camera 0) stream occupied 30 % valid=True  GR3D 28 %  CPU per core (%) [1.1, 1.4, 5.9, 31.2, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-230112_25W_jc_fp16_nstream_serial_n2_random
+[v2curves 2026-12-22 23:03:12] 31/96 serial N=3 random rep0 (expected end 01:15)
+[bench] 20261222-230312_25W_jc_fp16_nstream_serial_n3_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-230312_25W_jc_fp16_nstream_serial_n3_random
+[bench] rep0: N=3 serial/gen served=True worst p99=18.72 ms (camera 0) stream occupied 44 % valid=True  GR3D 42 %  CPU per core (%) [9.5, 1.0, 14.1, 32.5, 0.2, 1.3]
+[bench] done: results/v2/curves/20261222-215650/20261222-230312_25W_jc_fp16_nstream_serial_n3_random
+[v2curves 2026-12-22 23:05:13] 32/96 serial N=3 random rep1 (expected end 01:15)
+[bench] 20261222-230513_25W_jc_fp16_nstream_serial_n3_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-230513_25W_jc_fp16_nstream_serial_n3_random
+[bench] rep1: N=3 serial/gen served=True worst p99=18.80 ms (camera 1) stream occupied 44 % valid=True  GR3D 42 %  CPU per core (%) [2.3, 35.5, 0.9, 18.2, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-230513_25W_jc_fp16_nstream_serial_n3_random
+[v2curves 2026-12-22 23:07:13] 33/96 serial N=3 random rep2 (expected end 01:15)
+[bench] 20261222-230714_25W_jc_fp16_nstream_serial_n3_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-230714_25W_jc_fp16_nstream_serial_n3_random
+[bench] rep2: N=3 serial/gen served=True worst p99=29.12 ms (camera 2) stream occupied 44 % valid=True  GR3D 42 %  CPU per core (%) [0.9, 1.0, 16.4, 38.8, 0.2, 0.9]
+[bench] done: results/v2/curves/20261222-215650/20261222-230714_25W_jc_fp16_nstream_serial_n3_random
+[v2curves 2026-12-22 23:09:14] 34/96 serial N=4 random rep0 (expected end 01:15)
+[bench] 20261222-230914_25W_jc_fp16_nstream_serial_n4_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-230914_25W_jc_fp16_nstream_serial_n4_random
+[bench] rep0: N=4 serial/gen served=True worst p99=18.67 ms (camera 0) stream occupied 59 % valid=True  GR3D 56 %  CPU per core (%) [14.2, 0.9, 0.8, 58.8, 0.3, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-230914_25W_jc_fp16_nstream_serial_n4_random
+[v2curves 2026-12-22 23:11:15] 35/96 serial N=4 random rep1 (expected end 01:15)
+[bench] 20261222-231115_25W_jc_fp16_nstream_serial_n4_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-231115_25W_jc_fp16_nstream_serial_n4_random
+[bench] rep1: N=4 serial/gen served=True worst p99=18.84 ms (camera 1) stream occupied 59 % valid=True  GR3D 56 %  CPU per core (%) [4.2, 0.9, 11.9, 57.7, 0.2, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261222-231115_25W_jc_fp16_nstream_serial_n4_random
+[v2curves 2026-12-22 23:13:15] 36/96 serial N=4 random rep2 (expected end 01:15)
+[bench] 20261222-231316_25W_jc_fp16_nstream_serial_n4_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-231316_25W_jc_fp16_nstream_serial_n4_random
+[bench] rep2: N=4 serial/gen served=True worst p99=39.50 ms (camera 3) stream occupied 59 % valid=True  GR3D 56 %  CPU per core (%) [1.2, 0.8, 71.9, 0.8, 0.3, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-231316_25W_jc_fp16_nstream_serial_n4_random
+[v2curves 2026-12-22 23:15:16] 37/96 serial N=5 random rep0 (expected end 01:15)
+[bench] 20261222-231516_25W_jc_fp16_nstream_serial_n5_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-231516_25W_jc_fp16_nstream_serial_n5_random
+[bench] rep0: N=5 serial/gen served=True worst p99=21.39 ms (camera 0) stream occupied 73 % valid=True  GR3D 70 %  CPU per core (%) [1.2, 42.3, 48.6, 1.1, 0.3, 1.9]
+[bench] done: results/v2/curves/20261222-215650/20261222-231516_25W_jc_fp16_nstream_serial_n5_random
+[v2curves 2026-12-22 23:17:17] 38/96 serial N=5 random rep1 (expected end 01:15)
+[bench] 20261222-231717_25W_jc_fp16_nstream_serial_n5_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-231717_25W_jc_fp16_nstream_serial_n5_random
+[bench] rep1: N=5 serial/gen served=True worst p99=18.78 ms (camera 1) stream occupied 73 % valid=True  GR3D 70 %  CPU per core (%) [1.1, 0.8, 23.6, 67.1, 0.3, 0.3]
+[bench] done: results/v2/curves/20261222-215650/20261222-231717_25W_jc_fp16_nstream_serial_n5_random
+[v2curves 2026-12-22 23:19:18] 39/96 serial N=5 random rep2 (expected end 01:15)
+[bench] 20261222-231919_25W_jc_fp16_nstream_serial_n5_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-231919_25W_jc_fp16_nstream_serial_n5_random
+[bench] rep2: N=5 serial/gen served=True worst p99=43.76 ms (camera 3) stream occupied 73 % valid=True  GR3D 70 %  CPU per core (%) [1.2, 72.2, 0.9, 18.0, 0.3, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-231919_25W_jc_fp16_nstream_serial_n5_random
+[v2curves 2026-12-22 23:21:19] 40/96 serial N=6 random rep0 (expected end 01:15)
+[bench] 20261222-232120_25W_jc_fp16_nstream_serial_n6_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-232120_25W_jc_fp16_nstream_serial_n6_random
+[bench] rep0: N=6 serial/gen served=False worst p99=infinite, 380 frames unprocessed (camera 1) stream occupied 82 % valid=True  GR3D 78 %  CPU per core (%) [1.1, 0.8, 34.6, 66.1, 0.4, 0.3]
+[bench] done: results/v2/curves/20261222-215650/20261222-232120_25W_jc_fp16_nstream_serial_n6_random
+[v2curves 2026-12-22 23:23:21] 41/96 serial N=6 random rep1 (expected end 01:15)
+[bench] 20261222-232321_25W_jc_fp16_nstream_serial_n6_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-232321_25W_jc_fp16_nstream_serial_n6_random
+[bench] rep1: N=6 serial/gen served=False worst p99=infinite, 368 frames unprocessed (camera 2) stream occupied 82 % valid=True  GR3D 78 %  CPU per core (%) [1.3, 0.8, 0.8, 100.0, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261222-232321_25W_jc_fp16_nstream_serial_n6_random
+[v2curves 2026-12-22 23:25:21] 42/96 serial N=6 random rep2 (expected end 01:15)
+[bench] 20261222-232522_25W_jc_fp16_nstream_serial_n6_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-232522_25W_jc_fp16_nstream_serial_n6_random
+[bench] rep2: N=6 serial/gen served=False worst p99=infinite, 366 frames unprocessed (camera 5) stream occupied 81 % valid=True  GR3D 78 %  CPU per core (%) [1.3, 0.7, 1.2, 100.0, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261222-232522_25W_jc_fp16_nstream_serial_n6_random
+[v2curves 2026-12-22 23:27:22] 43/96 serial N=7 random rep0 (expected end 01:15)
+[bench] 20261222-232723_25W_jc_fp16_nstream_serial_n7_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-232723_25W_jc_fp16_nstream_serial_n7_random
+[bench] rep0: N=7 serial/gen served=False worst p99=infinite, 1411 frames unprocessed (camera 6) stream occupied 82 % valid=True  GR3D 78 %  CPU per core (%) [1.0, 0.9, 69.4, 31.7, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261222-232723_25W_jc_fp16_nstream_serial_n7_random
+[v2curves 2026-12-22 23:29:24] 44/96 serial N=7 random rep1 (expected end 01:15)
+[bench] 20261222-232924_25W_jc_fp16_nstream_serial_n7_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-232924_25W_jc_fp16_nstream_serial_n7_random
+[bench] rep1: N=7 serial/gen served=False worst p99=infinite, 1423 frames unprocessed (camera 2) stream occupied 82 % valid=True  GR3D 78 %  CPU per core (%) [0.9, 0.9, 100.0, 1.1, 0.2, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261222-232924_25W_jc_fp16_nstream_serial_n7_random
+[v2curves 2026-12-22 23:31:25] 45/96 serial N=7 random rep2 (expected end 01:15)
+[bench] 20261222-233125_25W_jc_fp16_nstream_serial_n7_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-233125_25W_jc_fp16_nstream_serial_n7_random
+[bench] rep2: N=7 serial/gen served=False worst p99=infinite, 1424 frames unprocessed (camera 4) stream occupied 82 % valid=True  GR3D 78 %  CPU per core (%) [1.1, 1.6, 78.4, 22.2, 0.4, 0.3]
+[bench] done: results/v2/curves/20261222-215650/20261222-233125_25W_jc_fp16_nstream_serial_n7_random
+[v2curves 2026-12-22 23:33:26] 46/96 serial N=8 random rep0 (expected end 01:15)
+[bench] 20261222-233326_25W_jc_fp16_nstream_serial_n8_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-233326_25W_jc_fp16_nstream_serial_n8_random
+[bench] rep0: N=8 serial/gen served=False worst p99=infinite, 2489 frames unprocessed (camera 0) stream occupied 82 % valid=True  GR3D 78 %  CPU per core (%) [1.3, 14.0, 8.8, 78.7, 0.3, 0.3]
+[bench] done: results/v2/curves/20261222-215650/20261222-233326_25W_jc_fp16_nstream_serial_n8_random
+[v2curves 2026-12-22 23:35:27] 47/96 serial N=8 random rep1 (expected end 01:15)
+[bench] 20261222-233527_25W_jc_fp16_nstream_serial_n8_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-233527_25W_jc_fp16_nstream_serial_n8_random
+[bench] rep1: N=8 serial/gen served=False worst p99=infinite, 2471 frames unprocessed (camera 7) stream occupied 82 % valid=True  GR3D 78 %  CPU per core (%) [0.9, 25.4, 15.7, 60.9, 0.2, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261222-233527_25W_jc_fp16_nstream_serial_n8_random
+[v2curves 2026-12-22 23:37:28] 48/96 serial N=8 random rep2 (expected end 01:15)
+[bench] 20261222-233728_25W_jc_fp16_nstream_serial_n8_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-233728_25W_jc_fp16_nstream_serial_n8_random
+[bench] rep2: N=8 serial/gen served=False worst p99=infinite, 2479 frames unprocessed (camera 7) stream occupied 81 % valid=True  GR3D 78 %  CPU per core (%) [1.0, 0.8, 91.7, 9.2, 0.2, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261222-233728_25W_jc_fp16_nstream_serial_n8_random
+[v2curves 2026-12-22 23:39:29] 49/96 overlap N=1 sync rep0 (expected end 01:15)
+[bench] 20261222-233930_25W_jc_fp16_nstream_overlap_n1_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-233930_25W_jc_fp16_nstream_overlap_n1_sync
+[bench] rep0: N=1 overlap/gen served=True worst p99=12.35 ms (camera 0) stream occupied 15 % valid=True  GR3D 14 %  CPU per core (%) [4.5, 4.5, 4.6, 7.8, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261222-233930_25W_jc_fp16_nstream_overlap_n1_sync
+[v2curves 2026-12-22 23:41:30] 50/96 overlap N=1 sync rep1 (expected end 01:15)
+[bench] 20261222-234130_25W_jc_fp16_nstream_overlap_n1_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-234130_25W_jc_fp16_nstream_overlap_n1_sync
+[bench] rep1: N=1 overlap/gen served=True worst p99=12.34 ms (camera 0) stream occupied 15 % valid=True  GR3D 14 %  CPU per core (%) [5.3, 3.0, 7.0, 5.0, 0.3, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-234130_25W_jc_fp16_nstream_overlap_n1_sync
+[v2curves 2026-12-22 23:43:31] 51/96 overlap N=1 sync rep2 (expected end 01:15)
+[bench] 20261222-234331_25W_jc_fp16_nstream_overlap_n1_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-234331_25W_jc_fp16_nstream_overlap_n1_sync
+[bench] rep2: N=1 overlap/gen served=True worst p99=12.37 ms (camera 0) stream occupied 15 % valid=True  GR3D 14 %  CPU per core (%) [2.2, 4.8, 7.2, 7.1, 0.4, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261222-234331_25W_jc_fp16_nstream_overlap_n1_sync
+[v2curves 2026-12-22 23:45:31] 52/96 overlap N=2 sync rep0 (expected end 01:15)
+[bench] 20261222-234532_25W_jc_fp16_nstream_overlap_n2_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-234532_25W_jc_fp16_nstream_overlap_n2_sync
+[bench] rep0: N=2 overlap/gen served=True worst p99=21.74 ms (camera 1) stream occupied 29 % valid=True  GR3D 28 %  CPU per core (%) [7.9, 6.4, 7.7, 18.7, 0.3, 0.3]
+[bench] done: results/v2/curves/20261222-215650/20261222-234532_25W_jc_fp16_nstream_overlap_n2_sync
+[v2curves 2026-12-22 23:47:32] 53/96 overlap N=2 sync rep1 (expected end 01:15)
+[bench] 20261222-234732_25W_jc_fp16_nstream_overlap_n2_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-234732_25W_jc_fp16_nstream_overlap_n2_sync
+[bench] rep1: N=2 overlap/gen served=True worst p99=21.69 ms (camera 1) stream occupied 29 % valid=True  GR3D 28 %  CPU per core (%) [5.6, 9.1, 12.6, 12.7, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261222-234732_25W_jc_fp16_nstream_overlap_n2_sync
+[v2curves 2026-12-22 23:49:33] 54/96 overlap N=2 sync rep2 (expected end 01:15)
+[bench] 20261222-234933_25W_jc_fp16_nstream_overlap_n2_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-234933_25W_jc_fp16_nstream_overlap_n2_sync
+[bench] rep2: N=2 overlap/gen served=True worst p99=21.75 ms (camera 1) stream occupied 29 % valid=True  GR3D 28 %  CPU per core (%) [16.6, 5.6, 6.1, 12.1, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-234933_25W_jc_fp16_nstream_overlap_n2_sync
+[v2curves 2026-12-22 23:51:33] 55/96 overlap N=3 sync rep0 (expected end 01:15)
+[bench] 20261222-235133_25W_jc_fp16_nstream_overlap_n3_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-235133_25W_jc_fp16_nstream_overlap_n3_sync
+[bench] rep0: N=3 overlap/gen served=True worst p99=31.30 ms (camera 2) stream occupied 43 % valid=True  GR3D 42 %  CPU per core (%) [18.3, 7.2, 12.0, 23.4, 0.3, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261222-235133_25W_jc_fp16_nstream_overlap_n3_sync
+[v2curves 2026-12-22 23:53:34] 56/96 overlap N=3 sync rep1 (expected end 01:15)
+[bench] 20261222-235334_25W_jc_fp16_nstream_overlap_n3_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-235334_25W_jc_fp16_nstream_overlap_n3_sync
+[bench] rep1: N=3 overlap/gen served=True worst p99=31.23 ms (camera 2) stream occupied 43 % valid=True  GR3D 42 %  CPU per core (%) [8.9, 17.4, 15.8, 18.3, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261222-235334_25W_jc_fp16_nstream_overlap_n3_sync
+[v2curves 2026-12-22 23:55:34] 57/96 overlap N=3 sync rep2 (expected end 01:15)
+[bench] 20261222-235535_25W_jc_fp16_nstream_overlap_n3_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-235535_25W_jc_fp16_nstream_overlap_n3_sync
+[bench] rep2: N=3 overlap/gen served=True worst p99=31.31 ms (camera 2) stream occupied 43 % valid=True  GR3D 42 %  CPU per core (%) [18.6, 11.7, 20.2, 10.1, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261222-235535_25W_jc_fp16_nstream_overlap_n3_sync
+[v2curves 2026-12-22 23:57:35] 58/96 overlap N=4 sync rep0 (expected end 01:15)
+[bench] 20261222-235735_25W_jc_fp16_nstream_overlap_n4_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-235735_25W_jc_fp16_nstream_overlap_n4_sync
+[bench] rep0: N=4 overlap/gen served=True worst p99=41.03 ms (camera 3) stream occupied 58 % valid=True  GR3D 56 %  CPU per core (%) [13.3, 23.7, 16.9, 28.2, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261222-235735_25W_jc_fp16_nstream_overlap_n4_sync
+[v2curves 2026-12-22 23:59:36] 59/96 overlap N=4 sync rep1 (expected end 01:15)
+[bench] 20261222-235936_25W_jc_fp16_nstream_overlap_n4_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261222-235936_25W_jc_fp16_nstream_overlap_n4_sync
+[bench] rep1: N=4 overlap/gen served=True worst p99=40.84 ms (camera 3) stream occupied 58 % valid=True  GR3D 56 %  CPU per core (%) [23.7, 11.2, 26.9, 19.2, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261222-235936_25W_jc_fp16_nstream_overlap_n4_sync
+[v2curves 2026-12-23 00:01:36] 60/96 overlap N=4 sync rep2 (expected end 01:15)
+[bench] 20261223-000137_25W_jc_fp16_nstream_overlap_n4_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-000137_25W_jc_fp16_nstream_overlap_n4_sync
+[bench] rep2: N=4 overlap/gen served=True worst p99=40.84 ms (camera 3) stream occupied 58 % valid=False ['generator_on_time', 'ok']  GR3D 56 %  CPU per core (%) [21.3, 25.3, 16.0, 21.0, 0.5, 0.6]  FAILED CHECKS ['nstream_run_valid']
+[bench] done: results/v2/curves/20261222-215650/20261223-000137_25W_jc_fp16_nstream_overlap_n4_sync
+[v2curves 2026-12-23 00:03:37] overlap_n4_sync rep2: invalid or failed, one retry
+[bench] 20261223-000338_25W_jc_fp16_nstream_overlap_n4_sync_retry: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-000338_25W_jc_fp16_nstream_overlap_n4_sync_retry
+[bench] rep2: N=4 overlap/gen served=True worst p99=40.98 ms (camera 3) stream occupied 58 % valid=True  GR3D 56 %  CPU per core (%) [10.1, 13.3, 40.0, 19.9, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261223-000338_25W_jc_fp16_nstream_overlap_n4_sync_retry
+[v2curves 2026-12-23 00:05:38] 61/96 overlap N=5 sync rep0 (expected end 01:18)
+[bench] 20261223-000538_25W_jc_fp16_nstream_overlap_n5_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-000538_25W_jc_fp16_nstream_overlap_n5_sync
+[bench] rep0: N=5 overlap/gen served=True worst p99=50.16 ms (camera 4) stream occupied 72 % valid=True  GR3D 69 %  CPU per core (%) [40.0, 17.9, 16.3, 26.9, 0.3, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261223-000538_25W_jc_fp16_nstream_overlap_n5_sync
+[v2curves 2026-12-23 00:07:39] 62/96 overlap N=5 sync rep1 (expected end 01:18)
+[bench] 20261223-000739_25W_jc_fp16_nstream_overlap_n5_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-000739_25W_jc_fp16_nstream_overlap_n5_sync
+[bench] rep1: N=5 overlap/gen served=True worst p99=50.50 ms (camera 4) stream occupied 72 % valid=True  GR3D 70 %  CPU per core (%) [14.6, 33.6, 10.4, 43.8, 0.4, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261223-000739_25W_jc_fp16_nstream_overlap_n5_sync
+[v2curves 2026-12-23 00:09:40] 63/96 overlap N=5 sync rep2 (expected end 01:18)
+[bench] 20261223-000940_25W_jc_fp16_nstream_overlap_n5_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-000940_25W_jc_fp16_nstream_overlap_n5_sync
+[bench] rep2: N=5 overlap/gen served=True worst p99=50.31 ms (camera 4) stream occupied 72 % valid=True  GR3D 70 %  CPU per core (%) [36.4, 14.3, 16.9, 36.8, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261223-000940_25W_jc_fp16_nstream_overlap_n5_sync
+[v2curves 2026-12-23 00:11:41] 64/96 overlap N=6 sync rep0 (expected end 01:18)
+[bench] 20261223-001141_25W_jc_fp16_nstream_overlap_n6_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-001141_25W_jc_fp16_nstream_overlap_n6_sync
+[bench] rep0: N=6 overlap/gen served=True worst p99=59.73 ms (camera 5) stream occupied 86 % valid=True  GR3D 84 %  CPU per core (%) [23.3, 23.0, 16.6, 59.5, 0.3, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261223-001141_25W_jc_fp16_nstream_overlap_n6_sync
+[v2curves 2026-12-23 00:13:42] 65/96 overlap N=6 sync rep1 (expected end 01:18)
+[bench] 20261223-001342_25W_jc_fp16_nstream_overlap_n6_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-001342_25W_jc_fp16_nstream_overlap_n6_sync
+[bench] rep1: N=6 overlap/gen served=True worst p99=59.73 ms (camera 5) stream occupied 86 % valid=True  GR3D 83 %  CPU per core (%) [12.8, 38.2, 41.3, 28.5, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261223-001342_25W_jc_fp16_nstream_overlap_n6_sync
+[v2curves 2026-12-23 00:15:43] 66/96 overlap N=6 sync rep2 (expected end 01:18)
+[bench] 20261223-001543_25W_jc_fp16_nstream_overlap_n6_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-001543_25W_jc_fp16_nstream_overlap_n6_sync
+[bench] rep2: N=6 overlap/gen served=True worst p99=59.74 ms (camera 5) stream occupied 86 % valid=True  GR3D 84 %  CPU per core (%) [13.9, 17.7, 55.7, 35.2, 0.3, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261223-001543_25W_jc_fp16_nstream_overlap_n6_sync
+[v2curves 2026-12-23 00:17:44] 67/96 overlap N=7 sync rep0 (expected end 01:18)
+[bench] 20261223-001744_25W_jc_fp16_nstream_overlap_n7_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-001744_25W_jc_fp16_nstream_overlap_n7_sync
+[bench] rep0: N=7 overlap/gen served=True worst p99=69.36 ms (camera 6) stream occupied 100 % valid=True  GR3D 97 %  CPU per core (%) [26.6, 26.8, 39.9, 49.8, 0.3, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261223-001744_25W_jc_fp16_nstream_overlap_n7_sync
+[v2curves 2026-12-23 00:19:45] 68/96 overlap N=7 sync rep1 (expected end 01:18)
+[bench] 20261223-001945_25W_jc_fp16_nstream_overlap_n7_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-001945_25W_jc_fp16_nstream_overlap_n7_sync
+[bench] rep1: N=7 overlap/gen served=True worst p99=69.32 ms (camera 6) stream occupied 100 % valid=True  GR3D 97 %  CPU per core (%) [25.7, 26.8, 28.5, 61.4, 0.3, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261223-001945_25W_jc_fp16_nstream_overlap_n7_sync
+[v2curves 2026-12-23 00:21:46] 69/96 overlap N=7 sync rep2 (expected end 01:18)
+[bench] 20261223-002146_25W_jc_fp16_nstream_overlap_n7_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-002146_25W_jc_fp16_nstream_overlap_n7_sync
+[bench] rep2: N=7 overlap/gen served=True worst p99=69.26 ms (camera 6) stream occupied 100 % valid=True  GR3D 97 %  CPU per core (%) [30.5, 24.9, 47.3, 40.3, 0.3, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261223-002146_25W_jc_fp16_nstream_overlap_n7_sync
+[v2curves 2026-12-23 00:23:47] 70/96 overlap N=8 sync rep0 (expected end 01:18)
+[bench] 20261223-002347_25W_jc_fp16_nstream_overlap_n8_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-002347_25W_jc_fp16_nstream_overlap_n8_sync
+[bench] rep0: N=8 overlap/gen served=False worst p99=infinite, 949 frames unprocessed (camera 7) stream occupied 100 % valid=False ['generator_on_time', 'ok']  GR3D 98 %  CPU per core (%) [8.7, 63.0, 23.7, 49.7, 0.6, 0.2]  FAILED CHECKS ['nstream_run_valid']
+[bench] done: results/v2/curves/20261222-215650/20261223-002347_25W_jc_fp16_nstream_overlap_n8_sync
+[v2curves 2026-12-23 00:25:48] overlap_n8_sync rep0: invalid or failed, one retry
+[bench] 20261223-002548_25W_jc_fp16_nstream_overlap_n8_sync_retry: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-002548_25W_jc_fp16_nstream_overlap_n8_sync_retry
+[bench] rep0: N=8 overlap/gen served=False worst p99=infinite, 932 frames unprocessed (camera 7) stream occupied 100 % valid=True  GR3D 98 %  CPU per core (%) [6.4, 24.0, 45.4, 69.3, 0.5, 0.3]
+[bench] done: results/v2/curves/20261222-215650/20261223-002548_25W_jc_fp16_nstream_overlap_n8_sync_retry
+[v2curves 2026-12-23 00:27:49] 71/96 overlap N=8 sync rep1 (expected end 01:21)
+[bench] 20261223-002749_25W_jc_fp16_nstream_overlap_n8_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-002749_25W_jc_fp16_nstream_overlap_n8_sync
+[bench] rep1: N=8 overlap/gen served=False worst p99=infinite, 928 frames unprocessed (camera 7) stream occupied 100 % valid=True  GR3D 98 %  CPU per core (%) [11.2, 17.4, 100.0, 17.8, 0.4, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261223-002749_25W_jc_fp16_nstream_overlap_n8_sync
+[v2curves 2026-12-23 00:29:50] 72/96 overlap N=8 sync rep2 (expected end 01:21)
+[bench] 20261223-002950_25W_jc_fp16_nstream_overlap_n8_sync: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-002950_25W_jc_fp16_nstream_overlap_n8_sync
+[bench] rep2: N=8 overlap/gen served=False worst p99=infinite, 956 frames unprocessed (camera 7) stream occupied 100 % valid=False ['generator_on_time', 'ok']  GR3D 98 %  CPU per core (%) [14.2, 9.4, 100.0, 22.9, 0.4, 0.3]  FAILED CHECKS ['nstream_run_valid']
+[bench] done: results/v2/curves/20261222-215650/20261223-002950_25W_jc_fp16_nstream_overlap_n8_sync
+[v2curves 2026-12-23 00:31:51] overlap_n8_sync rep2: invalid or failed, one retry
+[bench] 20261223-003151_25W_jc_fp16_nstream_overlap_n8_sync_retry: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-003151_25W_jc_fp16_nstream_overlap_n8_sync_retry
+[bench] rep2: N=8 overlap/gen served=False worst p99=infinite, 959 frames unprocessed (camera 7) stream occupied 100 % valid=False ['generator_on_time', 'ok']  GR3D 97 %  CPU per core (%) [17.6, 10.9, 57.6, 59.8, 0.8, 0.6]  FAILED CHECKS ['nstream_run_valid']
+[bench] done: results/v2/curves/20261222-215650/20261223-003151_25W_jc_fp16_nstream_overlap_n8_sync_retry
+[v2curves 2026-12-23 00:33:52] overlap_n8_sync rep2: failed twice, no valid result; going on
+[v2curves 2026-12-23 00:33:52] 73/96 overlap N=1 random rep0 (expected end 01:23)
+[bench] 20261223-003352_25W_jc_fp16_nstream_overlap_n1_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-003352_25W_jc_fp16_nstream_overlap_n1_random
+[bench] rep0: N=1 overlap/gen served=True worst p99=12.32 ms (camera 0) stream occupied 15 % valid=True  GR3D 14 %  CPU per core (%) [3.5, 4.6, 7.2, 5.9, 0.3, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261223-003352_25W_jc_fp16_nstream_overlap_n1_random
+[v2curves 2026-12-23 00:35:53] 74/96 overlap N=1 random rep1 (expected end 01:23)
+[bench] 20261223-003553_25W_jc_fp16_nstream_overlap_n1_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-003553_25W_jc_fp16_nstream_overlap_n1_random
+[bench] rep1: N=1 overlap/gen served=True worst p99=12.32 ms (camera 0) stream occupied 15 % valid=True  GR3D 14 %  CPU per core (%) [4.3, 1.9, 8.1, 5.9, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261223-003553_25W_jc_fp16_nstream_overlap_n1_random
+[v2curves 2026-12-23 00:37:53] 75/96 overlap N=1 random rep2 (expected end 01:23)
+[bench] 20261223-003753_25W_jc_fp16_nstream_overlap_n1_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-003753_25W_jc_fp16_nstream_overlap_n1_random
+[bench] rep2: N=1 overlap/gen served=True worst p99=12.34 ms (camera 0) stream occupied 15 % valid=True  GR3D 14 %  CPU per core (%) [5.2, 5.8, 3.6, 5.7, 0.3, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261223-003753_25W_jc_fp16_nstream_overlap_n1_random
+[v2curves 2026-12-23 00:39:54] 76/96 overlap N=2 random rep0 (expected end 01:23)
+[bench] 20261223-003954_25W_jc_fp16_nstream_overlap_n2_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-003954_25W_jc_fp16_nstream_overlap_n2_random
+[bench] rep0: N=2 overlap/gen served=True worst p99=15.89 ms (camera 0) stream occupied 29 % valid=True  GR3D 28 %  CPU per core (%) [12.0, 9.6, 6.9, 11.7, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261223-003954_25W_jc_fp16_nstream_overlap_n2_random
+[v2curves 2026-12-23 00:41:55] 77/96 overlap N=2 random rep1 (expected end 01:23)
+[bench] 20261223-004155_25W_jc_fp16_nstream_overlap_n2_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-004155_25W_jc_fp16_nstream_overlap_n2_random
+[bench] rep1: N=2 overlap/gen served=True worst p99=12.29 ms (camera 1) stream occupied 30 % valid=True  GR3D 28 %  CPU per core (%) [6.2, 6.9, 12.5, 13.9, 0.3, 0.9]
+[bench] done: results/v2/curves/20261222-215650/20261223-004155_25W_jc_fp16_nstream_overlap_n2_random
+[v2curves 2026-12-23 00:43:55] 78/96 overlap N=2 random rep2 (expected end 01:23)
+[bench] 20261223-004356_25W_jc_fp16_nstream_overlap_n2_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-004356_25W_jc_fp16_nstream_overlap_n2_random
+[bench] rep2: N=2 overlap/gen served=True worst p99=21.17 ms (camera 0) stream occupied 29 % valid=True  GR3D 28 %  CPU per core (%) [6.3, 15.8, 3.3, 15.1, 0.4, 1.8]
+[bench] done: results/v2/curves/20261222-215650/20261223-004356_25W_jc_fp16_nstream_overlap_n2_random
+[v2curves 2026-12-23 00:45:56] 79/96 overlap N=3 random rep0 (expected end 01:23)
+[bench] 20261223-004556_25W_jc_fp16_nstream_overlap_n3_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-004556_25W_jc_fp16_nstream_overlap_n3_random
+[bench] rep0: N=3 overlap/gen served=True worst p99=15.89 ms (camera 0) stream occupied 44 % valid=True  GR3D 42 %  CPU per core (%) [13.8, 11.0, 18.4, 15.4, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261223-004556_25W_jc_fp16_nstream_overlap_n3_random
+[v2curves 2026-12-23 00:47:57] 80/96 overlap N=3 random rep1 (expected end 01:23)
+[bench] 20261223-004757_25W_jc_fp16_nstream_overlap_n3_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-004757_25W_jc_fp16_nstream_overlap_n3_random
+[bench] rep1: N=3 overlap/gen served=True worst p99=16.15 ms (camera 1) stream occupied 44 % valid=True  GR3D 42 %  CPU per core (%) [12.1, 11.6, 17.1, 18.7, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261223-004757_25W_jc_fp16_nstream_overlap_n3_random
+[v2curves 2026-12-23 00:49:58] 81/96 overlap N=3 random rep2 (expected end 01:23)
+[bench] 20261223-004958_25W_jc_fp16_nstream_overlap_n3_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-004958_25W_jc_fp16_nstream_overlap_n3_random
+[bench] rep2: N=3 overlap/gen served=True worst p99=23.99 ms (camera 2) stream occupied 43 % valid=True  GR3D 42 %  CPU per core (%) [9.8, 12.7, 29.0, 9.1, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261223-004958_25W_jc_fp16_nstream_overlap_n3_random
+[v2curves 2026-12-23 00:51:58] 82/96 overlap N=4 random rep0 (expected end 01:23)
+[bench] 20261223-005158_25W_jc_fp16_nstream_overlap_n4_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-005158_25W_jc_fp16_nstream_overlap_n4_random
+[bench] rep0: N=4 overlap/gen served=True worst p99=15.91 ms (camera 0) stream occupied 59 % valid=True  GR3D 56 %  CPU per core (%) [15.0, 19.9, 20.0, 21.4, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261223-005158_25W_jc_fp16_nstream_overlap_n4_random
+[v2curves 2026-12-23 00:53:59] 83/96 overlap N=4 random rep1 (expected end 01:23)
+[bench] 20261223-005359_25W_jc_fp16_nstream_overlap_n4_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-005359_25W_jc_fp16_nstream_overlap_n4_random
+[bench] rep1: N=4 overlap/gen served=True worst p99=16.17 ms (camera 1) stream occupied 58 % valid=True  GR3D 56 %  CPU per core (%) [13.9, 15.7, 26.5, 21.5, 1.3, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261223-005359_25W_jc_fp16_nstream_overlap_n4_random
+[v2curves 2026-12-23 00:56:00] 84/96 overlap N=4 random rep2 (expected end 01:23)
+[bench] 20261223-005600_25W_jc_fp16_nstream_overlap_n4_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-005600_25W_jc_fp16_nstream_overlap_n4_random
+[bench] rep2: N=4 overlap/gen served=True worst p99=31.72 ms (camera 3) stream occupied 58 % valid=True  GR3D 56 %  CPU per core (%) [7.3, 20.5, 31.9, 21.2, 0.4, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261223-005600_25W_jc_fp16_nstream_overlap_n4_random
+[v2curves 2026-12-23 00:58:00] 85/96 overlap N=5 random rep0 (expected end 01:23)
+[bench] 20261223-005801_25W_jc_fp16_nstream_overlap_n5_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-005801_25W_jc_fp16_nstream_overlap_n5_random
+[bench] rep0: N=5 overlap/gen served=True worst p99=15.94 ms (camera 4) stream occupied 73 % valid=True  GR3D 69 %  CPU per core (%) [19.4, 18.8, 27.7, 30.5, 0.6, 0.3]
+[bench] done: results/v2/curves/20261222-215650/20261223-005801_25W_jc_fp16_nstream_overlap_n5_random
+[v2curves 2026-12-23 01:00:01] 86/96 overlap N=5 random rep1 (expected end 01:22)
+[bench] 20261223-010002_25W_jc_fp16_nstream_overlap_n5_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-010002_25W_jc_fp16_nstream_overlap_n5_random
+[bench] rep1: N=5 overlap/gen served=True worst p99=16.11 ms (camera 1) stream occupied 72 % valid=True  GR3D 70 %  CPU per core (%) [16.4, 22.7, 28.2, 28.9, 0.4, 0.4]
+[bench] done: results/v2/curves/20261222-215650/20261223-010002_25W_jc_fp16_nstream_overlap_n5_random
+[v2curves 2026-12-23 01:02:02] 87/96 overlap N=5 random rep2 (expected end 01:22)
+[bench] 20261223-010203_25W_jc_fp16_nstream_overlap_n5_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-010203_25W_jc_fp16_nstream_overlap_n5_random
+[bench] rep2: N=5 overlap/gen served=True worst p99=33.51 ms (camera 3) stream occupied 72 % valid=True  GR3D 70 %  CPU per core (%) [15.4, 9.3, 31.4, 46.4, 0.8, 0.3]
+[bench] done: results/v2/curves/20261222-215650/20261223-010203_25W_jc_fp16_nstream_overlap_n5_random
+[v2curves 2026-12-23 01:04:03] 88/96 overlap N=6 random rep0 (expected end 01:22)
+[bench] 20261223-010404_25W_jc_fp16_nstream_overlap_n6_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-010404_25W_jc_fp16_nstream_overlap_n6_random
+[bench] rep0: N=6 overlap/gen served=True worst p99=23.89 ms (camera 4) stream occupied 86 % valid=True  GR3D 83 %  CPU per core (%) [24.1, 24.9, 29.8, 39.7, 0.4, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261223-010404_25W_jc_fp16_nstream_overlap_n6_random
+[v2curves 2026-12-23 01:06:04] 89/96 overlap N=6 random rep1 (expected end 01:22)
+[bench] 20261223-010605_25W_jc_fp16_nstream_overlap_n6_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-010605_25W_jc_fp16_nstream_overlap_n6_random
+[bench] rep1: N=6 overlap/gen served=True worst p99=18.57 ms (camera 4) stream occupied 86 % valid=True  GR3D 83 %  CPU per core (%) [23.8, 31.5, 23.3, 34.2, 2.1, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261223-010605_25W_jc_fp16_nstream_overlap_n6_random
+[v2curves 2026-12-23 01:08:05] 90/96 overlap N=6 random rep2 (expected end 01:22)
+[bench] 20261223-010806_25W_jc_fp16_nstream_overlap_n6_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-010806_25W_jc_fp16_nstream_overlap_n6_random
+[bench] rep2: N=6 overlap/gen served=True worst p99=36.46 ms (camera 3) stream occupied 86 % valid=True  GR3D 83 %  CPU per core (%) [32.3, 11.9, 49.8, 28.3, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261223-010806_25W_jc_fp16_nstream_overlap_n6_random
+[v2curves 2026-12-23 01:10:06] 91/96 overlap N=7 random rep0 (expected end 01:22)
+[bench] 20261223-011007_25W_jc_fp16_nstream_overlap_n7_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-011007_25W_jc_fp16_nstream_overlap_n7_random
+[bench] rep0: N=7 overlap/gen served=True worst p99=30.67 ms (camera 0) stream occupied 100 % valid=True  GR3D 97 %  CPU per core (%) [28.6, 29.3, 32.2, 50.4, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261223-011007_25W_jc_fp16_nstream_overlap_n7_random
+[v2curves 2026-12-23 01:12:08] 92/96 overlap N=7 random rep1 (expected end 01:22)
+[bench] 20261223-011208_25W_jc_fp16_nstream_overlap_n7_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-011208_25W_jc_fp16_nstream_overlap_n7_random
+[bench] rep1: N=7 overlap/gen served=True worst p99=23.47 ms (camera 1) stream occupied 99 % valid=True  GR3D 96 %  CPU per core (%) [20.4, 22.5, 38.8, 58.7, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261223-011208_25W_jc_fp16_nstream_overlap_n7_random
+[v2curves 2026-12-23 01:14:09] 93/96 overlap N=7 random rep2 (expected end 01:22)
+[bench] 20261223-011409_25W_jc_fp16_nstream_overlap_n7_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-011409_25W_jc_fp16_nstream_overlap_n7_random
+[bench] rep2: N=7 overlap/gen served=True worst p99=41.32 ms (camera 3) stream occupied 99 % valid=True  GR3D 97 %  CPU per core (%) [34.2, 33.9, 30.4, 42.9, 0.3, 0.3]
+[bench] done: results/v2/curves/20261222-215650/20261223-011409_25W_jc_fp16_nstream_overlap_n7_random
+[v2curves 2026-12-23 01:16:10] 94/96 overlap N=8 random rep0 (expected end 01:22)
+[bench] 20261223-011610_25W_jc_fp16_nstream_overlap_n8_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-011610_25W_jc_fp16_nstream_overlap_n8_random
+[bench] rep0: N=8 overlap/gen served=False worst p99=infinite, 963 frames unprocessed (camera 6) stream occupied 100 % valid=True  GR3D 98 %  CPU per core (%) [15.9, 12.9, 100.0, 17.4, 0.4, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261223-011610_25W_jc_fp16_nstream_overlap_n8_random
+[v2curves 2026-12-23 01:18:11] 95/96 overlap N=8 random rep1 (expected end 01:22)
+[bench] 20261223-011811_25W_jc_fp16_nstream_overlap_n8_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-011811_25W_jc_fp16_nstream_overlap_n8_random
+[bench] rep1: N=8 overlap/gen served=False worst p99=infinite, 943 frames unprocessed (camera 7) stream occupied 100 % valid=True  GR3D 98 %  CPU per core (%) [19.9, 15.7, 10.4, 100.0, 0.3, 0.2]
+[bench] done: results/v2/curves/20261222-215650/20261223-011811_25W_jc_fp16_nstream_overlap_n8_random
+[v2curves 2026-12-23 01:20:12] 96/96 overlap N=8 random rep2 (expected end 01:22)
+[bench] 20261223-012012_25W_jc_fp16_nstream_overlap_n8_random: FP16 nstream, 1 reps -> results/v2/curves/20261222-215650/20261223-012012_25W_jc_fp16_nstream_overlap_n8_random
+[bench] rep2: N=8 overlap/gen served=False worst p99=infinite, 934 frames unprocessed (camera 7) stream occupied 100 % valid=True  GR3D 97 %  CPU per core (%) [6.5, 46.8, 23.1, 69.7, 0.2, 0.1]
+[bench] done: results/v2/curves/20261222-215650/20261223-012012_25W_jc_fp16_nstream_overlap_n8_random
+[v2curves 2026-12-23 01:22:13] DONE: 96 repetitions, 3 retried, 1 without a valid result: overlap_n8_sync/rep2
