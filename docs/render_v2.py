@@ -15,6 +15,7 @@ from pathlib import Path
 from render_v1 import REPO, f, md_table, rcsv, rjson
 
 sys.path.insert(0, str(REPO))
+from bench.core_stalls import UEVENT_PHASE_S  # noqa: E402
 from bench.v2_step0 import GATE_PCT, TAG, V1_RUNS, v1_baselines  # noqa: E402  (same baselines as the step 0 verdicts)
 
 SRC, DST = REPO / "docs/v2_protocol.md.in", REPO / "docs/v2_protocol.md"
@@ -121,7 +122,65 @@ def amendments(b: dict, cpu_ms: float, fr_ms: float) -> dict[str, str]:
     closed = [rjson(str(p.relative_to(REPO)))["worker"]["processed_frames_ms"] for p in
               sorted((REPO / "results/v2/nstream").glob("*_nstream_n1_closed/rep?.json"))]
     V["slot_cpu"] = f(sum(statistics.median(r[k]["p50"] for r in closed) for k in ("post", "copy", "launch")), 1)
+    V.update(after_rows_1_2(b, V))
     return V
+
+
+def revised(b: dict) -> dict:
+    """A15: time per frame of the base from rows 1 and 2; savings from the v1 micro-benchmark and from trtexec."""
+    cap = [r for r in rcsv("results/v2/rows_1_2/capacity.csv") if (r["mode"], r["n"], r["valid"]) == ("overlap", "8", "True")]
+    ms, pre = (statistics.median(float(r[k]) for r in cap) for k in ("ms_per_img", "pre_ms_mean"))
+    row = next(r for r in rcsv("results/v2/rows_1_2/curves.csv") if (r["mode"], r["phases"], r["n"]) == ("overlap", "sync", "1"))
+    p1 = statistics.median(float(row[f"worst_p99_ms_rep{i}"]) for i in range(3))
+    v = rjson("results/preprocess/variants.json")["latency_ms"]
+    fr = pre * (1 - v["float_resize"]["p50"] / v["current"]["p50"])
+    graph = b["fp16"]["infer_p50_ms"] - b["fp16"]["graph_p50_ms"]
+    return {"ms": ms, "pre": pre, "p1": p1, "rates": [float(r["img_per_s"]) for r in cap],
+            "saving": {"base": 0.0, "fr": fr, "graph": graph, "fr_graph": fr + graph}}
+
+
+def revised_ms(R: dict, config: str, n: int) -> float | None:
+    """A15, synchronized phases: worst camera at N; None = break."""
+    s = R["saving"][config]
+    return None if n * FPS * (R["ms"] - s) >= 1000 else R["p1"] + (n - 1) * R["ms"] - n * s
+
+
+def after_rows_1_2(b: dict, V: dict) -> dict[str, str]:
+    """A11 to A17."""
+    d = "results/v2/rows_1_2/"
+    R, brk = revised(b), {(r["mode"], r["phases"]): r for r in rcsv(d + "breaks.csv")}
+    cont, late = rcsv(d + "contention.csv"), rcsv(d + "generator_late.csv")
+    n7 = next(r for r in cont if (r["phases"], r["n"]) == ("sync", "7"))
+    stalls, var = rjson("results/v2/generator/core_stalls.json"), rjson("results/preprocess/variants.json")
+    reps = rcsv(d + "reps.csv")
+    out = {"r12_serial": brk["serial", "sync"]["largest_served_n_below_it"], "r12_overlap": brk["overlap", "sync"]["largest_served_n_below_it"],
+           "copy_pct_max": f(max(float(r["copy_change_pct"]) for r in cont), 0),
+           "copy_ms": f(float(n7["copy_overlap_ms"]) - float(n7["copy_serial_ms"])),
+           "slot_worst": f(max(float(r["avoidable_idle_pct_worst_rep"]) for r in rcsv(d + "slots.csv") if r["mode"] == "overlap")),
+           "late_invalid": str(sum(r["valid"] == "False" for r in reps)), "late_runs": str(len(reps)), "late_n": str(len(late)),
+           "late_uevent": str(sum(r["at_tj_thermal_uevent"] == "True" for r in late)), "stall_s": f(stalls["duration_s"], 0),
+           "stall_normal_max": f(max(p["max_late_ms"] for p in stalls["probes"] if p["priority"] == "normal"), 1),
+           "stall_rt_max": f(max(p["max_late_ms"] for p in stalls["probes"] if p["priority"] != "normal"), 1),
+           "stall_udev": f(max(v for p in stalls["probes"] for e in p["late"] if UEVENT_PHASE_S[0] <= e["phase_in_1.024_s"] <= UEVENT_PHASE_S[1]
+                               for c, v in e.get("cpu_ms_by_thread_since_last_look", {}).items() if "udev" in c), 1),
+           "stall_normal": str(stalls["n_late_total"]["normal"]), "stall_rt": str(stalls["n_late_total"]["real_time"]),
+           "fr_maxdiff": f"{var['max_abs_diff_vs_current']['float_resize']:.1e}",
+           "ap_v1": f(100 * rjson("results/map/rfdetr-nano_fp16_trt10.16_deploy.json")["coco_stats"]["AP"]),
+           "rev_cost": f(R["ms"]), "rev_pre": f(R["pre"]), "rev_p1": f(R["p1"]), "rev_p6": f(revised_ms(R, "base", 6), 0),
+           "cap_min": f(min(R["rates"])), "cap_max": f(max(R["rates"])),
+           "rev_ips": f(1000 / R["ms"], 1), "rev_fr_ips": f(1000 / (R["ms"] - R["saving"]["fr"]), 1),
+           "cap_short": f(100 * (1 - min(R["rates"]) / (7 * FPS)), 1), "cap_queue": f(600 * (1 - min(R["rates"]) / (7 * FPS)), 1),
+           "fr_kernels": f(var["cuda_ops"]["float_resize"]["kernels_per_call"], 0),
+           "cur_kernels": f(var["cuda_ops"]["current"]["kernels_per_call"], 0), "t1_n8": f(float(brk["overlap", "sync"]["at_break_t1_cpu_pct"]), 0)}
+    rows = []
+    for k, name in (("base", "Overlap (base)"), ("fr", "+ `float_resize`"), ("graph", "+ CUDA graph"), ("fr_graph", "+ both")):
+        ms = R["ms"] - R["saving"][k]
+        n = int(1000 / ms / FPS)
+        rows.append([name, f"{ms:.2f} {'[M]' if k == 'base' else '[D]'}", f(1000 / ms, 1), f(1000 / ms / FPS), f"**{n}**" + (", measured" if k == "base" else ""),
+                     f"{100 * n * FPS * ms / 1000:.1f} %", f(revised_ms(R, k, n), 0), f"N = {n + 1} (load {100 * (n + 1) * FPS * ms / 1000:.0f} %)"])
+    out["table_revised"] = md_table(["Configuration", "Time per frame (ms)", "Throughput bound (img/s)", "Bound / 15", "Revised N", "Load at that N",
+                                     "Worst camera at that N, synchronized (ms)", "Break"], rows)
+    return out
 
 
 def main() -> None:

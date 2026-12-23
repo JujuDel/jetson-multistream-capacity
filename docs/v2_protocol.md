@@ -265,3 +265,90 @@ is within 2 % of its own FP16 base in each of the 3 rounds (`results/v2/int8_vs_
   emitted when the stream became free. This is an upper bound of what a third slot could recover. 2 slots are enough if
   it stays below 2 % of the window at every N. [D] They should be: after a frame ends on the GPU, post, copy and launch of the
   next one to enter take 5.2 ms (`n1_closed`, p50), less than the 9.71 ms of the frame that is then running.
+
+### 2026-12-23, after rows 1 and 2 and before any run of `float_resize` or CUDA graph in the pipeline
+
+Known when this was written: all of rows 1 and 2 (`results/v2/rows_1_2/`). Series serves 5 cameras as predicted; overlap
+serves 7 in 60 s runs, one more than predicted. For `float_resize`, only the v1 micro-benchmark was known; for the CUDA
+graph, only trtexec. Neither had been run in the pipeline. The sha256 of this version is written in the first result file
+of A13. Thresholds of the earlier amendments do not change.
+
+**A11. The contention rule of A10 fired on copy, and is not applied. Written after reading the results.** In overlap, copy
+is up to 18 % longer than in series (+0.13 ms at N = 7, synchronized), above the 10 % limit. Launch and post are not
+longer. As written, the rule moves post to its own process. It is not applied, because the longer copy costs no capacity:
+copy is in T1, ahead of the GPU, and with 2 slots the avoidable idle time of the stream is 0.85 % of the window at worst.
+Most of the slow copies run while the GPU computes and no post runs (`copy_context.csv`), so moving post would not shorten
+them. [H] The cause is the memory shared with the GPU, or the active wait of T2: these runs do not separate them.
+
+**A12. The generator gets a real-time priority. Thresholds of A4 unchanged.** 4 of the 99 runs of the night were
+invalid, all because of the generator (p99.9 above 2 ms). The lateness comes in bursts that hit every camera due at that
+moment, at every N and in both modes (54 bursts above 1 ms, `generator_late.csv`). 39 of them are at the same phase of a
+1.024 s period. [M] At that period the kernel announces a change of the `tj-thermal` zone, and nothing else: the system
+threads that this wakes up (udev mostly) keep a core for up to 3.4 ms. [H] The other bursts have the same mechanism with other
+processes. A5 reserved the generator's core against our own processes only. [M] Over 45 s on the 6 cores, sleeping threads
+had 207 wake-ups more than 0.4 ms late with the normal priority (up to 2.6 ms) and 1 in `SCHED_FIFO` (0.4 ms), side
+by side (`results/v2/generator/core_stalls.json`). The generator now runs in `SCHED_FIFO`, and a run where it could not is
+invalid. The pipeline keeps the normal priority: what delays it is part of the latency of a real system.
+
+**A13. `float_resize`: what makes it acceptable, decided before looking.** Resizing before normalizing is the same maths, but
+rounding differs: v1 measured up to 9.5e-07 on the engine input. The bit-for-bit check against v1 can then fail for a good
+reason. `float_resize` is accepted if both hold:
+
+1. on the 16 images of the benchmark, one image in flight: the same number of detections as v1, which can be paired one to
+   one with the same label, scores within 0.005 and every box coordinate within 0.5 px;
+2. COCO val2017 AP within 0.1 point of v1 FP16 with the same protocol (`deploy`, 48.05), before rounding.
+
+If one fails, the work stops there and is shown. If both pass, new reference detections are computed with one image in
+flight, and every frame of every `float_resize` run must equal them bit for bit.
+
+**A14. CUDA graph: how, and what makes it valid.** Inference only. The graph is captured once, after the prewarm, with the
+input and output addresses given to TensorRT at the start, and replayed in the same stream. Preprocessing and output
+copies stay outside. Detections must be identical to the reference without CUDA graph. N = 1 in closed loop, 3 repetitions:
+the inference p50 must be within 2 % of 6.37 ms. If one of the two fails, or past the 2 hours of A1, the night runs
+without CUDA graph.
+
+**A15. Revised predictions, next to those of section 5 and A1, which do not change.** Labelled "revised": same method, but the
+time per frame comes from rows 1 and 2 and no longer from v1. [M] When the queue never empties (overlap, N = 8), a frame takes
+9.51 ms (`capacity.csv`, median of the valid repetitions), against 9.71 ms deduced from v1: preprocessing is shorter when the
+GPU is already busy at launch time. [D] `float_resize` saves 31 % of the 2.16 ms of preprocessing measured there; [H] the CUDA
+graph saves the whole 0.93 ms gap. Worst camera, synchronized = its p99 at N = 1 (12.35 ms) + (N - 1) x time per frame of
+the base - N x saving.
+
+| Configuration | Time per frame (ms) | Throughput bound (img/s) | Bound / 15 | Revised N | Load at that N | Worst camera at that N, synchronized (ms) | Break |
+|---|---|---|---|---|---|---|---|
+| Overlap (base) | 9.51 [M] | 105.2 | 7.01 | **7**, measured | 99.8 % | 69 | N = 8 (load 114 %) |
+| + `float_resize` | 8.84 [D] | 113.1 | 7.54 | **7** | 92.8 % | 65 | N = 8 (load 106 %) |
+| + CUDA graph | 8.58 [D] | 116.6 | 7.77 | **7** | 90.1 % | 63 | N = 8 (load 103 %) |
+| + both | 7.91 [D] | 126.4 | 8.43 | **8** | 94.9 % | 66 | N = 9 (load 107 %) |
+
+- The predicted N are those of section 5 and A1, except for the base, whose N = 7 is now a measurement.
+- Random phases: the same N, and a p99 that never exceeds the synchronized one.
+- 10-minute runs of the base: N = 6 holds, around 60 ms. N = 7 is not predicted: 105 img/s are needed, and 104.78 to 105.25 were
+  measured. The queue was stable for 60 s, but being 0.2 % too slow adds 1.3 s of queue in 10 minutes.
+- 10-minute runs of the best configuration: it holds at the predicted N and breaks at N + 1.
+
+**A16. Program of the night, and choice of the last runs by the script.**
+
+1. Base (v1 preprocessing, no CUDA graph), N = 1 in closed loop, one frame in flight: gate of A8. If it fails, stop.
+2. Same with CUDA graph: gate of A14. If it fails, the CUDA graph configurations are skipped.
+3. Base in overlap (2 slots), 10 minutes, synchronized: N = 6, then N = 7.
+4. Overlap with `float_resize`, with CUDA graph, with both. N = 6, 7, 8, and 9 for both. Synchronized and random, 3 repetitions
+   of 60 s.
+5. 10 minutes, synchronized, on one configuration of step 4, at N and N + 1. N = its largest N served with synchronized phases,
+   below its first N that is not (no verdict counts as not served). The configuration with the largest N is taken. If
+   several have it, the one with the lowest load at that N: median of `stream_occupied_pct` over its repetitions. As in
+   section 2, if N does not hold for 10 minutes, N - 1 is run, and so on.
+
+Invalid runs: rule of A10, 10-minute runs included.
+
+**A17. Reading the saturation.** The intervention of section 2 is `float_resize`, compared with row 2 (base, overlap,
+synchronized). [D] It lowers the work of the GPU. The GPU is confirmed as the saturating resource in overlap if N = 8 becomes
+served, or if at N = 6 and N = 7 the worst p99 of the 3 `float_resize` repetitions is below the best p99 of the 3 base
+repetitions. If N = 8 still fails, its throughput is reported too: it is the capacity of the pipeline, 105.2 img/s for the base
+and 113.1 predicted with `float_resize`. Two limits:
+
+- It also launches 3 kernels per frame instead of 6, so T1 works a little less. That cannot explain a gain: T1 is busy
+  42 % of the time at N = 8, and the stream does not wait for it (A11). The launch time is reported.
+- It also lowers the memory traffic of the GPU. "GPU" then means the GPU and its memory accesses, not separated.
+
+The CUDA graph lowers both the time on the GPU and the CPU time of the launches: it does not allow a conclusion by itself.
