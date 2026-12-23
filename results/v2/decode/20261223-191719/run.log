@@ -1,0 +1,52 @@
+[v2decode 2026-12-23 19:17:19] jetson_clocks on; commit 69f61082e02024aec9c3e1b7a4ba1ed474424cbc; protocol sha256 01b6151c9dd6b8d8565ae495b4f75c3c991d6ad42bebf4770b257fa883a1402c; niceness 0
+[v2decode 2026-12-23 19:17:19] expected end 19:58
+decoder alone: 499 frames/s with 8 streams; 120 needed, load 24 % (deduced)
+[bench] 20261223-191737_25W_jc_fp16_nstream_n1_closed: FP16 nstream, 3 reps -> results/v2/decode/20261223-191719/20261223-191737_25W_jc_fp16_nstream_n1_closed
+[bench] rep0: N=1 serial/closed p50=11.886 p99=12.162 ms stream occupied 82 % valid=True  GR3D 78 %  CPU per core (%) [1.2, 1.0, 1.3, 100.0, 0.2, 0.1]
+[bench] rep1: N=1 serial/closed p50=11.887 p99=12.196 ms stream occupied 82 % valid=True  GR3D 78 %  CPU per core (%) [1.2, 1.3, 53.4, 47.7, 0.3, 0.6]
+[bench] rep2: N=1 serial/closed p50=11.902 p99=12.173 ms stream occupied 81 % valid=True  GR3D 78 %  CPU per core (%) [1.2, 1.0, 100.0, 1.1, 0.2, 0.1]
+[bench] done: results/v2/decode/20261223-191719/20261223-191737_25W_jc_fp16_nstream_n1_closed
+           pass  closed loop, N=1: throughput: 83.539 (-1.0 %)  [84.391 +/- 1.688 img/s (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: total: 11.887 (+0.8 %)  [11.798 +/- 0.236 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: copy: 0.768 (+5.6 %)  [0.727 +/- 0.050 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: pre: 2.435 (+1.2 %)  [2.405 +/- 0.050 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: infer: 7.317 (+0.2 %)  [7.302 +/- 0.146 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: d2h: 0.014 (-0.2 %)  [0.014 +/- 0.050 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: launch_to_sync: 9.899 (+0.5 %)  [9.851 +/- 0.197 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+           pass  closed loop, N=1: post: 1.221 (+1.8 %)  [1.199 +/- 0.050 ms p50 (v1: results/bench/20261214-144111_25W_jc_fp16_e2e)]
+[v2decode 2026-12-23 19:23:34] N=8 rep0: without decoding, then with
+[bench] 20261223-192334_25W_jc_fp16_nstream_fr_graph_n8_sync_nodec: FP16 nstream, 1 reps -> results/v2/decode/20261223-191719/20261223-192334_25W_jc_fp16_nstream_fr_graph_n8_sync_nodec
+[bench] rep0: N=8 overlap/gen served=True worst p99=64.73 ms (camera 7) stream occupied 94 % valid=True  GR3D 92 %  CPU per core (%) [9.8, 58.1, 12.9, 37.5, 0.3, 0.1]
+[bench] done: results/v2/decode/20261223-191719/20261223-192334_25W_jc_fp16_nstream_fr_graph_n8_sync_nodec
+[bench] 20261223-192536_25W_jc_fp16_nstream_fr_graph_n8_sync_dec: FP16 nstream, 1 reps -> results/v2/decode/20261223-191719/20261223-192536_25W_jc_fp16_nstream_fr_graph_n8_sync_dec
+[bench] rep0: N=8 overlap/gen served=True worst p99=64.63 ms (camera 7) stream occupied 93 % valid=True  GR3D 92 %  CPU per core (%) [14.6, 61.9, 11.1, 30.0, 12.1, 0.2]  decode 8 streams, p99 39 ms
+[bench] done: results/v2/decode/20261223-191719/20261223-192536_25W_jc_fp16_nstream_fr_graph_n8_sync_dec
+[v2decode 2026-12-23 19:27:42] N=8 rep1: without decoding, then with
+[bench] 20261223-192743_25W_jc_fp16_nstream_fr_graph_n8_sync_nodec: FP16 nstream, 1 reps -> results/v2/decode/20261223-191719/20261223-192743_25W_jc_fp16_nstream_fr_graph_n8_sync_nodec
+[bench] rep1: N=8 overlap/gen served=True worst p99=64.53 ms (camera 7) stream occupied 93 % valid=True  GR3D 92 %  CPU per core (%) [6.6, 30.7, 69.5, 10.9, 0.2, 0.1]
+[bench] done: results/v2/decode/20261223-191719/20261223-192743_25W_jc_fp16_nstream_fr_graph_n8_sync_nodec
+[bench] 20261223-192945_25W_jc_fp16_nstream_fr_graph_n8_sync_dec: FP16 nstream, 1 reps -> results/v2/decode/20261223-191719/20261223-192945_25W_jc_fp16_nstream_fr_graph_n8_sync_dec
+[bench] rep1: N=8 overlap/gen served=True worst p99=64.87 ms (camera 7) stream occupied 94 % valid=True  GR3D 92 %  CPU per core (%) [32.5, 9.2, 21.7, 59.0, 6.7, 0.1]  decode 8 streams, p99 38 ms
+[bench] done: results/v2/decode/20261223-191719/20261223-192945_25W_jc_fp16_nstream_fr_graph_n8_sync_dec
+[v2decode 2026-12-23 19:31:51] N=8 rep2: without decoding, then with
+[bench] 20261223-193151_25W_jc_fp16_nstream_fr_graph_n8_sync_nodec: FP16 nstream, 1 reps -> results/v2/decode/20261223-191719/20261223-193151_25W_jc_fp16_nstream_fr_graph_n8_sync_nodec
+[bench] rep2: N=8 overlap/gen served=True worst p99=64.84 ms (camera 7) stream occupied 94 % valid=True  GR3D 93 %  CPU per core (%) [6.5, 20.4, 74.0, 16.8, 0.5, 0.1]
+[bench] done: results/v2/decode/20261223-191719/20261223-193151_25W_jc_fp16_nstream_fr_graph_n8_sync_nodec
+[bench] 20261223-193353_25W_jc_fp16_nstream_fr_graph_n8_sync_dec: FP16 nstream, 1 reps -> results/v2/decode/20261223-191719/20261223-193353_25W_jc_fp16_nstream_fr_graph_n8_sync_dec
+[bench] rep2: N=8 overlap/gen served=True worst p99=64.84 ms (camera 7) stream occupied 94 % valid=True  GR3D 93 %  CPU per core (%) [23.3, 22.4, 25.4, 22.7, 36.7, 2.0]  decode 8 streams, p99 36 ms
+[bench] done: results/v2/decode/20261223-191719/20261223-193353_25W_jc_fp16_nstream_fr_graph_n8_sync_dec
+[v2decode 2026-12-23 19:35:59] 10 minutes: fr_graph_n8_sync_dec_10min (expected end of this run 19:47)
+[bench] 20261223-193600_25W_jc_fp16_nstream_fr_graph_n8_sync_dec_10min: FP16 nstream, 1 reps -> results/v2/decode/20261223-191719/20261223-193600_25W_jc_fp16_nstream_fr_graph_n8_sync_dec_10min
+[bench] rep0: N=8 overlap/gen served=True worst p99=64.92 ms (camera 7) stream occupied 94 % valid=True  GR3D 92 %  CPU per core (%) [20.0, 24.6, 26.8, 21.0, 36.1, 0.3]  decode 8 streams, p99 36 ms  FAILED CHECKS ['no_oc_events_in_window']
+[bench] done: results/v2/decode/20261223-191719/20261223-193600_25W_jc_fp16_nstream_fr_graph_n8_sync_dec_10min
+[v2decode 2026-12-23 19:47:14] fr_graph_n8_sync_dec_10min rep0: invalid or failed, one retry
+[bench] 20261223-194714_25W_jc_fp16_nstream_fr_graph_n8_sync_dec_10min_retry: FP16 nstream, 1 reps -> results/v2/decode/20261223-191719/20261223-194714_25W_jc_fp16_nstream_fr_graph_n8_sync_dec_10min_retry
+[bench] rep0: N=8 overlap/gen served=True worst p99=64.77 ms (camera 7) stream occupied 93 % valid=True  GR3D 92 %  CPU per core (%) [22.4, 30.7, 32.8, 31.9, 12.4, 0.2]  decode 8 streams, p99 37 ms
+[bench] done: results/v2/decode/20261223-191719/20261223-194714_25W_jc_fp16_nstream_fr_graph_n8_sync_dec_10min_retry
+[v2decode 2026-12-23 19:58:31] with decoding, N=8 holds for 10 minutes
+[v2decode 2026-12-23 19:58:31] 10 minutes: serial_n5_sync_10min (expected end of this run 20:09)
+[bench] 20261223-195831_25W_jc_fp16_nstream_serial_n5_sync_10min: FP16 nstream, 1 reps -> results/v2/decode/20261223-191719/20261223-195831_25W_jc_fp16_nstream_serial_n5_sync_10min
+[bench] rep0: N=5 serial/gen served=True worst p99=60.56 ms (camera 4) stream occupied 73 % valid=True  GR3D 70 %  CPU per core (%) [1.1, 38.7, 4.7, 48.3, 0.2, 0.1]
+[bench] done: results/v2/decode/20261223-191719/20261223-195831_25W_jc_fp16_nstream_serial_n5_sync_10min
+[v2decode 2026-12-23 20:09:38] in series, N=5 holds for 10 minutes
+[v2decode 2026-12-23 20:09:38] DONE: 1 retried, 0 without a valid result: none
