@@ -52,9 +52,14 @@ class Documents(unittest.TestCase):
             for name in re.findall(r"(?<![\w/.-])((?:bench|scripts|docs|tests|eval|export)/[\w/.-]+\.(?:py|sh|md|in|svg))", p.read_text()):
                 self.assertTrue((REPO / name).exists() or (p.parent / name).exists(), f"{p.name}: {name}")
 
-    def test_the_term_camera_is_defined_before_it_is_used(self):
-        for p in (REPO / "README.md", REPO / "docs/v2_capacity.md"):
-            self.assertRegex(p.read_text().lower().split("camera", 1)[1][:80], r"simulated source")
+    def test_the_term_camera_is_defined(self):
+        """The note defines it first. The README answers first, with "simulated" in the sentence, and defines it in the next paragraph."""
+        self.assertRegex((REPO / "docs/v2_capacity.md").read_text().lower().split("camera", 1)[1][:80], "simulated source")
+        readme = (REPO / "README.md").read_text()
+        self.assertRegex(readme[:readme.index("camera")], r"\d+ simulated 1080p $")
+        paragraphs = readme[readme.index(note.BEGIN):].split("\n\n")
+        self.assertRegex(paragraphs[1], r"^\*\*\d+ simulated 1080p cameras at 15 fps, held for 10 minutes\*\*")
+        self.assertRegex(paragraphs[2], r"^A \*\*camera\*\* here is a simulated source")
 
 
 class OverCurrent(unittest.TestCase):

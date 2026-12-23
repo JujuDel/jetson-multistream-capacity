@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" role="img" aria-label="p99 latency of the worst camera against the number of cameras: series, overlap, and overlap with each option and with both">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" role="img" aria-label="p99 latency of the worst camera vs. number of cameras: serial, overlap, and overlap with each option and with both">
 <rect x="0" y="0" width="900" height="600" fill="#ffffff"/>
 <text x="62.0" y="24.0" fill="#191919" font-size="15" font-weight="600">p99 latency of the worst camera vs number of cameras (15 fps each)</text>
-<text x="62.0" y="43.0" fill="#666666">Synchronized arrivals, FP16, 25 W. Points: worst of 3 runs of 60 s. The options were measured from N = 6.</text>
+<text x="62.0" y="43.0" fill="#666666">Synchronized arrivals, FP16, 25 W. Points: worst of three 60 s runs. The options were measured from N = 6.</text>
 <circle cx="71" cy="66" r="4.5" fill="#666666"/>
 <circle cx="71.0" cy="66.0" r="7.5" fill="none" stroke="#666666" stroke-width="1.5"/>
 <text x="87.0" y="70.5" fill="#666666">also held for 10 minutes</text>
@@ -20,7 +20,7 @@
 <line x1="589.2" y1="117.5" x2="598.2" y2="108.5" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
 <line x1="710.0" y1="113.0" x2="730.0" y2="113.0" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
 <circle cx="720" cy="113.0" r="4.5" fill="#257de0"/>
-<text x="738.0" y="117.5" fill="#191919">Series</text>
+<text x="738.0" y="117.5" fill="#191919">Serial</text>
 <line x1="62.0" y1="130.0" x2="700.0" y2="130.0" stroke="#e5e5e5" stroke-width="1" stroke-linecap="round"/>
 <line x1="518.3" y1="125.5" x2="527.3" y2="134.5" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
 <line x1="518.3" y1="134.5" x2="527.3" y2="125.5" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
@@ -92,11 +92,11 @@
 <line x1="451.9" y1="374.1" x2="522.8" y2="346.4" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
 <line x1="451.9" y1="387.6" x2="522.8" y2="362.4" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
 <line x1="522.8" y1="362.4" x2="593.7" y2="336.4" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
-<circle cx="97.4" cy="509.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>Series, N=1: 12.4 ms</title></circle>
-<circle cx="168.3" cy="469.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>Series, N=2: 24.5 ms</title></circle>
-<circle cx="239.2" cy="429.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>Series, N=3: 36.6 ms</title></circle>
-<circle cx="310.1" cy="389.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>Series, N=4: 48.8 ms</title></circle>
-<circle cx="381.0" cy="350.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>Series, N=5: 60.7 ms</title></circle>
+<circle cx="97.4" cy="509.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>Serial, N=1: 12.4 ms</title></circle>
+<circle cx="168.3" cy="469.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>Serial, N=2: 24.5 ms</title></circle>
+<circle cx="239.2" cy="429.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>Serial, N=3: 36.6 ms</title></circle>
+<circle cx="310.1" cy="389.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>Serial, N=4: 48.8 ms</title></circle>
+<circle cx="381.0" cy="350.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1"><title>Serial, N=5: 60.7 ms</title></circle>
 <circle cx="381.0" cy="350.1" r="7.5" fill="none" stroke="#257de0" stroke-width="1.5"/>
 <text x="381.0" y="336.1" fill="#191919" font-weight="600" text-anchor="middle">61 ms</text>
 <circle cx="97.4" cy="509.2" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1"><title>Overlap, N=1: 12.4 ms</title></circle>
